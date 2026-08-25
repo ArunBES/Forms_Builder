@@ -60,6 +60,7 @@ the eight discovery answers in one document, with links to everything else.
 | Document | Contents |
 |---|---|
 | [CONTRACT_TEMPLATE.md](components/CONTRACT_TEMPLATE.md) | The 16-section spec template |
+| [PRIMITIVES.md](components/PRIMITIVES.md) | The twelve layout and content primitives |
 | [INVENTORY.md](components/INVENTORY.md) | All 52 components + the parity matrix |
 | [specs/button.md](components/specs/button.md) | Exemplar spec validating the template |
 

@@ -162,6 +162,12 @@ export type TokenName =
   | "font.letter-spacing.wide"
   | "border.width.interactive"
   | "border.width.focus"
+  | "container.max.prose"
+  | "container.max.sm"
+  | "container.max.md"
+  | "container.max.lg"
+  | "container.max.xl"
+  | "grid.column.min"
   | "typography.display.font-family"
   | "typography.display.font-size"
   | "typography.display.font-weight"
@@ -661,6 +667,12 @@ export const tokens: Record<string, string> = {
   "font.letter-spacing.wide": "0.01em",
   "border.width.interactive": "1px",
   "border.width.focus": "2px",
+  "container.max.prose": "70ch",
+  "container.max.sm": "40rem",
+  "container.max.md": "48rem",
+  "container.max.lg": "64rem",
+  "container.max.xl": "80rem",
+  "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",
   "typography.display.font-weight": "700",

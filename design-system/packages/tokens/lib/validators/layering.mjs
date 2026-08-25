@@ -35,11 +35,21 @@ export function validateLayering(model) {
 
     // Semantic and theme tokens name a role; they must point at something,
     // never hold a literal, or the value becomes invisible to theming.
+    //
+    // Component tokens are the documented exception, but only for dimensions:
+    // `button.height.md = 40px` is a real component-specific decision with no
+    // semantic equivalent, whereas a raw colour would bypass theming entirely.
     if (!refs.length) {
-      errors.push(
-        `${where} — a ${token.layer} token must reference a primitive or another ` +
-          `semantic token, never hold a raw value (found ${JSON.stringify(token.value)})`,
-      );
+      const isComponentDimension = token.layer === "component" && token.type !== "color";
+      if (!isComponentDimension) {
+        errors.push(
+          `${where} — a ${token.layer} token must reference a primitive or another ` +
+            `semantic token, never hold a raw value (found ${JSON.stringify(token.value)})` +
+            (token.layer === "component"
+              ? ". A component colour must go through the semantic layer so themes can reach it."
+              : ""),
+        );
+      }
       return;
     }
 

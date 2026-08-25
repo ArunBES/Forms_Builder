@@ -14,8 +14,12 @@ export const EXPECTED_LAYER_ORDER = [
   "ds.utilities",
 ];
 
-/** Layers this package is allowed to put rules in during Phase 1. */
-const PHASE_1_LAYERS = new Set(["ds.reset", "ds.base"]);
+/**
+ * Layers this package fills today. `ds.theme` stays empty on purpose: themes
+ * reassign semantic tokens in @ds/tokens and must never contain component
+ * selectors (ADR-0003), so a rule landing there is always a mistake.
+ */
+const FILLED_LAYERS = new Set(["ds.reset", "ds.base", "ds.components", "ds.utilities"]);
 
 export function validateLayers(files) {
   const errors = [];
@@ -67,10 +71,11 @@ export function validateLayers(files) {
         errors.push(`${file.name}:${line} — unknown layer "${layer}"`);
         return;
       }
-      if (!PHASE_1_LAYERS.has(layer)) {
+      if (!FILLED_LAYERS.has(layer)) {
         errors.push(
-          `${file.name}:${line} — rule is in "${layer}", which @ds/styles does not fill in ` +
-            `Phase 1. Components belong to Phase 2.`,
+          `${file.name}:${line} — rule is in "${layer}", which @ds/styles does not fill. ` +
+            `Themes reassign semantic tokens in @ds/tokens; a component selector in ` +
+            `ds.theme would break "themes override tokens, never component styles".`,
         );
       }
     });

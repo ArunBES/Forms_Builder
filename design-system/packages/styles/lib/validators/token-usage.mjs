@@ -15,7 +15,15 @@
  */
 import { walkDeclarations, allowanceFor } from "../source.mjs";
 
-const VAR_REF = /var\(\s*(--ds-[a-z0-9-]+)/g;
+const VAR_REF = /var\(\s*(--ds-_?[a-z0-9-]+)/g;
+
+/**
+ * `--ds-_name` is the reserved *internal* prefix (NAMING.md): a knob a
+ * primitive sets and reads itself, not a token and not public API. It must be
+ * defined somewhere in this package's own CSS — which still catches a typo,
+ * just against a different source of truth.
+ */
+const INTERNAL = /^--ds-_/;
 
 /** `--ds-color-brand-700`, `--ds-color-neutral-0` — a primitive ramp step. */
 const PRIMITIVE_COLOR = /^--ds-color-(brand|neutral|green|amber|red|cyan)-\d+$/;
@@ -25,14 +33,47 @@ export function validateTokenUsage(files, { tokenNames }) {
   const warnings = [];
   const used = new Set();
 
+  // Everything this package defines for itself, collected first so a
+  // reference can be checked against it regardless of file order.
+  const declared = new Set();
+  for (const file of files) {
+    walkDeclarations(file.root, (decl) => {
+      if (decl.prop.startsWith("--ds-")) declared.add(decl.prop);
+    });
+  }
+
   for (const file of files) {
     walkDeclarations(file.root, (decl) => {
       const line = decl.source?.start?.line ?? 0;
       const where = `${file.name}:${line}`;
 
+      // Defining a public token name locally would shadow the real token and
+      // put a design decision somewhere no theme can reach.
+      if (
+        decl.prop.startsWith("--ds-") &&
+        !INTERNAL.test(decl.prop) &&
+        tokenNames.has(decl.prop) &&
+        !allowanceFor(decl)
+      ) {
+        errors.push(
+          `${where} — defines ${decl.prop}, which is a published token. ` +
+            `Overriding a token here hides a design decision from theming; ` +
+            `use an internal --ds-_ custom property instead.`,
+        );
+      }
+
       for (const match of decl.value.matchAll(VAR_REF)) {
         const name = match[1];
         used.add(name);
+
+        if (INTERNAL.test(name)) {
+          if (!declared.has(name)) {
+            errors.push(
+              `${where} — ${decl.prop} references the internal ${name}, which nothing defines.`,
+            );
+          }
+          continue;
+        }
 
         if (!tokenNames.has(name)) {
           errors.push(

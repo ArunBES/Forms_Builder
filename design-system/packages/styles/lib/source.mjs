@@ -18,7 +18,15 @@ export const DIST = join(here, "..", "dist");
  * Build order. The layer declaration must come first so that cascade layer
  * order is fixed before any rule lands in a layer.
  */
-export const SOURCE_ORDER = ["layers.css", "reset.css", "base.css"];
+export const SOURCE_ORDER = [
+  "layers.css",
+  "reset.css",
+  "base.css",
+  "primitives/scales.css",
+  "primitives/layout.css",
+  "primitives/content.css",
+  "utilities.css",
+];
 
 export function loadSource(srcDir = SRC) {
   return SOURCE_ORDER.map((name) => {

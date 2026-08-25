@@ -19,22 +19,24 @@ visible by default, rather than discovered by a consumer.
 
 ## Parity matrix
 
-### Foundations / primitives — *Phase 2*
+### Foundations / primitives — *Phase 2* · [reference](PRIMITIVES.md)
+
+Spec and CSS shipped; adapters follow in Phases 3–4.
 
 | Primitive | Spec | CSS | Core | React | Ng | Vue |
 |---|---|---|---|---|---|---|
-| Box | – | – | n/a | – | – | – |
-| Stack | – | – | n/a | – | – | – |
-| Inline | – | – | n/a | – | – | – |
-| Grid | – | – | n/a | – | – | – |
-| Container | – | – | n/a | – | – | – |
-| Text | – | – | n/a | – | – | – |
-| Heading | – | – | n/a | – | – | – |
-| Icon | – | – | n/a | – | – | – |
-| Divider | – | – | n/a | – | – | – |
-| VisuallyHidden | – | – | n/a | – | – | – |
-| FocusRing | – | – | n/a | – | – | – |
-| Spacer | – | – | n/a | – | – | – |
+| Box | ✓ | ✓ | n/a | – | – | – |
+| Stack | ✓ | ✓ | n/a | – | – | – |
+| Inline | ✓ | ✓ | n/a | – | – | – |
+| Grid | ✓ | ✓ | n/a | – | – | – |
+| Container | ✓ | ✓ | n/a | – | – | – |
+| Text | ✓ | ✓ | n/a | – | – | – |
+| Heading | ✓ | ✓ | n/a | – | – | – |
+| Icon | ✓ | ✓ | n/a | – | – | – |
+| Divider | ✓ | ✓ | n/a | – | – | – |
+| VisuallyHidden | ✓ | ✓ | n/a | – | – | – |
+| FocusRing | ✓ | ✓ | n/a | – | – | – |
+| Spacer | ✓ | ✓ | n/a | – | – | – |
 
 ### Tier 1 — Basic · *Phase 2 (CSS/HTML), Phase 3–4 (adapters)*
 
@@ -46,7 +48,7 @@ visible by default, rather than discovered by a consumer.
 | Badge | – | – | n/a | – | – | – |
 | Tag | – | – | – | – | – | – |
 | Avatar | – | – | n/a | – | – | – |
-| Divider | – | – | n/a | – | – | – |
+| Divider | ✓ | ✓ | n/a | – | – | – |
 | Spinner | – | – | n/a | – | – | – |
 
 ### Tier 2 — Form · *Phase 3*

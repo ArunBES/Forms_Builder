@@ -189,6 +189,16 @@
   --ds-border-width-interactive: var(--ds-border-width-thin);
   --ds-border-width-focus: var(--ds-border-width-thick);
 
+  /* container */
+  --ds-container-max-prose: 70ch;
+  --ds-container-max-sm: 40rem;
+  --ds-container-max-md: 48rem;
+  --ds-container-max-lg: 64rem;
+  --ds-container-max-xl: 80rem;
+
+  /* grid */
+  --ds-grid-column-min: 16rem;
+
   /* typography */
   --ds-typography-display-font-family: var(--ds-font-family-sans);
   --ds-typography-display-font-size: var(--ds-font-size-900);

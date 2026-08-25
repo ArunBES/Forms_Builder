@@ -80,6 +80,7 @@ export async function buildTheme(themeName, srcDir = SRC) {
     source: [
       join(srcDir, "primitive", "*.json"),
       join(srcDir, "semantic", "*.json"),
+      join(srcDir, "component", "*.json"),
       join(srcDir, "theme", `${themeName}.json`),
     ],
     usesDtcg: true,

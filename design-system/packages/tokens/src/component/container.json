@@ -1,0 +1,13 @@
+{
+  "container": {
+    "$description": "Container-specific dimensions. These are component tokens (level 3): a maximum content measure is not a spacing value and has no semantic equivalent, which is exactly the case COMPONENT_TOKENS.md admits a component token for.",
+    "max": {
+      "$type": "dimension",
+      "prose": { "$value": "70ch", "$description": "Roughly 70 characters — the readable line length for body copy" },
+      "sm": { "$value": "40rem" },
+      "md": { "$value": "48rem" },
+      "lg": { "$value": "64rem", "$description": "Default page shell" },
+      "xl": { "$value": "80rem" }
+    }
+  }
+}

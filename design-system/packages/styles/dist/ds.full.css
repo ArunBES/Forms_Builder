@@ -200,6 +200,16 @@
   --ds-border-width-interactive: var(--ds-border-width-thin);
   --ds-border-width-focus: var(--ds-border-width-thick);
 
+  /* container */
+  --ds-container-max-prose: 70ch;
+  --ds-container-max-sm: 40rem;
+  --ds-container-max-md: 48rem;
+  --ds-container-max-lg: 64rem;
+  --ds-container-max-xl: 80rem;
+
+  /* grid */
+  --ds-grid-column-min: 16rem;
+
   /* typography */
   --ds-typography-display-font-family: var(--ds-font-family-sans);
   --ds-typography-display-font-size: var(--ds-font-size-900);
@@ -848,5 +858,519 @@
     /* Every rule above uses logical properties, so RTL needs no mirrored
        stylesheet. This exists to document that, not to change anything. */
     text-align: start;
+  }
+}
+
+/**
+ * Shared scale attributes.
+ *
+ * Layout primitives are configured with `data-ds-*` attributes rather than
+ * modifier classes, and the accepted values are *enumerated here*. That
+ * enumeration is the enforcement: `data-ds-gap="4"` works and
+ * `data-ds-gap="17px"` does nothing, so a primitive cannot be handed a value
+ * that is not on the scale (COMPONENT_STRATEGY, "token values only").
+ *
+ * Defining them once, as `--ds-_gap` and `--ds-_pad`, means Stack, Inline, Grid,
+ * Box and Container all share one set of rules instead of each repeating the
+ * scale. Adding a step is one line here, not one line per primitive.
+ *
+ * Two vocabularies are accepted on purpose:
+ *
+ *   sm | md | lg   the semantic spacing intents — the everyday choice, and the
+ *                  one that follows a future density change automatically
+ *   0 | 1 | … | 20 the numeric scale, for the layout that genuinely needs a
+ *                  specific step
+ *
+ * The semantic form is listed first in the docs because it should be reached
+ * for first.
+ */
+
+@layer ds.components {
+  /* Gap — used by Stack, Inline and Grid. Semantic intents differ by axis, so
+     Stack maps sm/md/lg to the stack intents and Inline to the inline ones;
+     those live with each primitive. These are the numeric steps. */
+  [data-ds-gap="0"] { --ds-_gap: var(--ds-space-0); }
+  [data-ds-gap="1"] { --ds-_gap: var(--ds-space-1); }
+  [data-ds-gap="2"] { --ds-_gap: var(--ds-space-2); }
+  [data-ds-gap="3"] { --ds-_gap: var(--ds-space-3); }
+  [data-ds-gap="4"] { --ds-_gap: var(--ds-space-4); }
+  [data-ds-gap="6"] { --ds-_gap: var(--ds-space-6); }
+  [data-ds-gap="8"] { --ds-_gap: var(--ds-space-8); }
+  [data-ds-gap="10"] { --ds-_gap: var(--ds-space-10); }
+  [data-ds-gap="12"] { --ds-_gap: var(--ds-space-12); }
+  [data-ds-gap="16"] { --ds-_gap: var(--ds-space-16); }
+  [data-ds-gap="20"] { --ds-_gap: var(--ds-space-20); }
+
+  /* Padding — used by Box and Container. */
+  [data-ds-pad="none"] { --ds-_pad: var(--ds-space-0); }
+  [data-ds-pad="sm"] { --ds-_pad: var(--ds-space-inset-sm); }
+  [data-ds-pad="md"] { --ds-_pad: var(--ds-space-inset-md); }
+  [data-ds-pad="lg"] { --ds-_pad: var(--ds-space-inset-lg); }
+  [data-ds-pad="0"] { --ds-_pad: var(--ds-space-0); }
+  [data-ds-pad="1"] { --ds-_pad: var(--ds-space-1); }
+  [data-ds-pad="2"] { --ds-_pad: var(--ds-space-2); }
+  [data-ds-pad="3"] { --ds-_pad: var(--ds-space-3); }
+  [data-ds-pad="4"] { --ds-_pad: var(--ds-space-4); }
+  [data-ds-pad="6"] { --ds-_pad: var(--ds-space-6); }
+  [data-ds-pad="8"] { --ds-_pad: var(--ds-space-8); }
+  [data-ds-pad="10"] { --ds-_pad: var(--ds-space-10); }
+  [data-ds-pad="12"] { --ds-_pad: var(--ds-space-12); }
+}
+
+/**
+ * Layout primitives: Box, Stack, Inline, Grid, Container, Spacer, Divider.
+ *
+ * Every one of these is composable and none of them sets an outer margin —
+ * spacing between siblings belongs to the parent (Principle 6). That single
+ * rule is what lets a component be dropped into any layout without surprises.
+ *
+ * They are sized by their container, not the viewport, so the same Card works
+ * in a sidebar, a main column and a dialog (RESPONSIVE.md).
+ */
+
+@layer ds.components {
+  /* --- Box -------------------------------------------------------------- */
+
+  /*
+   * The single styling escape hatch: padding, surface, border, radius and
+   * elevation, all from tokens. Deliberately not a prop-per-CSS-property API —
+   * if a layout needs more than this, it needs a component, not a bigger Box.
+   */
+  .ds-box {
+    padding: var(--ds-_pad, var(--ds-space-inset-md));
+  }
+
+  .ds-box[data-ds-surface="canvas"] { background-color: var(--ds-color-background-canvas); }
+  .ds-box[data-ds-surface="surface"] { background-color: var(--ds-color-background-surface); }
+  .ds-box[data-ds-surface="raised"] { background-color: var(--ds-color-background-surface-raised); }
+  .ds-box[data-ds-surface="subtle"] { background-color: var(--ds-color-background-subtle); }
+
+  /* Inverse surfaces must carry their text colour with them, or a themed
+     background lands under unthemed text. */
+  .ds-box[data-ds-surface="inverse"] {
+    background-color: var(--ds-color-background-inverse);
+    color: var(--ds-color-text-inverse);
+  }
+
+  .ds-box[data-ds-border="subtle"] { border: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle); }
+  .ds-box[data-ds-border="default"] { border: var(--ds-border-width-interactive) solid var(--ds-color-border-default); }
+
+  .ds-box[data-ds-radius="none"] { border-radius: var(--ds-radius-none); }
+  .ds-box[data-ds-radius="sm"] { border-radius: var(--ds-radius-sm); }
+  .ds-box[data-ds-radius="md"] { border-radius: var(--ds-radius-md); }
+  .ds-box[data-ds-radius="lg"] { border-radius: var(--ds-radius-lg); }
+  .ds-box[data-ds-radius="xl"] { border-radius: var(--ds-radius-xl); }
+
+  .ds-box[data-ds-elevation="0"] { box-shadow: var(--ds-elevation-surface-flat); }
+  .ds-box[data-ds-elevation="1"] { box-shadow: var(--ds-elevation-surface-resting); }
+  .ds-box[data-ds-elevation="2"] { box-shadow: var(--ds-elevation-surface-raised); }
+  .ds-box[data-ds-elevation="3"] { box-shadow: var(--ds-elevation-surface-overlay); }
+  .ds-box[data-ds-elevation="4"] { box-shadow: var(--ds-elevation-surface-transient); }
+
+  /* --- Stack ------------------------------------------------------------ */
+
+  /* Vertical rhythm. The overwhelmingly common layout, so it gets the
+     shortest name and the most useful default. */
+  .ds-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-_gap, var(--ds-space-stack-md));
+  }
+
+  .ds-stack[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-stack-sm); }
+  .ds-stack[data-ds-gap="md"] { --ds-_gap: var(--ds-space-stack-md); }
+  .ds-stack[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-stack-lg); }
+
+  .ds-stack[data-ds-align="start"] { align-items: flex-start; }
+  .ds-stack[data-ds-align="center"] { align-items: center; }
+  .ds-stack[data-ds-align="end"] { align-items: flex-end; }
+  .ds-stack[data-ds-align="stretch"] { align-items: stretch; }
+
+  /* --- Inline ----------------------------------------------------------- */
+
+  /*
+   * Horizontal flow that wraps. Wrapping is the default rather than an option:
+   * a row that shrinks its children below the 24x24 minimum target size fails
+   * SC 2.5.8, so items wrap instead of squeezing.
+   */
+  .ds-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-_gap, var(--ds-space-inline-md));
+  }
+
+  .ds-inline[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-inline-sm); }
+  .ds-inline[data-ds-gap="md"] { --ds-_gap: var(--ds-space-inline-md); }
+  .ds-inline[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-inline-lg); }
+
+  .ds-inline[data-ds-align="start"] { align-items: flex-start; }
+  .ds-inline[data-ds-align="center"] { align-items: center; }
+  .ds-inline[data-ds-align="end"] { align-items: flex-end; }
+  .ds-inline[data-ds-align="baseline"] { align-items: baseline; }
+
+  .ds-inline[data-ds-justify="start"] { justify-content: flex-start; }
+  .ds-inline[data-ds-justify="center"] { justify-content: center; }
+  .ds-inline[data-ds-justify="end"] { justify-content: flex-end; }
+  .ds-inline[data-ds-justify="between"] { justify-content: space-between; }
+
+  .ds-inline[data-ds-nowrap] { flex-wrap: nowrap; }
+
+  /* --- Grid ------------------------------------------------------------- */
+
+  /*
+   * Reflows continuously rather than snapping at breakpoints: `auto-fit` plus
+   * `minmax` means no media query, no container query, and a quarter of the
+   * test cases (RESPONSIVE.md).
+   */
+  .ds-grid {
+    display: grid;
+    gap: var(--ds-_gap, var(--ds-space-stack-md));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--ds-grid-column-min), 100%), 1fr));
+  }
+
+  .ds-grid[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-stack-sm); }
+  .ds-grid[data-ds-gap="md"] { --ds-_gap: var(--ds-space-stack-md); }
+  .ds-grid[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-stack-lg); }
+
+  /*
+   * Fixed column counts, expressed as a container query so a 3-column grid
+   * collapses when its *container* is narrow — not when the viewport is. That
+   * is what makes the same grid correct inside a sidebar and inside a dialog.
+   */
+  .ds-grid[data-ds-columns] {
+    container-type: inline-size;
+    grid-template-columns: 1fr;
+  }
+
+  @container (min-width: 30rem) {
+    .ds-grid[data-ds-columns="2"] { grid-template-columns: repeat(2, 1fr); }
+    .ds-grid[data-ds-columns="3"] { grid-template-columns: repeat(2, 1fr); }
+    .ds-grid[data-ds-columns="4"] { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @container (min-width: 48rem) {
+    .ds-grid[data-ds-columns="3"] { grid-template-columns: repeat(3, 1fr); }
+    .ds-grid[data-ds-columns="4"] { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* --- Container -------------------------------------------------------- */
+
+  /*
+   * The page shell: a maximum measure plus responsive gutters. `prose` caps at
+   * roughly 70 characters, which is the readable line length the design
+   * language specifies for body copy.
+   */
+  .ds-container {
+    inline-size: 100%;
+    margin-inline: auto;
+    max-inline-size: var(--ds-_container-max, var(--ds-container-max-lg));
+    padding-inline: var(--ds-_pad, var(--ds-space-inset-md));
+  }
+
+  .ds-container[data-ds-size="prose"] { --ds-_container-max: var(--ds-container-max-prose); }
+  .ds-container[data-ds-size="sm"] { --ds-_container-max: var(--ds-container-max-sm); }
+  .ds-container[data-ds-size="md"] { --ds-_container-max: var(--ds-container-max-md); }
+  .ds-container[data-ds-size="lg"] { --ds-_container-max: var(--ds-container-max-lg); }
+  .ds-container[data-ds-size="xl"] { --ds-_container-max: var(--ds-container-max-xl); }
+  .ds-container[data-ds-size="full"] { --ds-_container-max: none; }
+
+  /* --- Spacer ----------------------------------------------------------- */
+
+  /*
+   * Flexible by default: it pushes siblings apart inside a Stack or Inline.
+   * A fixed size is available for the rare case where the gap between two
+   * items differs from the container's rhythm.
+   */
+  .ds-spacer {
+    flex: 1 1 auto;
+    /* Never a hit target and never announced. */
+    pointer-events: none;
+  }
+
+  .ds-spacer[data-ds-size] {
+    flex: 0 0 auto;
+    block-size: var(--ds-_gap, var(--ds-space-4));
+    inline-size: var(--ds-_gap, var(--ds-space-4));
+  }
+
+  .ds-spacer[data-ds-size="1"] { --ds-_gap: var(--ds-space-1); }
+  .ds-spacer[data-ds-size="2"] { --ds-_gap: var(--ds-space-2); }
+  .ds-spacer[data-ds-size="4"] { --ds-_gap: var(--ds-space-4); }
+  .ds-spacer[data-ds-size="8"] { --ds-_gap: var(--ds-space-8); }
+  .ds-spacer[data-ds-size="12"] { --ds-_gap: var(--ds-space-12); }
+
+  /* --- Divider ---------------------------------------------------------- */
+
+  /*
+   * Listed as both a primitive and a Tier 1 component; it is one implementation.
+   * On an <hr> it is semantic and announced as a separator; on any other
+   * element it is decorative and must be hidden from assistive technology by
+   * the author.
+   */
+  .ds-divider {
+    border: none;
+    background-color: var(--ds-color-border-subtle);
+    margin: 0;
+  }
+
+  .ds-divider:not([data-ds-orientation="vertical"]) {
+    block-size: var(--ds-border-width-interactive);
+    inline-size: 100%;
+  }
+
+  .ds-divider[data-ds-orientation="vertical"] {
+    align-self: stretch;
+    inline-size: var(--ds-border-width-interactive);
+    /* Fills the flex line it sits in rather than needing an explicit height. */
+    min-block-size: 100%;
+  }
+
+  .ds-divider[data-ds-emphasis="strong"] { background-color: var(--ds-color-border-default); }
+}
+
+/**
+ * Content primitives: Text, Heading, Icon.
+ *
+ * These carry the type roles from @ds/tokens onto arbitrary elements, so a
+ * <span> can be a label and a <div> can be a caption without either one
+ * assembling size, weight and line height by hand.
+ */
+
+@layer ds.components {
+  /* --- Text ------------------------------------------------------------- */
+
+  .ds-text {
+    font-family: var(--ds-typography-body-md-font-family);
+    font-size: var(--ds-typography-body-md-font-size);
+    font-weight: var(--ds-typography-body-md-font-weight);
+    line-height: var(--ds-typography-body-md-line-height);
+    letter-spacing: var(--ds-typography-body-md-letter-spacing);
+    margin: 0;
+  }
+
+  .ds-text[data-ds-variant="body-lg"] {
+    font-size: var(--ds-typography-body-lg-font-size);
+    line-height: var(--ds-typography-body-lg-line-height);
+  }
+
+  .ds-text[data-ds-variant="body-sm"] {
+    font-size: var(--ds-typography-body-sm-font-size);
+    line-height: var(--ds-typography-body-sm-line-height);
+  }
+
+  .ds-text[data-ds-variant="label"] {
+    font-size: var(--ds-typography-label-font-size);
+    font-weight: var(--ds-typography-label-font-weight);
+    line-height: var(--ds-typography-label-line-height);
+  }
+
+  .ds-text[data-ds-variant="caption"] {
+    font-size: var(--ds-typography-caption-font-size);
+    line-height: var(--ds-typography-caption-line-height);
+    letter-spacing: var(--ds-typography-caption-letter-spacing);
+  }
+
+  .ds-text[data-ds-variant="code"] {
+    font-family: var(--ds-typography-code-font-family);
+    font-size: var(--ds-typography-code-font-size);
+    line-height: var(--ds-typography-code-line-height);
+  }
+
+  /*
+   * Colour is named by role. There is deliberately no "muted" or "grey":
+   * an appearance-based name stops being true in another theme, which is the
+   * same rule the token naming grammar enforces.
+   */
+  .ds-text[data-ds-color="primary"] { color: var(--ds-color-text-primary); }
+  .ds-text[data-ds-color="secondary"] { color: var(--ds-color-text-secondary); }
+  .ds-text[data-ds-color="disabled"] { color: var(--ds-color-text-disabled); }
+  .ds-text[data-ds-color="inverse"] { color: var(--ds-color-text-inverse); }
+  .ds-text[data-ds-color="link"] { color: var(--ds-color-text-link); }
+  .ds-text[data-ds-color="success"] { color: var(--ds-color-feedback-success-text); }
+  .ds-text[data-ds-color="warning"] { color: var(--ds-color-feedback-warning-text); }
+  .ds-text[data-ds-color="error"] { color: var(--ds-color-feedback-error-text); }
+  .ds-text[data-ds-color="info"] { color: var(--ds-color-feedback-info-text); }
+
+  .ds-text[data-ds-weight="regular"] { font-weight: var(--ds-font-weight-400); }
+  .ds-text[data-ds-weight="medium"] { font-weight: var(--ds-font-weight-500); }
+  .ds-text[data-ds-weight="semibold"] { font-weight: var(--ds-font-weight-600); }
+  .ds-text[data-ds-weight="bold"] { font-weight: var(--ds-font-weight-700); }
+
+  .ds-text[data-ds-align="start"] { text-align: start; }
+  .ds-text[data-ds-align="center"] { text-align: center; }
+  .ds-text[data-ds-align="end"] { text-align: end; }
+
+  /*
+   * Truncation is opt-in and always to a line count, never a character count.
+   * The full text stays in the DOM, so a screen reader still reads it and the
+   * author is expected to expose it on hover or focus as well.
+   */
+  .ds-text[data-ds-truncate] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ds-_text-lines, 1);
+    overflow: hidden;
+  }
+
+  .ds-text[data-ds-truncate="2"] { --ds-_text-lines: 2; }
+  .ds-text[data-ds-truncate="3"] { --ds-_text-lines: 3; }
+
+  /* --- Heading ---------------------------------------------------------- */
+
+  /*
+   * `data-ds-level` sets the *appearance*. The element still sets the
+   * semantics, so an <h2> can look like a level-4 heading without breaking the
+   * document outline — which is exactly what a screen-reader user navigating
+   * by heading depends on. Choosing a heading level for its size is one of the
+   * most common accessibility regressions in a design system; separating the
+   * two is how this one prevents it.
+   */
+  .ds-heading {
+    color: var(--ds-color-text-primary);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .ds-heading[data-ds-level="display"] {
+    font-family: var(--ds-typography-display-font-family);
+    font-size: var(--ds-typography-display-font-size);
+    font-weight: var(--ds-typography-display-font-weight);
+    line-height: var(--ds-typography-display-line-height);
+    letter-spacing: var(--ds-typography-display-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="1"] {
+    font-size: var(--ds-typography-heading-1-font-size);
+    font-weight: var(--ds-typography-heading-1-font-weight);
+    line-height: var(--ds-typography-heading-1-line-height);
+    letter-spacing: var(--ds-typography-heading-1-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="2"] {
+    font-size: var(--ds-typography-heading-2-font-size);
+    font-weight: var(--ds-typography-heading-2-font-weight);
+    line-height: var(--ds-typography-heading-2-line-height);
+    letter-spacing: var(--ds-typography-heading-2-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="3"] {
+    font-size: var(--ds-typography-heading-3-font-size);
+    font-weight: var(--ds-typography-heading-3-font-weight);
+    line-height: var(--ds-typography-heading-3-line-height);
+  }
+
+  .ds-heading[data-ds-level="4"] {
+    font-size: var(--ds-typography-heading-4-font-size);
+    font-weight: var(--ds-typography-heading-4-font-weight);
+    line-height: var(--ds-typography-heading-4-line-height);
+  }
+
+  .ds-heading[data-ds-level="5"] {
+    font-size: var(--ds-typography-heading-5-font-size);
+    font-weight: var(--ds-typography-heading-5-font-weight);
+    line-height: var(--ds-typography-heading-5-line-height);
+  }
+
+  .ds-heading[data-ds-level="6"] {
+    font-size: var(--ds-typography-heading-6-font-size);
+    font-weight: var(--ds-typography-heading-6-font-weight);
+    line-height: var(--ds-typography-heading-6-line-height);
+  }
+
+  /* --- Icon ------------------------------------------------------------- */
+
+  /*
+   * `currentcolor` is the whole design: the icon inherits text colour, so it
+   * is correct in every theme with no colour tokens of its own and no way to
+   * fall out of sync with one.
+   */
+  .ds-icon {
+    block-size: var(--ds-_icon-size, var(--ds-size-icon-md));
+    color: inherit;
+    display: inline-block;
+    fill: none;
+    flex: none;
+    inline-size: var(--ds-_icon-size, var(--ds-size-icon-md));
+    stroke: currentcolor;
+    /* Aligns to cap height rather than baseline, so an icon beside a label
+       looks centred instead of sunk. */
+    vertical-align: -0.125em; /* ds-allow: optical alignment to cap height, relative to the glyph rather than a value on any scale */
+  }
+
+  .ds-icon[data-ds-size="sm"] { --ds-_icon-size: var(--ds-size-icon-sm); }
+  .ds-icon[data-ds-size="md"] { --ds-_icon-size: var(--ds-size-icon-md); }
+  .ds-icon[data-ds-size="lg"] { --ds-_icon-size: var(--ds-size-icon-lg); }
+  .ds-icon[data-ds-size="xl"] { --ds-_icon-size: var(--ds-size-icon-xl); }
+
+  .ds-icon[data-ds-fill] {
+    fill: currentcolor;
+    stroke: none;
+  }
+}
+
+/**
+ * Utilities — single-purpose classes, in the highest DS layer.
+ *
+ * `ds.utilities` sits above `ds.components` so a utility beats a component
+ * style, which is what makes it useful. It stays deliberately tiny: a utility
+ * for every CSS property would be a second, competing styling system.
+ */
+
+@layer ds.utilities {
+  /*
+   * VisuallyHidden — available to assistive technology, invisible on screen.
+   *
+   * The clip-rect technique rather than `display: none` or `visibility:
+   * hidden`, both of which remove the content from the accessibility tree
+   * entirely. `white-space: nowrap` stops long text reflowing the page from
+   * inside the 1px box.
+   */
+  .ds-visually-hidden {
+    block-size: 1px; /* ds-allow: the clip-rect technique needs a real 1px box; a token value would break it */
+    clip-path: inset(50%);
+    inline-size: 1px; /* ds-allow: as above — paired with block-size, this is the technique, not a design value */
+    margin: -1px; /* ds-allow: as above — pulls the 1px box out of flow so it cannot affect layout */
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  /*
+   * The focusable variant: a skip link is visually hidden until it takes
+   * keyboard focus, at which point it must become fully visible — otherwise
+   * focus lands somewhere the user cannot see (WCAG 2.2 SC 2.4.11).
+   */
+  .ds-visually-hidden--focusable:focus,
+  .ds-visually-hidden--focusable:focus-within {
+    background-color: var(--ds-color-background-surface);
+    block-size: auto;
+    box-shadow: var(--ds-elevation-surface-overlay);
+    clip-path: none;
+    color: var(--ds-color-text-primary);
+    inline-size: auto;
+    inset-block-start: var(--ds-space-2);
+    inset-inline-start: var(--ds-space-2);
+    margin: 0;
+    padding: var(--ds-space-inset-sm);
+    white-space: normal;
+    z-index: 100;
+  }
+
+  /*
+   * FocusRing — the same indicator the base layer applies to :focus-visible,
+   * available as a class for a composite widget whose focus lives on a child
+   * but should be drawn around the wrapper.
+   */
+  .ds-focus-ring:has(:focus-visible),
+  .ds-focus-ring[data-ds-focused] {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-border-width-focus);
+  }
+
+  /* Suppresses the inner element's own ring so the two do not stack. */
+  .ds-focus-ring :focus-visible {
+    outline: none;
   }
 }

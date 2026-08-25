@@ -25,7 +25,18 @@ describe("the committed CSS source", () => {
   it("references only tokens @ds/tokens publishes", async () => {
     const { used, tokenNames } = await validateAll();
     expect(used.size).toBeGreaterThan(50);
-    expect([...used].filter((n) => !tokenNames.has(n))).toEqual([]);
+    // `--ds-_name` is the reserved internal prefix: a knob a primitive sets
+    // and reads itself, deliberately not a token. Everything else must be one.
+    const public_ = [...used].filter((n) => !n.startsWith("--ds-_"));
+    expect(public_.filter((n) => !tokenNames.has(n))).toEqual([]);
+  });
+
+  it("keeps internal custom properties out of the token namespace", async () => {
+    const { used, tokenNames } = await validateAll();
+    const internal = [...used].filter((n) => n.startsWith("--ds-_"));
+    expect(internal.length).toBeGreaterThan(0);
+    // An internal name must never collide with a published token.
+    expect(internal.filter((n) => tokenNames.has(n))).toEqual([]);
   });
 
   it("documents every exception to the no-hardcoded-values rule", async () => {
@@ -51,9 +62,16 @@ describe("cascade layers", () => {
     expect(errorsOf(validateLayers(fixture(css, "layers.css")))).toMatch(/No `@layer` order declaration/);
   });
 
-  it("rejects Phase 1 rules landing in ds.components", () => {
-    const css = `${LAYERS}\n@layer ds.components { .ds-button { color: var(--ds-color-text-primary); } }`;
-    expect(errorsOf(validateLayers(fixture(css, "layers.css")))).toMatch(/Components belong to Phase 2/);
+  it("rejects a component selector in ds.theme", () => {
+    // Themes reassign tokens. A component selector there would break
+    // "themes override semantic tokens, never component styles" (ADR-0003).
+    const css = `${LAYERS}\n@layer ds.theme { .ds-button { color: var(--ds-color-text-primary); } }`;
+    expect(errorsOf(validateLayers(fixture(css, "layers.css")))).toMatch(/would break/);
+  });
+
+  it("allows rules in ds.components and ds.utilities", () => {
+    const css = `${LAYERS}\n@layer ds.components { .ds-stack { display: flex; } }\n@layer ds.utilities { .ds-visually-hidden { position: absolute; } }`;
+    expect(validateLayers(fixture(css, "layers.css")).errors).toEqual([]);
   });
 });
 
@@ -177,6 +195,83 @@ describe("outputs", () => {
 
   it("minifies to a meaningfully smaller file", () => {
     expect(files["ds.min.css"].length).toBeLessThan(files["ds.css"].length * 0.7);
+  });
+});
+
+describe("layout primitives", () => {
+  let css;
+  beforeAll(async () => {
+    ({ files: css } = await buildArtefacts());
+    css = css["ds.css"];
+  });
+
+  it("ships every documented primitive", () => {
+    for (const name of [
+      "ds-box", "ds-stack", "ds-inline", "ds-grid", "ds-container",
+      "ds-spacer", "ds-divider", "ds-text", "ds-heading", "ds-icon",
+      "ds-visually-hidden", "ds-focus-ring",
+    ]) {
+      expect(css, `${name} is missing`).toContain(`.${name}`);
+    }
+  });
+
+  it("gives no primitive an outer margin", () => {
+    // Principle 6: spacing between siblings belongs to the parent, or the
+    // primitive cannot be composed.
+    const offenders = [];
+    postcss.parse(css, { from: "ds.css" }).walkRules((rule) => {
+      if (!/^\.ds-(box|stack|inline|grid|text|heading|icon|spacer|divider)\b/.test(rule.selector)) return;
+      rule.walkDecls(/^margin(-block|-inline)?(-start|-end|-top|-bottom|-left|-right)?$/, (decl) => {
+        // `margin: 0` and `margin-inline: auto` (Container centring) are resets,
+        // not spacing decisions.
+        if (/^(0|auto|-1px)$/.test(decl.value.trim())) return;
+        offenders.push(`${rule.selector} { ${decl.prop}: ${decl.value} }`);
+      });
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it("enumerates the gap scale rather than accepting arbitrary values", () => {
+    // `data-ds-gap="4"` works; `data-ds-gap="17px"` does nothing. The
+    // enumeration is the enforcement of "token values only".
+    for (const step of ["0", "1", "2", "4", "8", "20"]) {
+      expect(css).toContain(`[data-ds-gap="${step}"]`);
+    }
+    expect(css).toContain('.ds-stack[data-ds-gap="md"]');
+  });
+
+  it("separates a heading's semantic level from its visual level", () => {
+    // The element carries the outline; data-ds-level carries the size.
+    expect(css).toContain('.ds-heading[data-ds-level="5"]');
+    expect(css).toMatch(/\.ds-heading\s*\{[^}]*margin:\s*0/);
+  });
+
+  it("puts VisuallyHidden in ds.utilities so it can beat a component style", () => {
+    const utilities = css.slice(css.indexOf("@layer ds.utilities"));
+    expect(utilities).toContain(".ds-visually-hidden");
+  });
+
+  it("keeps VisuallyHidden in the accessibility tree", () => {
+    // display:none and visibility:hidden both remove it entirely.
+    const rule = css.slice(css.indexOf(".ds-visually-hidden {"), css.indexOf(".ds-visually-hidden--focusable"));
+    expect(rule).toContain("clip-path");
+    expect(rule).not.toMatch(/display:\s*none/);
+    expect(rule).not.toMatch(/visibility:\s*hidden/);
+  });
+
+  it("makes the focusable variant fully visible on focus", () => {
+    expect(css).toMatch(/\.ds-visually-hidden--focusable:focus[^{]*\{[^}]*clip-path:\s*none/);
+  });
+
+  it("sizes Grid by its container, not the viewport", () => {
+    const grid = css.slice(css.indexOf(".ds-grid {"));
+    expect(grid).toContain("@container");
+    expect(css.slice(css.indexOf(".ds-grid {"), css.indexOf(".ds-container {"))).not.toContain("@media");
+  });
+
+  it("reads component tokens for Container and Grid dimensions", () => {
+    expect(css).toContain("var(--ds-container-max-lg)");
+    expect(css).toContain("var(--ds-grid-column-min)");
   });
 });
 

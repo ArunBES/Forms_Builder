@@ -163,6 +163,12 @@ $ds-font-letter-spacing-normal: var(--ds-font-letter-spacing-normal);
 $ds-font-letter-spacing-wide: var(--ds-font-letter-spacing-wide);
 $ds-border-width-interactive: var(--ds-border-width-interactive);
 $ds-border-width-focus: var(--ds-border-width-focus);
+$ds-container-max-prose: var(--ds-container-max-prose);
+$ds-container-max-sm: var(--ds-container-max-sm);
+$ds-container-max-md: var(--ds-container-max-md);
+$ds-container-max-lg: var(--ds-container-max-lg);
+$ds-container-max-xl: var(--ds-container-max-xl);
+$ds-grid-column-min: var(--ds-grid-column-min);
 $ds-typography-display-font-family: var(--ds-typography-display-font-family);
 $ds-typography-display-font-size: var(--ds-typography-display-font-size);
 $ds-typography-display-font-weight: var(--ds-typography-display-font-weight);
@@ -418,6 +424,12 @@ $ds-light-values: (
   "font.letter-spacing.wide": "0.01em",
   "border.width.interactive": "1px",
   "border.width.focus": "2px",
+  "container.max.prose": "70ch",
+  "container.max.sm": "40rem",
+  "container.max.md": "48rem",
+  "container.max.lg": "64rem",
+  "container.max.xl": "80rem",
+  "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",
   "typography.display.font-weight": "700",
@@ -671,6 +683,12 @@ $ds-dark-values: (
   "font.letter-spacing.wide": "0.01em",
   "border.width.interactive": "1px",
   "border.width.focus": "2px",
+  "container.max.prose": "70ch",
+  "container.max.sm": "40rem",
+  "container.max.md": "48rem",
+  "container.max.lg": "64rem",
+  "container.max.xl": "80rem",
+  "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",
   "typography.display.font-weight": "700",
