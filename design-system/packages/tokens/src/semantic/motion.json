@@ -1,0 +1,15 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Motion intents. Reduced motion is handled at this layer by the CSS formatter, so no component can forget it.",
+    "state": { "$value": "{duration.fast}", "$description": "Hover and focus feedback" },
+    "transition": { "$value": "{duration.normal}", "$description": "Enter and exit" },
+    "overlay": { "$value": "{duration.slow}", "$description": "Dialogs, drawers, large surfaces" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "default": { "$value": "{easing.standard}" },
+    "enter": { "$value": "{easing.entrance}" },
+    "leave": { "$value": "{easing.exit}" }
+  }
+}

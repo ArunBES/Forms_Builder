@@ -4,12 +4,19 @@ Rules for AI-assisted contributions to the design system in this repository.
 
 ## Current phase
 
-**Phase 0 — Discovery & Architecture. Awaiting team approval.**
+**Phase 1 — Token foundation.** Phase 0 was approved. `@ds/tokens` is complete
+and lives in [design-system/packages/tokens](design-system/packages/tokens/README.md).
 
-Do **not** create packages, components, token files or framework code until the
-architecture proposal in [docs/architecture/DISCOVERY.md](docs/architecture/DISCOVERY.md)
-is approved. If asked to build something the roadmap places in a later phase,
-say so and ask before proceeding.
+Next in Phase 1: `@ds/styles` (reset, base CSS, cascade layers) and the docs
+site skeleton. Components and framework adapters belong to Phases 2–4 — if
+asked to build one now, say which phase it belongs to and confirm before
+proceeding.
+
+Before changing tokens, read
+[design-system/packages/tokens/README.md](design-system/packages/tokens/README.md)
+and run `pnpm --filter @ds/tokens validate`. The pipeline enforces most of the
+hard rules below mechanically; a change that fails a gate is a change to
+reconsider, not a gate to work around.
 
 ## Before implementing anything
 

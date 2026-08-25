@@ -1,0 +1,24 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing intents. The inset/stack/inline split is deliberate: it lets a future density mode change padding without changing the gaps between blocks, because the two intents are named separately rather than both being space.4.",
+    "inset": {
+      "$description": "Padding inside a surface",
+      "sm": { "$value": "{space.3}" },
+      "md": { "$value": "{space.4}" },
+      "lg": { "$value": "{space.6}" }
+    },
+    "stack": {
+      "$description": "Vertical gap between blocks",
+      "sm": { "$value": "{space.2}" },
+      "md": { "$value": "{space.4}" },
+      "lg": { "$value": "{space.6}" }
+    },
+    "inline": {
+      "$description": "Horizontal gap between inline items",
+      "sm": { "$value": "{space.1}" },
+      "md": { "$value": "{space.2}" },
+      "lg": { "$value": "{space.4}" }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing scale. 4px base unit; the token name is the multiplier, not the pixel value, so a future density mode can change the base without renaming a single token. Sparse on purpose — every extra step is a decision handed back to the consumer.",
+    "0": { "$value": "0" },
+    "1": { "$value": "4px" },
+    "2": { "$value": "8px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "6": { "$value": "24px" },
+    "8": { "$value": "32px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" },
+    "20": { "$value": "80px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Border radius scale. Radius scales with surface size: a 6px radius on a dialog looks mean, a 12px radius on an input looks like a toy. When nesting, an inner radius should be one step below its container.",
+    "none": { "$value": "0" },
+    "xs": { "$value": "2px" },
+    "sm": { "$value": "4px" },
+    "md": { "$value": "6px" },
+    "lg": { "$value": "8px" },
+    "xl": { "$value": "12px" },
+    "full": { "$value": "9999px" }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$description": "Border widths. `thick` is the focus-ring width; WCAG 2.2 SC 2.4.13 wants a perimeter of at least 2px.",
+    "none": { "$value": "0" },
+    "thin": { "$value": "1px" },
+    "thick": { "$value": "2px" }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Layout breakpoints, mobile-first. Four ranges only — these are the widths at which layout genuinely changes, not an inventory of hardware. Expressed in px rather than rem: a rem breakpoint shifts when the user changes their font size, which would change the layout they are in.",
+    "sm": { "$value": "480px" },
+    "md": { "$value": "768px" },
+    "lg": { "$value": "1024px" },
+    "xl": { "$value": "1280px" }
+  },
+  "size": {
+    "icon": {
+      "$type": "dimension",
+      "$description": "Icon sizes. Icons used at 16px are drawn on a 16px grid, not scaled down from 24px — a scaled 24px drawing renders 1px strokes that go fuzzy at non-integer device pixel ratios.",
+      "sm": { "$value": "16px" },
+      "md": { "$value": "20px" },
+      "lg": { "$value": "24px" },
+      "xl": { "$value": "32px" }
+    }
+  }
+}

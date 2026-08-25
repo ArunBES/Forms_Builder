@@ -1,0 +1,51 @@
+{
+  "$description": "Documented foreground/background pairs and their WCAG 2.2 targets. Pairs name SEMANTIC tokens, so every theme is checked automatically the moment it exists — a new theme cannot ship with a contrast regression, and a palette tweak that breaks a pair fails the build rather than an audit. This file is the productionised form of docs/design/palette-verification.js.",
+  "targets": {
+    "text": { "ratio": 4.5, "criterion": "WCAG 2.2 SC 1.4.3 (normal text)" },
+    "largeText": { "ratio": 3.0, "criterion": "WCAG 2.2 SC 1.4.3 (large text)" },
+    "nonText": { "ratio": 3.0, "criterion": "WCAG 2.2 SC 1.4.11 (UI components and graphics)" }
+  },
+  "pairs": [
+    { "foreground": "color.text.primary", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.text.primary", "background": "color.background.canvas", "target": "text" },
+    { "foreground": "color.text.primary", "background": "color.background.subtle", "target": "text" },
+    { "foreground": "color.text.secondary", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.text.secondary", "background": "color.background.canvas", "target": "text" },
+    { "foreground": "color.text.link", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.text.link", "background": "color.background.canvas", "target": "text" },
+    { "foreground": "color.text.inverse", "background": "color.background.inverse", "target": "text" },
+
+    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.default", "target": "text" },
+    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.hover", "target": "text" },
+    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.active", "target": "text" },
+    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.default", "target": "text" },
+    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.hover", "target": "text" },
+    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.active", "target": "text" },
+
+    { "foreground": "color.action.primary.background.default", "background": "color.background.canvas", "target": "nonText" },
+    { "foreground": "color.action.primary.background.default", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.action.danger.background.default", "background": "color.background.canvas", "target": "nonText" },
+
+    { "foreground": "color.border.interactive", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.border.interactive", "background": "color.background.canvas", "target": "nonText" },
+    { "foreground": "color.border.focus", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.border.focus", "background": "color.background.canvas", "target": "nonText" },
+
+    { "foreground": "color.feedback.success.text", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.feedback.warning.text", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.feedback.error.text", "background": "color.background.surface", "target": "text" },
+    { "foreground": "color.feedback.info.text", "background": "color.background.surface", "target": "text" },
+
+    { "foreground": "color.feedback.success.icon", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.feedback.warning.icon", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.feedback.error.icon", "background": "color.background.surface", "target": "nonText" },
+    { "foreground": "color.feedback.info.icon", "background": "color.background.surface", "target": "nonText" }
+  ],
+  "exempt": [
+    {
+      "foreground": "color.text.disabled",
+      "background": "color.background.surface",
+      "reason": "WCAG 2.2 SC 1.4.3 exempts disabled controls. The low ratio is deliberate — it is what makes the control read as disabled. Because of this exemption, disabled state is never the only signal that a control is unavailable; a reason is always available in adjacent text."
+    }
+  ]
+}

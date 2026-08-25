@@ -22,8 +22,10 @@ color.brand.900             →  "a particular dark indigo"      ← primitive, 
 
 ## Colour semantics
 
-Light and dark mappings, with every documented pair contrast-verified by
-[`palette-verification.js`](../design/palette-verification.js).
+Light and dark mappings, with every documented pair contrast-verified by the
+token pipeline's contrast gate (`pnpm --filter @ds/tokens validate -- --contrast`).
+The authoritative values are `packages/tokens/src/theme/*.json`; the table below
+is documentation of the roles.
 
 | Semantic token | Light | Dark | Role |
 |---|---|---|---|
@@ -89,19 +91,24 @@ because the two intents are named separately rather than both being `space.4`.
 ## Structure
 
 ```text
-packages/tokens/src/semantic/
-├── color.json          # base (light) definitions
+packages/tokens/src/semantic/     # theme-invariant semantics
 ├── space.json
 ├── typography.json
 ├── elevation.json
 ├── motion.json
 └── border.json
 
-packages/tokens/src/theme/
-├── light.json          # explicit, even though it matches base
+packages/tokens/src/theme/        # everything a theme reassigns
+├── light.json                    # the default, emitted on :root
 └── dark.json
+
+packages/tokens/src/themes.json   # names the default explicitly
+packages/tokens/src/contrast-pairs.json
 ```
 
-`light.json` is written out explicitly rather than being implied by the base, so
-that theme-completeness validation has two comparable files and no theme is
+**Colour semantics live only in `theme/*.json`.** The Phase 0 proposal placed
+them in `semantic/color.json` as well, with the theme files overriding — but
+every colour semantic is theme-dependent, so that meant two files defining one
+decision. `light.json` is written out explicitly rather than implied, so
+theme-completeness validation compares two symmetric files and no theme is
 special-cased.

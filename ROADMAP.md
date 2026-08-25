@@ -7,7 +7,7 @@ state.** No phase exists only to enable the next one.
 
 ---
 
-## Phase 0 — Discovery & Architecture  ← *we are here*
+## Phase 0 — Discovery & Architecture  ✅ *approved*
 
 **Goal:** agree the system before building it.
 
@@ -24,24 +24,30 @@ Deliverables (complete, awaiting review):
 **Exit:** team approves architecture, token strategy, principles, component
 strategy, technology choices, repository structure and this roadmap.
 
-**Nothing is implemented until that approval.**
+**Status: approved.** Implementation began with `@ds/tokens`.
 
 ---
 
-## Phase 1 — Token foundation
+## Phase 1 — Token foundation  ← *we are here*
 
 **Goal:** a single source of truth that produces working CSS.
 
-- `@ds/tokens`: DTCG JSON primitives, semantics, light + dark themes
-- Style Dictionary v4 build → CSS / SCSS / TS / JS / JSON
-- Validation: schema, references, naming, duplicates, layering, theme
-  completeness, **contrast**
-- `@ds/styles`: reset, base, cascade layers, theming attribute
-- Monorepo skeleton (pnpm + Turborepo + Changesets + TypeScript + CI)
-- Docs site skeleton with living foundation pages
+- ✅ `@ds/tokens`: DTCG JSON primitives, semantics, light + dark themes
+- ✅ Style Dictionary v5 build → CSS / SCSS / TS / JS / JSON
+- ✅ Validation: schema, references, naming, duplicates, layering, theme
+  completeness, **contrast** — plus generated-file drift, CSS name collisions
+  and the theme manifest
+- ✅ Monorepo skeleton (pnpm + Turborepo + Changesets + CI)
+- ⬜ `@ds/styles`: reset, base, cascade layers, theming attribute
+- ⬜ Docs site skeleton with living foundation pages
 
 **Exit:** `<link>` the stylesheet, set `data-ds-theme`, and colours/type/spacing
-switch. Contrast regressions fail CI.
+switch. Contrast regressions fail CI. **Both are true today** — `dist/tokens.css`
+is linkable with no build step, and the contrast gate blocks the build.
+
+The gate has already paid for itself: it caught `color.border.interactive` at
+2.90:1 against the page canvas, an SC 1.4.11 failure that the Phase 0 review had
+not spotted.
 
 **Usable output:** the existing Forms Builder app can adopt DS tokens
 immediately, before a single component exists.

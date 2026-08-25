@@ -1,0 +1,38 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "$description": "Two-layer shadows: a tight, near-opaque contact shadow plus a wider, softer ambient shadow. A single blur reads as fog rather than as height. Shadow colour is a tinted neutral (neutral.950 at low alpha) rather than pure black — black shadows over coloured surfaces read grey and dead. Colours are literal rgba here because these are primitives, and primitives are literals by definition; the tint is neutral.950 (#222429). Level 0 is an empty layer list, which formatters emit as `none`.",
+    "0": {
+      "$value": [],
+      "$description": "Flush content — no elevation"
+    },
+    "1": {
+      "$description": "Cards and resting surfaces",
+      "$value": [
+        { "color": "rgba(34, 36, 41, 0.06)", "offsetX": "0", "offsetY": "1px", "blur": "2px", "spread": "0" },
+        { "color": "rgba(34, 36, 41, 0.10)", "offsetX": "0", "offsetY": "1px", "blur": "3px", "spread": "0" }
+      ]
+    },
+    "2": {
+      "$description": "Dropdowns, menus, popovers",
+      "$value": [
+        { "color": "rgba(34, 36, 41, 0.06)", "offsetX": "0", "offsetY": "2px", "blur": "4px", "spread": "0" },
+        { "color": "rgba(34, 36, 41, 0.10)", "offsetX": "0", "offsetY": "4px", "blur": "8px", "spread": "0" }
+      ]
+    },
+    "3": {
+      "$description": "Dialogs and drawers",
+      "$value": [
+        { "color": "rgba(34, 36, 41, 0.08)", "offsetX": "0", "offsetY": "4px", "blur": "8px", "spread": "0" },
+        { "color": "rgba(34, 36, 41, 0.12)", "offsetX": "0", "offsetY": "12px", "blur": "24px", "spread": "0" }
+      ]
+    },
+    "4": {
+      "$description": "Toasts and transient overlays",
+      "$value": [
+        { "color": "rgba(34, 36, 41, 0.10)", "offsetX": "0", "offsetY": "8px", "blur": "16px", "spread": "0" },
+        { "color": "rgba(34, 36, 41, 0.14)", "offsetX": "0", "offsetY": "24px", "blur": "48px", "spread": "0" }
+      ]
+    }
+  }
+}

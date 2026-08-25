@@ -1,6 +1,6 @@
 # ADR-0002: Canonical token format and pipeline
 
-- **Status:** Proposed
+- **Status:** Accepted (amended in Phase 1)
 - **Date:** 2026-08-25
 - **Deciders:** Design System Core Team + Design
 
@@ -17,8 +17,10 @@ the source having to change when a new output is added.
   Group (DTCG)** draft format, in `packages/tokens/src/`, split by family
   (`color`, `dimension`, `typography`, `motion`, `elevation`, `border`) and by
   level (`primitive/`, `semantic/`, `component/`).
-- **Transformer:** **Style Dictionary v4** (native DTCG support, custom
-  formats/transforms, mature).
+- **Transformer:** **Style Dictionary v5** (native DTCG support, custom
+  formats/transforms, mature). *Amended in Phase 1: this ADR named v4, current
+  when the proposal was written. v5 is now the current major and has the same
+  DTCG properties the decision rested on.*
 - **Outputs:** CSS custom properties, theme CSS, SCSS, TypeScript, JavaScript,
   flat JSON.
 - **Validation runs before emit** — schema, references, naming grammar,

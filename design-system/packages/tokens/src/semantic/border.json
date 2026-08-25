@@ -1,0 +1,9 @@
+{
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "interactive": { "$value": "{border-width.thin}", "$description": "Form control borders" },
+      "focus": { "$value": "{border-width.thick}", "$description": "Focus ring — 2px minimum (WCAG 2.2 SC 2.4.13)" }
+    }
+  }
+}

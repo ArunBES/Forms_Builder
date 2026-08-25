@@ -1,0 +1,42 @@
+name: Design System
+
+on:
+  push:
+    paths: ["design-system/**", ".github/workflows/design-system.yml"]
+  pull_request:
+    paths: ["design-system/**", ".github/workflows/design-system.yml"]
+
+defaults:
+  run:
+    working-directory: design-system
+
+jobs:
+  tokens:
+    name: Tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: design-system/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fast checks first, so the common failure is reported in under a minute.
+      - name: Validate tokens
+        run: pnpm --filter @ds/tokens validate -- --contrast
+
+      - name: Test
+        run: pnpm --filter @ds/tokens test
+
+      # Generated artefacts are committed. This is what stops one being
+      # hand-edited, and what makes a token change show up as a readable diff.
+      - name: Check generated artefacts are current
+        run: pnpm --filter @ds/tokens check

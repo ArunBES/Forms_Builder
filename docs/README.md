@@ -1,9 +1,15 @@
 # Design System Documentation
 
-**Phase 0 — Discovery & Architecture. Nothing is implemented yet.**
+**Phase 1 — Token foundation.** Phase 0 was approved; `@ds/tokens` is built.
 
 Start here: **[Discovery & Architecture Report](architecture/DISCOVERY.md)** —
 the eight discovery answers in one document, with links to everything else.
+
+| | |
+|---|---|
+| **Code** | [`design-system/`](../design-system/README.md) — the pnpm workspace |
+| **Shipped** | [`@ds/tokens`](../design-system/packages/tokens/README.md) — canonical tokens, six outputs, ten validation gates |
+| **Next** | `@ds/styles` (reset, base CSS, cascade layers) |
 
 ## Top-level documents
 
@@ -35,7 +41,7 @@ the eight discovery answers in one document, with links to everything else.
 | [MOTION.md](design/MOTION.md) | Duration, easing, reduced motion |
 | [ICONOGRAPHY.md](design/ICONOGRAPHY.md) | Grid, stroke, sizing, accessibility, naming |
 | [RESPONSIVE.md](design/RESPONSIVE.md) | Breakpoints, container queries, fluid sizing |
-| [palette-verification.js](design/palette-verification.js) | Reproduces every hex and ratio: `node docs/design/palette-verification.js` |
+| *(contrast verification)* | Now owned by the token pipeline: `pnpm --filter @ds/tokens validate -- --contrast` |
 
 ## Tokens
 

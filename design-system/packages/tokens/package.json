@@ -1,0 +1,33 @@
+{
+  "name": "@ds/tokens",
+  "version": "0.1.0",
+  "description": "Canonical design tokens. DTCG JSON source, multi-format outputs.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "src", "README.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./themes/light.css": "./dist/themes/light.css",
+    "./themes/dark.css": "./dist/themes/dark.css",
+    "./tokens.scss": "./dist/_tokens.scss",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate:color": "node scripts/generate-color-primitives.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.5.2",
+    "vitest": "^4.1.11"
+  }
+}

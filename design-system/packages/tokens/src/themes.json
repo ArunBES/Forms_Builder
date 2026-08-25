@@ -1,0 +1,5 @@
+{
+  "$description": "Theme manifest. The default theme is emitted on :root, so an unconfigured page is still correct — which makes naming it explicitly a decision rather than an accident of alphabetical ordering.",
+  "default": "light",
+  "order": ["light", "dark"]
+}

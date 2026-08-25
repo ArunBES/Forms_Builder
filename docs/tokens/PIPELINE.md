@@ -11,7 +11,7 @@ packages/tokens/src/**.json          DTCG source — the only hand-edited files
         [ VALIDATE ]                 fails the build before anything is emitted
               │
               ▼
-     Style Dictionary v4
+     Style Dictionary v5
               │
    ┌──────────┼──────────┬───────────┬──────────┬──────────┐
    ▼          ▼          ▼           ▼          ▼          ▼
@@ -36,13 +36,19 @@ Validation runs **before** emit, so a broken token set never produces output.
 | **Layering** | Component token → primitive, skipping semantics; or a component CSS file referencing a primitive | The layering rule is the architecture; unenforced, it decays |
 | **Theme completeness** | A theme omits any semantic token | Silent inheritance is the worst failure mode |
 | **Contrast** | A documented pair misses its WCAG target in any theme | **Turns an accessibility regression into a build failure** |
-| **Orphans** | A semantic token no consumer references (warning) | Surfaces dead vocabulary for cleanup |
+| **Generated** | `primitive/color.json` was hand-edited rather than regenerated | The ramps are generated; editing hexes by hand desynchronises them from the curve |
+| **CSS names** | Two token paths flatten to one custom property | Paths are hierarchical, custom properties are flat; the later one would silently win |
+| **Theme manifest** | A theme file is unregistered, or the default names a theme that does not exist | Which theme lands on `:root` must be a decision, not an alphabetical accident |
+| **Orphans** | A primitive no semantic token references (warning) | Surfaces dead vocabulary for cleanup |
 
 The contrast gate is the one that repays the pipeline's whole cost. Contrast
 errors are invisible in review, trivially introduced by a "small palette tweak",
-and expensive to find in an audit. See
-[`palette-verification.js`](../design/palette-verification.js) for the Phase 0
-prototype of this check.
+and expensive to find in an audit.
+
+It earned its place on its first run, catching `color.border.interactive` at
+2.90:1 against the page canvas — below the 3:1 SC 1.4.11 requires for form
+control borders. The Phase 0 proposal had checked that token against the card
+surface but not against the page background.
 
 ## Outputs
 
@@ -69,10 +75,29 @@ be a formatter added to the build — never a change to the token source. If a
 proposed output requires restructuring the source, the source is wrong or the
 output does not belong in this pipeline.
 
-## Commands (Phase 1)
+## Commands
 
 ```bash
-pnpm --filter @ds/tokens build      # validate then emit
-pnpm --filter @ds/tokens validate   # validate only
-pnpm --filter @ds/tokens check      # rebuild and fail on any diff (CI)
+pnpm --filter @ds/tokens validate               # every gate; emits nothing
+pnpm --filter @ds/tokens validate -- --contrast # + the full contrast report
+pnpm --filter @ds/tokens build                  # validate, then emit dist/
+pnpm --filter @ds/tokens check                  # rebuild and fail on any dist/ drift
+pnpm --filter @ds/tokens test                   # 47 tests
 ```
+
+## What the outputs actually look like
+
+CSS **keeps the reference chain** rather than flattening it:
+
+```css
+--ds-color-neutral-900: #35383e;                        /* primitive */
+--ds-color-text-primary: var(--ds-color-neutral-900);   /* semantic  */
+```
+
+That is what makes a consumer's single-primitive override cascade, what puts the
+chain in DevTools, and what lets the reduced-motion block zero four duration
+primitives instead of every duration in the system.
+
+JS, TS and JSON outputs carry **resolved** values, because their consumers want
+the value rather than the chain. Both come from one Style Dictionary run per
+theme.

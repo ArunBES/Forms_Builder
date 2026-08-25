@@ -1,0 +1,50 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$description": "System font stacks. No web font ships in v1: zero network cost, no FOUT, no licensing, broad script coverage. A brand typeface is a token swap — which is precisely why the stack is a token.",
+      "sans": {
+        "$value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+      },
+      "mono": {
+        "$value": "ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Type scale, roughly 1.2 modular, snapped to whole pixels at a 16px root and expressed in rem so it honours the user's browser font size (WCAG SC 1.4.4).",
+      "100": { "$value": "0.75rem", "$description": "12px — captions, legal, table meta" },
+      "200": { "$value": "0.875rem", "$description": "14px — labels, help text, dense UI" },
+      "300": { "$value": "1rem", "$description": "16px — body default" },
+      "400": { "$value": "1.125rem", "$description": "18px — lead paragraph" },
+      "500": { "$value": "1.25rem", "$description": "20px — H4" },
+      "600": { "$value": "1.5rem", "$description": "24px — H3" },
+      "700": { "$value": "1.875rem", "$description": "30px — H2" },
+      "800": { "$value": "2.25rem", "$description": "36px — H1" },
+      "900": { "$value": "3rem", "$description": "48px — display" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "Four weights only. Hierarchy comes from size and colour first, weight second. No weights below 400 — they read as low contrast at small sizes even when the measured ratio passes.",
+      "400": { "$value": 400 },
+      "500": { "$value": 500 },
+      "600": { "$value": 600 },
+      "700": { "$value": 700 }
+    },
+    "line-height": {
+      "$type": "number",
+      "$description": "Unitless line-height ratios. Four steps realise the design language's rule that line height decreases as size increases: large type is paired with the tighter ratios, body copy with the looser ones.",
+      "tight": { "$value": 1.2, "$description": "Display and H1" },
+      "snug": { "$value": 1.3, "$description": "H2–H4, captions" },
+      "normal": { "$value": 1.5, "$description": "Body default" },
+      "relaxed": { "$value": 1.6, "$description": "Long-form and lead paragraphs" }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$description": "Optical correction applied by rule rather than per case: spacing tightens as size increases and loosens below 14px.",
+      "tight": { "$value": "-0.02em" },
+      "normal": { "$value": "0" },
+      "wide": { "$value": "0.01em" }
+    }
+  }
+}

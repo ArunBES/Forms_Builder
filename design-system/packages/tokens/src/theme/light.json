@@ -1,0 +1,152 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Light theme — the default. Semantic colour roles are defined here and reassigned by every other theme. Components read only these; they never reference a primitive.",
+    "background": {
+      "canvas": {
+        "$value": "{color.neutral.50}",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$value": "{color.neutral.0}",
+        "$description": "Cards, panels, menus"
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.0}",
+        "$description": "Popovers and dialogs — above surface"
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}",
+        "$description": "Table headers, inset areas"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}",
+        "$description": "Tooltips"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.900}",
+        "$description": "Body and headings"
+      },
+      "secondary": {
+        "$value": "{color.neutral.700}",
+        "$description": "Help text, captions"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Disabled labels. Intentionally below 4.5:1 so it reads as disabled — WCAG SC 1.4.3 exempts disabled controls. Disabled state is therefore never the only signal that a control is unavailable."
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$description": "Text on inverse and action surfaces"
+      },
+      "link": {
+        "$value": "{color.brand.700}",
+        "$description": "Links — always underlined"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.200}",
+        "$description": "Dividers and decorative rules"
+      },
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$description": "Card and container edges"
+      },
+      "interactive": {
+        "$value": "{color.neutral.600}",
+        "$description": "Form control borders. neutral.600 rather than neutral.500: neutral.500 measures 2.90:1 against the page canvas, below the 3:1 that SC 1.4.11 requires for UI component boundaries. Caught by the contrast gate."
+      },
+      "focus": {
+        "$value": "{color.brand.600}",
+        "$description": "Focus ring"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "default": {
+            "$value": "{color.brand.700}",
+            "$description": "Primary action at rest. Light theme uses brand.700 rather than brand.600: white on brand.600 measures 4.44:1, failing SC 1.4.3 by a hair. Dark theme inverts the action to a light fill with dark ink, because no brand mid-tone carries white text accessibly."
+          },
+          "hover": {
+            "$value": "{color.brand.800}",
+            "$description": "Primary action, pointer over"
+          },
+          "active": {
+            "$value": "{color.brand.900}",
+            "$description": "Primary action, pressed"
+          }
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$description": "Label on a primary action"
+        }
+      },
+      "danger": {
+        "background": {
+          "default": {
+            "$value": "{color.red.700}",
+            "$description": "Destructive action at rest"
+          },
+          "hover": {
+            "$value": "{color.red.800}",
+            "$description": "Destructive action, pointer over"
+          },
+          "active": {
+            "$value": "{color.red.900}",
+            "$description": "Destructive action, pressed"
+          }
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$description": "Label on a destructive action"
+        }
+      }
+    },
+    "feedback": {
+      "success": {
+        "text": {
+          "$value": "{color.green.700}",
+          "$description": "Success message text"
+        },
+        "icon": {
+          "$value": "{color.green.600}",
+          "$description": "Success icon and border"
+        }
+      },
+      "warning": {
+        "text": {
+          "$value": "{color.amber.700}",
+          "$description": "Warning message text"
+        },
+        "icon": {
+          "$value": "{color.amber.500}",
+          "$description": "Warning icon and border"
+        }
+      },
+      "error": {
+        "text": {
+          "$value": "{color.red.700}",
+          "$description": "Error message text"
+        },
+        "icon": {
+          "$value": "{color.red.600}",
+          "$description": "Error icon and border"
+        }
+      },
+      "info": {
+        "text": {
+          "$value": "{color.cyan.700}",
+          "$description": "Info message text"
+        },
+        "icon": {
+          "$value": "{color.cyan.600}",
+          "$description": "Info icon and border"
+        }
+      }
+    }
+  }
+}

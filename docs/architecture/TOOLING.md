@@ -13,7 +13,7 @@ removed.
 | Package manager | **pnpm** | Strict resolution makes "core imports no framework" mechanically true, not aspirational | npm, Yarn (permissive hoisting hides the violation) |
 | Task runner | **Turborepo** | Task graph + caching across 7 packages | Nx (heavier, more opinion than needed), raw scripts (no caching) |
 | Language | **TypeScript** strict | Shared contract types are how adapter APIs are kept identical | JSDoc (weaker guarantees at package boundaries) |
-| Token transform | **Style Dictionary v4** | DTCG input, many outputs, custom formats | Terrazzo (smaller ecosystem), hand-written (no validation) |
+| Token transform | **Style Dictionary v5** | DTCG input, many outputs, custom formats | Terrazzo (smaller ecosystem), hand-written (no validation) |
 | CSS | **Plain CSS + cascade layers** | Must work with a `<link>` tag and no build | Sass (build required), CSS-in-JS (framework-coupled), Tailwind (hard dependency) |
 | CSS post-processing | **PostCSS** (autoprefixer, minify only) | Browser support and payload | Anything that invents syntax |
 | Bundler | **tsup / esbuild** | Fast ESM + types for small TS packages | Rollup (more config), Webpack (wrong tool) |

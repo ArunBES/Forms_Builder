@@ -67,3 +67,26 @@ boundaries are already correct, and it is exactly what those boundaries are for.
 depends on team and release-process facts that belong to the reviewers rather
 than to the architecture. Everything else in Phase 0 is a recommendation with a
 rationale; this one needs a decision.
+
+## Where Phase 1 put it, pending that decision
+
+The design system lives in **`design-system/`** as a self-contained pnpm
+workspace:
+
+```text
+Forms_Builder/
+├── app/ components/ lib/     the existing Next.js app, untouched, still on npm
+├── docs/                     architecture, design, tokens, governance
+└── design-system/
+    ├── pnpm-workspace.yaml
+    ├── turbo.json
+    └── packages/tokens/      @ds/tokens
+```
+
+This was chosen because it keeps all three options cheap and risks nothing:
+the Forms Builder app is not moved, its npm lockfile is not disturbed, and
+nothing inside `design-system/` depends on its own path. Hoisting to the
+repository root (Option A) is a `git mv` plus a workspace glob; extracting to
+its own repository (Option B) is a `git filter-repo`.
+
+It is a placement, not an answer. The question above still needs a decision.

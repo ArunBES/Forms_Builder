@@ -1,0 +1,20 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Duration scales with distance and size, not with importance. Anything over 400ms in UI reads as slow rather than as elegant.",
+    "instant": { "$value": "0ms", "$description": "Reduced-motion target; state that must not lag" },
+    "fast": { "$value": "100ms", "$description": "Hover, focus, small colour and border changes" },
+    "normal": { "$value": "200ms", "$description": "Default — most enter/exit, expand/collapse" },
+    "slow": { "$value": "300ms", "$description": "Large surfaces: drawer, dialog, full-width panels" },
+    "deliberate": { "$value": "400ms", "$description": "Rare, page-level transitions only" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Entrances decelerate so the eye can catch the element as it settles; exits accelerate so a departing element stops holding attention. Symmetric ease-in-out makes both feel sluggish.",
+    "standard": { "$value": [0.2, 0, 0, 1], "$description": "Default — anything moving within the screen" },
+    "emphasized": { "$value": [0.3, 0, 0, 1], "$description": "Elements entering and taking focus" },
+    "entrance": { "$value": [0, 0, 0, 1], "$description": "Arriving from off-screen" },
+    "exit": { "$value": [0.3, 0, 1, 1], "$description": "Leaving the screen" },
+    "linear": { "$value": [0, 0, 1, 1], "$description": "Continuous motion only: spinners, progress" }
+  }
+}

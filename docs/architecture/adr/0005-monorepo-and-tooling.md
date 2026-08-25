@@ -23,7 +23,7 @@ requirement demands them (§30), not collected.
 | Unit tests | **Vitest** | Fast, ESM-native, one runner across packages |
 | Browser/e2e/a11y | **Playwright** + `@axe-core/playwright` | Real browsers; keyboard and focus behaviour cannot be trusted in jsdom |
 | Visual regression | **Playwright screenshots**, deferred to Phase 2 | Avoids a paid service until the component set justifies one |
-| Tokens | **Style Dictionary v4** | See ADR-0002 |
+| Tokens | **Style Dictionary v5** | See ADR-0002 |
 | Docs | **Storybook 8** | See ADR-0006 |
 | Lint | **ESLint** (+ import boundaries) and **Stylelint** | Boundary rules are how the architecture defends itself |
 | Format | **Prettier** | Ends formatting debate |

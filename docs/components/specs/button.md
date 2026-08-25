@@ -167,7 +167,7 @@ for point 10.
   rest, which is exactly the standard the system holds ARIA to.
 - **Contrast:** verified — primary label on fill 6.20:1 light / 6.87:1 dark;
   fill vs canvas 5.78:1 / 6.87:1; focus ring 4.44:1 / 5.20:1 vs surface. All
-  above target. See [palette verification](../../design/palette-verification.js).
+  above target, verified by the token pipeline's contrast gate.
 - **Target size:** ≥ 32px at every size, exceeding SC 2.5.8's 24px; `lg`
   reaches the preferred 44px.
 - **Focus visibility:** shared `FocusRing`, 2px with 2px offset so it reads on
