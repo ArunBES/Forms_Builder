@@ -275,6 +275,79 @@ describe("layout primitives", () => {
   });
 });
 
+describe("Tier 1 components", () => {
+  let css;
+  beforeAll(async () => {
+    ({ files: css } = await buildArtefacts());
+    css = css["ds.css"];
+  });
+
+  it("ships every Tier 1 component", () => {
+    for (const name of ["ds-button", "ds-icon-button", "ds-link", "ds-badge", "ds-tag", "ds-avatar", "ds-spinner", "ds-divider"]) {
+      expect(css, `${name} is missing`).toContain(`.${name}`);
+    }
+  });
+
+  it("names variants by intent, never by appearance", () => {
+    // `danger`, never `red` — in a high-contrast theme danger may not be red.
+    const variants = [...css.matchAll(/\.ds-[a-z-]+--([a-z]+)\b/g)].map((m) => m[1]);
+    const appearance = ["red", "green", "blue", "yellow", "grey", "gray", "dark", "light"];
+    expect(variants.filter((v) => appearance.includes(v))).toEqual([]);
+  });
+
+  it("sizes Button and IconButton from the shared control height", () => {
+    // Two tokens that must never diverge are better expressed as one.
+    expect(css).toContain("var(--ds-control-height-md)");
+    expect(css).not.toContain("--ds-button-height");
+  });
+
+  it("does not disable a loading button", () => {
+    // A control disabled while focused drops the user to <body> mid-action.
+    expect(css).toContain('.ds-button[aria-busy="true"]');
+    expect(css).not.toMatch(/\.ds-button\[aria-busy="true"\][^{]*\{[^}]*pointer-events:\s*none/);
+  });
+
+  it("hides the spinner unless the button is busy, and the icon when it is", () => {
+    expect(css).toMatch(/\.ds-button:not\(\[aria-busy="true"\]\) \.ds-button__spinner\s*\{\s*display:\s*none/);
+    expect(css).toMatch(/\.ds-button\[aria-busy="true"\] \.ds-button__icon\s*\{\s*display:\s*none/);
+  });
+
+  it("gives the small icon button a larger hit area than its visual size", () => {
+    // SC 2.5.8 prefers 44x44 for a standalone action; the control stays 32px.
+    expect(css).toMatch(/\.ds-icon-button\.ds-button--sm::after/);
+    expect(css).toContain("min-inline-size: 44px");
+  });
+
+  it("keeps inline links underlined", () => {
+    // An underline is the only affordance that does not depend on colour (SC 1.4.1).
+    const link = css.slice(css.indexOf(".ds-link {"), css.indexOf(".ds-link--standalone"));
+    expect(link).toMatch(/text-decoration:\s*underline/);
+  });
+
+  it("restores the underline on a standalone link when focused", () => {
+    expect(css).toMatch(/\.ds-link--standalone:focus-visible/);
+  });
+
+  it("gives status badges a border rather than a filled background", () => {
+    // Keeps the verified feedback text colour and supplies the 3:1 boundary.
+    const success = css.slice(css.indexOf(".ds-badge--success"));
+    expect(success.slice(0, 200)).toContain("--ds-_badge-border");
+  });
+
+  it("keeps the spinner out of the reduced-motion collapse", () => {
+    // A spinner that stops reads as a frozen UI. It uses its own component
+    // token, which is what keeps it out of the motion-token block.
+    expect(css).toContain("var(--ds-spinner-duration)");
+    expect(css).not.toMatch(/animation:[^;]*var\(--ds-duration-/);
+  });
+
+  it("reads component tokens for control, avatar and spinner dimensions", () => {
+    for (const token of ["--ds-control-height-md", "--ds-avatar-size-md", "--ds-spinner-duration"]) {
+      expect(css, `${token} unused`).toContain(`var(${token})`);
+    }
+  });
+});
+
 describe("allowanceFor", () => {
   it("matches a comment on the line above", () => {
     const root = postcss.parse("a {\n/* ds-allow: reason enough here */\ncolor: red;\n}");

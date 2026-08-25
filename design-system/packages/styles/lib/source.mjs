@@ -25,6 +25,11 @@ export const SOURCE_ORDER = [
   "primitives/scales.css",
   "primitives/layout.css",
   "primitives/content.css",
+  "components/button.css",
+  "components/link.css",
+  "components/badge.css",
+  "components/avatar.css",
+  "components/spinner.css",
   "utilities.css",
 ];
 

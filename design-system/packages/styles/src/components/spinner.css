@@ -1,0 +1,50 @@
+/**
+ * Spinner.
+ *
+ * Reports that something is in progress. The motion is not the message:
+ * a Spinner must be inside a live region (`role="status"`) or paired with
+ * `aria-busy` on the thing that is loading, so the state is announced rather
+ * than only seen.
+ */
+
+@layer ds.components {
+  .ds-spinner {
+    animation: ds-spin var(--ds-spinner-duration) linear infinite;
+    aspect-ratio: 1;
+    block-size: var(--ds-_spinner-size, var(--ds-size-icon-md));
+    border: var(--ds-border-width-focus) solid currentcolor;
+    border-block-start-color: transparent;
+    border-radius: var(--ds-radius-full);
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ds-_spinner-size, var(--ds-size-icon-md));
+  }
+
+  .ds-spinner--sm { --ds-_spinner-size: var(--ds-size-icon-sm); }
+  .ds-spinner--md { --ds-_spinner-size: var(--ds-size-icon-md); }
+  .ds-spinner--lg { --ds-_spinner-size: var(--ds-size-icon-lg); }
+  .ds-spinner--xl { --ds-_spinner-size: var(--ds-size-icon-xl); }
+
+  @keyframes ds-spin {
+    to { rotate: 360deg; }
+  }
+
+  /*
+   * The rotation deliberately survives prefers-reduced-motion, because a
+   * spinner that stops reads as a frozen UI rather than a calm one. It uses
+   * its own `spinner.duration` component token rather than a motion token,
+   * which is what keeps it out of the reduced-motion block.
+   *
+   * This is defensible only because the meaning is not motion-only: the
+   * loading state is always also announced via role="status" or aria-busy.
+   * A consumer who must eliminate all motion overrides one token.
+   *
+   * What reduced motion does change is the *entrance*: a spinner should not
+   * fade or scale in.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-spinner {
+      transition: none;
+    }
+  }
+}

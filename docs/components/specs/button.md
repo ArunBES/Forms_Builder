@@ -1,14 +1,11 @@
 # Button
 
-Status: **Proposed** — exemplar specification written during Phase 0 to validate
-the [contract template](../CONTRACT_TEMPLATE.md). Not implemented.
-Tier: 1 · Owner: Design System Core · Spec version: 0.1.0 · Last reviewed: 2026-08-25
+Status: **Stable (CSS + spec)** · Tier: 1 · Owner: Design System Core
+Spec version: 1.0.0 · Last reviewed: 2026-08-25
 
-> **Why this spec exists now.** A template is untested until something is written
-> with it. Drafting Button surfaced three decisions that would otherwise have
-> been made ad hoc during implementation: the `loading` announcement, the
-> width-jump problem, and the disabled-vs-`aria-disabled` question. That is the
-> template earning its place.
+> **This spec was written in Phase 0 to validate the contract template, before
+> any code existed.** Implementing it in Phase 2 changed two things, recorded
+> below — which is the spec-first process working, not failing.
 
 ## 1. Purpose
 
@@ -62,13 +59,14 @@ theme `danger` may not be red at all.
 
 | Size | Height | Inline padding | Type | Icon | Target size |
 |---|---|---|---|---|---|
-| `sm` | `button.height.sm` (32px) | `space.3` (12px) | `font.size.200` | 16px | ✓ ≥ 24px |
-| `md` **(default)** | `button.height.md` (40px) | `space.4` (16px) | `font.size.300` | 20px | ✓ ≥ 24px |
-| `lg` | `button.height.lg` (48px) | `space.6` (24px) | `font.size.300` | 20px | ✓ ≥ 44px |
+| `sm` | `control.height.sm` (32px) | `space.inset.sm` (12px) | `font.size.200` | 16px | ✓ ≥ 24px |
+| `md` **(default)** | `control.height.md` (40px) | `space.inset.md` (16px) | `font.size.300` | 20px | ✓ ≥ 24px |
+| `lg` | `control.height.lg` (48px) | `space.inset.lg` (24px) | `font.size.300` | 20px | ✓ ≥ 44px |
 
-`button.height.md` equals `input.height.md` by definition — a button beside an
-input in a form row must align, and that relationship is expressed as a token so
-it cannot drift.
+**Amended in Phase 2.** This spec originally named `button.height.*`, to be kept
+equal to `input.height.*`. Implementation replaced both with a single shared
+`control.height.*`: two tokens that must never diverge are better expressed as
+one. Button, IconButton, Input, Select and DatePicker all read it.
 
 ## 5. States
 
@@ -94,9 +92,14 @@ focus retained. The user stays where they were.
 
 **The label stays visible while loading.** Replacing "Save form" with a spinner
 removes the only text that says what is happening, and it changes the button's
-width, which shifts the layout under the user's pointer. The spinner replaces
-the *icon slot*; when there is no icon, the spinner is inserted and the button's
-minimum width is held at its pre-loading width.
+width, which shifts the layout under the user's pointer. The spinner takes the
+*leading icon's slot*, so a button with an icon does not change width at all.
+
+**Amended in Phase 2.** This spec originally promised that a button with no icon
+would hold its pre-loading width. It cannot: that needs measurement, and CSS has
+no way to do it. The framework adapters can, in Phase 3. Until then the guidance
+is the useful part — **give any button that can enter a loading state a leading
+icon**, and it will not move.
 
 **`disabled` over `aria-disabled` for buttons.** `aria-disabled` keeps a control
 focusable and discoverable, which is the right trade for form submits that must
@@ -212,14 +215,20 @@ theme may legitimately want pill buttons without pill-shaped cards.
 ## 13. Tokens consumed
 
 ```text
-color.action.<variant>.background          color.action.<variant>.background.hover
-color.action.<variant>.background.active   color.action.<variant>.text
-color.border.focus                         color.text.disabled
-button.height.{sm,md,lg}                   button.radius
-space.{2,3,4,6}                            font.size.{200,300}
-font.weight.500                            border.width.focus
-duration.state                             easing.standard
+color.action.{primary,danger}.background.{default,hover,active}
+color.action.{primary,danger}.text
+color.background.{surface,subtle}          color.border.interactive
+color.text.{primary,link,disabled}         color.border.focus
+control.height.{sm,md,lg}                  radius.md
+space.inset.{sm,md,lg}                     space.inline.sm
+typography.{body-md,body-sm}.font-size     font.weight.500
+border.width.{interactive,focus}           duration.state · easing.default
 ```
+
+`secondary` and `tertiary` are built entirely from existing semantic tokens —
+surface, subtle, border.interactive, text.link. No new tokens were created for
+them, which is the governance process working as intended: search and reuse
+before creating.
 
 No raw values. No primitives.
 

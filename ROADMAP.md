@@ -59,13 +59,13 @@ immediately, before a single component exists.
 
 **Goal:** prove the architecture end to end with real components.
 
-- Layout/content primitives: `Box` `Stack` `Inline` `Grid` `Container` `Text`
+- ✅ Layout/content primitives: `Box` `Stack` `Inline` `Grid` `Container` `Text`
   `Heading` `Icon` `Divider` `VisuallyHidden` `FocusRing` `Spacer`
-- Tier 1 components as **spec + CSS + HTML reference**: `Button` `IconButton`
+- ✅ Tier 1 components as **spec + CSS + HTML reference**: `Button` `IconButton`
   `Link` `Badge` `Tag` `Avatar` `Divider` `Spinner`
-- `@ds/icons`: pipeline, SVG optimisation, naming, ~30 icons
-- Accessibility and visual regression harness
-- Storybook (`html`) documenting every variant, size, state, theme
+- ⬜ `@ds/icons`: pipeline, SVG optimisation, naming, ~30 icons
+- ⬜ Accessibility and visual regression harness
+- ⬜ Storybook (`html`) documenting every variant, size, state, theme
 
 **Exit:** all eight Tier 1 components pass all quality gates in plain HTML/CSS,
 with no framework involved. This is the phase that proves framework-agnosticism

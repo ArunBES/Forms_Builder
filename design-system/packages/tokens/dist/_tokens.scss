@@ -168,6 +168,14 @@ $ds-container-max-sm: var(--ds-container-max-sm);
 $ds-container-max-md: var(--ds-container-max-md);
 $ds-container-max-lg: var(--ds-container-max-lg);
 $ds-container-max-xl: var(--ds-container-max-xl);
+$ds-control-height-sm: var(--ds-control-height-sm);
+$ds-control-height-md: var(--ds-control-height-md);
+$ds-control-height-lg: var(--ds-control-height-lg);
+$ds-avatar-size-sm: var(--ds-avatar-size-sm);
+$ds-avatar-size-md: var(--ds-avatar-size-md);
+$ds-avatar-size-lg: var(--ds-avatar-size-lg);
+$ds-avatar-size-xl: var(--ds-avatar-size-xl);
+$ds-spinner-duration: var(--ds-spinner-duration);
 $ds-grid-column-min: var(--ds-grid-column-min);
 $ds-typography-display-font-family: var(--ds-typography-display-font-family);
 $ds-typography-display-font-size: var(--ds-typography-display-font-size);
@@ -429,6 +437,14 @@ $ds-light-values: (
   "container.max.md": "48rem",
   "container.max.lg": "64rem",
   "container.max.xl": "80rem",
+  "control.height.sm": "32px",
+  "control.height.md": "40px",
+  "control.height.lg": "48px",
+  "avatar.size.sm": "24px",
+  "avatar.size.md": "32px",
+  "avatar.size.lg": "40px",
+  "avatar.size.xl": "64px",
+  "spinner.duration": "800ms",
   "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",
@@ -688,6 +704,14 @@ $ds-dark-values: (
   "container.max.md": "48rem",
   "container.max.lg": "64rem",
   "container.max.xl": "80rem",
+  "control.height.sm": "32px",
+  "control.height.md": "40px",
+  "control.height.lg": "48px",
+  "avatar.size.sm": "24px",
+  "avatar.size.md": "32px",
+  "avatar.size.lg": "40px",
+  "avatar.size.xl": "64px",
+  "spinner.duration": "800ms",
   "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",

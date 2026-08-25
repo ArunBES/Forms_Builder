@@ -952,6 +952,424 @@
 }
 
 /**
+ * Button and IconButton.
+ *
+ * Spec: docs/components/specs/button.md, icon-button.md
+ *
+ * Always a real <button>. Never a <div> with a click handler — that would
+ * require reimplementing focusability, Enter/Space, the button role, disabled
+ * semantics and form participation, and would get at least one of them wrong.
+ */
+
+@layer ds.components {
+  .ds-button {
+    align-items: center;
+    background-color: var(--ds-_button-bg, transparent);
+    block-size: var(--ds-_control-height, var(--ds-control-height-md));
+    border: var(--ds-border-width-interactive) solid var(--ds-_button-border, transparent);
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-_button-text, var(--ds-color-text-primary));
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--ds-typography-label-font-family);
+    font-size: var(--ds-_button-font-size, var(--ds-typography-body-md-font-size));
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-inline-sm);
+    justify-content: center;
+    line-height: 1;
+    padding-inline: var(--ds-_button-pad, var(--ds-space-inset-md));
+    text-decoration: none;
+    transition:
+      background-color var(--ds-duration-state) var(--ds-easing-default),
+      border-color var(--ds-duration-state) var(--ds-easing-default),
+      color var(--ds-duration-state) var(--ds-easing-default);
+    /* A label that does not fit means the label is too long. Truncating an
+       action label hides what the action does. */
+    white-space: nowrap;
+  }
+
+  /* --- Sizes ------------------------------------------------------------ */
+
+  .ds-button--sm {
+    --ds-_control-height: var(--ds-control-height-sm);
+    --ds-_button-pad: var(--ds-space-inset-sm);
+    --ds-_button-font-size: var(--ds-typography-body-sm-font-size);
+  }
+
+  .ds-button--md {
+    --ds-_control-height: var(--ds-control-height-md);
+    --ds-_button-pad: var(--ds-space-inset-md);
+  }
+
+  .ds-button--lg {
+    --ds-_control-height: var(--ds-control-height-lg);
+    --ds-_button-pad: var(--ds-space-inset-lg);
+  }
+
+  /* --- Variants --------------------------------------------------------- */
+
+  /*
+   * Variants name intent, never appearance: `danger`, never `red`. In a
+   * high-contrast theme `danger` may not be red at all.
+   */
+  .ds-button--primary {
+    --ds-_button-bg: var(--ds-color-action-primary-background-default);
+    --ds-_button-text: var(--ds-color-action-primary-text);
+  }
+
+  .ds-button--primary:hover { --ds-_button-bg: var(--ds-color-action-primary-background-hover); }
+  .ds-button--primary:active { --ds-_button-bg: var(--ds-color-action-primary-background-active); }
+
+  .ds-button--secondary {
+    --ds-_button-bg: var(--ds-color-background-surface);
+    --ds-_button-border: var(--ds-color-border-interactive);
+    --ds-_button-text: var(--ds-color-text-primary);
+  }
+
+  .ds-button--secondary:hover { --ds-_button-bg: var(--ds-color-background-subtle); }
+  .ds-button--secondary:active { --ds-_button-bg: var(--ds-color-background-subtle); }
+
+  .ds-button--tertiary {
+    --ds-_button-text: var(--ds-color-text-link);
+  }
+
+  .ds-button--tertiary:hover { --ds-_button-bg: var(--ds-color-background-subtle); }
+  .ds-button--tertiary:active { --ds-_button-bg: var(--ds-color-background-subtle); }
+
+  .ds-button--danger {
+    --ds-_button-bg: var(--ds-color-action-danger-background-default);
+    --ds-_button-text: var(--ds-color-action-danger-text);
+  }
+
+  .ds-button--danger:hover { --ds-_button-bg: var(--ds-color-action-danger-background-hover); }
+  .ds-button--danger:active { --ds-_button-bg: var(--ds-color-action-danger-background-active); }
+
+  /* --- States ----------------------------------------------------------- */
+
+  /*
+   * Disabled reduces contrast deliberately (SC 1.4.3 exempts disabled
+   * controls) and is never the only signal a control is unavailable — the
+   * reason must be available in adjacent text.
+   */
+  .ds-button:disabled {
+    --ds-_button-bg: var(--ds-color-background-subtle);
+    --ds-_button-border: transparent;
+    --ds-_button-text: var(--ds-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .ds-button--secondary:disabled { --ds-_button-border: var(--ds-color-border-subtle); }
+
+  /*
+   * Loading does NOT set `disabled`. A control that becomes disabled while
+   * focused loses focus, dropping the user to <body> mid-action with no
+   * announcement. Instead: aria-busy, activation suppressed by the handler,
+   * focus retained.
+   */
+  .ds-button[aria-busy="true"] { cursor: progress; }
+
+  /*
+   * The spinner takes the leading icon's slot, so a button that has an icon
+   * does not change width when it starts loading.
+   *
+   * A button with no icon does grow by the spinner's width. Holding the
+   * pre-loading width needs measurement, which CSS cannot do — the framework
+   * adapters can, in Phase 3. Until then the guidance is the useful part: give
+   * any button that can enter a loading state a leading icon.
+   */
+  .ds-button[aria-busy="true"] .ds-button__icon { display: none; }
+
+  .ds-button:not([aria-busy="true"]) .ds-button__spinner { display: none; }
+
+  .ds-button--full { inline-size: 100%; }
+
+  /* --- IconButton ------------------------------------------------------- */
+
+  /*
+   * A square button whose accessible name comes from aria-label, because there
+   * is no visible one. Sizes match Button exactly so the two line up in a
+   * toolbar.
+   */
+  .ds-icon-button {
+    --ds-_button-pad: var(--ds-space-0);
+
+    aspect-ratio: 1;
+    inline-size: var(--ds-_control-height, var(--ds-control-height-md));
+    padding-inline: var(--ds-space-0);
+  }
+
+  /*
+   * At the small size a square control is 32x32 — comfortably past the 24x24
+   * SC 2.5.8 minimum, but short of the 44x44 the system prefers for standalone
+   * icon-only actions. A transparent pseudo-element extends the hit area
+   * without changing the visual size or the layout.
+   */
+  .ds-icon-button.ds-button--sm { position: relative; }
+
+  .ds-icon-button.ds-button--sm::after {
+    content: "";
+    inset: 50%;
+    min-block-size: 44px; /* ds-allow: WCAG 2.2 SC 2.5.8 preferred target size, not a value on the spacing scale */
+    min-inline-size: 44px; /* ds-allow: as above */
+    position: absolute;
+    translate: -50% -50%;
+  }
+}
+
+/**
+ * Link.
+ *
+ * A Link navigates; a Button acts. The distinction is not cosmetic — it decides
+ * the element, the keyboard contract, and whether the browser's own affordances
+ * (open in new tab, copy address, middle-click) work at all.
+ */
+
+@layer ds.components {
+  .ds-link {
+    border-radius: var(--ds-radius-xs);
+    color: var(--ds-color-text-link);
+    /*
+     * Always underlined. An underline is the only link affordance that does not
+     * depend on colour perception; removing it would leave links distinguishable
+     * by colour alone (SC 1.4.1).
+     */
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em; /* ds-allow: optical alignment relative to the glyph, not a value on the spacing scale */
+    transition: text-decoration-thickness var(--ds-duration-state) var(--ds-easing-default);
+  }
+
+  .ds-link:hover { text-decoration-thickness: var(--ds-border-width-focus); }
+
+  /*
+   * Standalone links sit outside a paragraph — in a nav, a card footer, a
+   * toolbar. They may drop the underline only because they are not surrounded
+   * by body text that they must be distinguishable from, and they restore it on
+   * hover and focus.
+   */
+  .ds-link--standalone { text-decoration: none; }
+
+  .ds-link--standalone:hover,
+  .ds-link--standalone:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: var(--ds-border-width-focus);
+  }
+
+  .ds-link--subtle { color: var(--ds-color-text-secondary); }
+  .ds-link--subtle:hover { color: var(--ds-color-text-primary); }
+
+  /* An external-link or download icon rides along with the text. */
+  .ds-link__icon {
+    margin-inline-start: var(--ds-space-1);
+    vertical-align: -0.125em; /* ds-allow: optical alignment to cap height */
+  }
+}
+
+/**
+ * Badge and Tag.
+ *
+ * Badge is read-only status. Tag is a label that may be removable. They share
+ * a shape and differ in intent, so they share CSS and differ in tokens.
+ *
+ * Both obey "never colour alone": the text inside a Badge carries the meaning,
+ * and status Badges are expected to pair with an icon. A Badge whose only
+ * content is a colour is a bug, not a variant.
+ */
+
+@layer ds.components {
+  .ds-badge,
+  .ds-tag {
+    align-items: center;
+    background-color: var(--ds-_badge-bg, var(--ds-color-background-subtle));
+    border: var(--ds-border-width-interactive) solid var(--ds-_badge-border, transparent);
+    border-radius: var(--ds-radius-full);
+    color: var(--ds-_badge-text, var(--ds-color-text-secondary));
+    display: inline-flex;
+    font-size: var(--ds-typography-caption-font-size);
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-1);
+    line-height: var(--ds-typography-caption-line-height);
+    padding-block: var(--ds-space-1);
+    padding-inline: var(--ds-space-2);
+    white-space: nowrap;
+  }
+
+  .ds-badge--neutral {
+    --ds-_badge-bg: var(--ds-color-background-subtle);
+    --ds-_badge-text: var(--ds-color-text-secondary);
+  }
+
+  .ds-badge--success {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-success-icon);
+    --ds-_badge-text: var(--ds-color-feedback-success-text);
+  }
+
+  .ds-badge--warning {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-warning-icon);
+    --ds-_badge-text: var(--ds-color-feedback-warning-text);
+  }
+
+  .ds-badge--error {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-error-icon);
+    --ds-_badge-text: var(--ds-color-feedback-error-text);
+  }
+
+  .ds-badge--info {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-info-icon);
+    --ds-_badge-text: var(--ds-color-feedback-info-text);
+  }
+
+  .ds-badge--brand {
+    --ds-_badge-bg: var(--ds-color-action-primary-background-default);
+    --ds-_badge-text: var(--ds-color-action-primary-text);
+  }
+
+  /* Square-ish corners read as "label"; fully round reads as "count". */
+  .ds-tag {
+    --ds-_badge-bg: var(--ds-color-background-surface);
+    --ds-_badge-border: var(--ds-color-border-default);
+    --ds-_badge-text: var(--ds-color-text-primary);
+
+    border-radius: var(--ds-radius-sm);
+  }
+
+  /*
+   * The remove control is a real <button> with its own accessible name
+   * ("Remove <tag>"), not a click handler on the tag. A tag that is removable
+   * by clicking anywhere on it gives no way to tell "select" from "delete".
+   */
+  .ds-tag__remove {
+    background: none;
+    border: none;
+    border-radius: var(--ds-radius-full);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    margin-inline-end: calc(var(--ds-space-1) * -1);
+    padding: var(--ds-space-0);
+  }
+
+  .ds-tag__remove:hover { color: var(--ds-color-feedback-error-text); }
+}
+
+/**
+ * Avatar.
+ *
+ * An avatar is decorative unless it is the only representation of the person.
+ * When it carries an image, that image needs meaningful alt text or an empty
+ * `alt=""` if the name is already beside it — both are correct, and choosing
+ * is the author's job, not the component's.
+ */
+
+@layer ds.components {
+  .ds-avatar {
+    align-items: center;
+    background-color: var(--ds-color-background-subtle);
+    block-size: var(--ds-_avatar-size, var(--ds-avatar-size-md));
+    border-radius: var(--ds-radius-full);
+    color: var(--ds-color-text-secondary);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--ds-typography-caption-font-size);
+    font-weight: var(--ds-font-weight-600);
+    inline-size: var(--ds-_avatar-size, var(--ds-avatar-size-md));
+    justify-content: center;
+    overflow: hidden;
+    /* Initials must not be selectable as stray text next to the real name. */
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+  }
+
+  .ds-avatar--sm { --ds-_avatar-size: var(--ds-avatar-size-sm); }
+  .ds-avatar--md { --ds-_avatar-size: var(--ds-avatar-size-md); }
+  .ds-avatar--lg { --ds-_avatar-size: var(--ds-avatar-size-lg); }
+  .ds-avatar--xl {
+    --ds-_avatar-size: var(--ds-avatar-size-xl);
+
+    font-size: var(--ds-typography-body-md-font-size);
+  }
+
+  .ds-avatar--square { border-radius: var(--ds-radius-md); }
+
+  .ds-avatar__image {
+    block-size: 100%;
+    inline-size: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+
+  /*
+   * A stack of avatars. The negative margin is a deliberate overlap, which is
+   * why it is exempt from the no-outer-margin rule that applies to primitives:
+   * the overlap is the component's own appearance, not spacing between siblings.
+   */
+  .ds-avatar-group {
+    display: inline-flex;
+  }
+
+  .ds-avatar-group .ds-avatar + .ds-avatar {
+    margin-inline-start: calc(var(--ds-space-2) * -1);
+    outline: var(--ds-border-width-focus) solid var(--ds-color-background-surface);
+  }
+}
+
+/**
+ * Spinner.
+ *
+ * Reports that something is in progress. The motion is not the message:
+ * a Spinner must be inside a live region (`role="status"`) or paired with
+ * `aria-busy` on the thing that is loading, so the state is announced rather
+ * than only seen.
+ */
+
+@layer ds.components {
+  .ds-spinner {
+    animation: ds-spin var(--ds-spinner-duration) linear infinite;
+    aspect-ratio: 1;
+    block-size: var(--ds-_spinner-size, var(--ds-size-icon-md));
+    border: var(--ds-border-width-focus) solid currentcolor;
+    border-block-start-color: transparent;
+    border-radius: var(--ds-radius-full);
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ds-_spinner-size, var(--ds-size-icon-md));
+  }
+
+  .ds-spinner--sm { --ds-_spinner-size: var(--ds-size-icon-sm); }
+  .ds-spinner--md { --ds-_spinner-size: var(--ds-size-icon-md); }
+  .ds-spinner--lg { --ds-_spinner-size: var(--ds-size-icon-lg); }
+  .ds-spinner--xl { --ds-_spinner-size: var(--ds-size-icon-xl); }
+
+  @keyframes ds-spin {
+    to { rotate: 360deg; }
+  }
+
+  /*
+   * The rotation deliberately survives prefers-reduced-motion, because a
+   * spinner that stops reads as a frozen UI rather than a calm one. It uses
+   * its own `spinner.duration` component token rather than a motion token,
+   * which is what keeps it out of the reduced-motion block.
+   *
+   * This is defensible only because the meaning is not motion-only: the
+   * loading state is always also announced via role="status" or aria-busy.
+   * A consumer who must eliminate all motion overrides one token.
+   *
+   * What reduced motion does change is the *entrance*: a spinner should not
+   * fade or scale in.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-spinner {
+      transition: none;
+    }
+  }
+}
+
+/**
  * Utilities — single-purpose classes, in the highest DS layer.
  *
  * `ds.utilities` sits above `ds.components` so a utility beats a component

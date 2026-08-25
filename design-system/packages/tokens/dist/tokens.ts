@@ -167,6 +167,14 @@ export type TokenName =
   | "container.max.md"
   | "container.max.lg"
   | "container.max.xl"
+  | "control.height.sm"
+  | "control.height.md"
+  | "control.height.lg"
+  | "avatar.size.sm"
+  | "avatar.size.md"
+  | "avatar.size.lg"
+  | "avatar.size.xl"
+  | "spinner.duration"
   | "grid.column.min"
   | "typography.display.font-family"
   | "typography.display.font-size"
@@ -672,6 +680,14 @@ export const tokens: Record<string, string> = {
   "container.max.md": "48rem",
   "container.max.lg": "64rem",
   "container.max.xl": "80rem",
+  "control.height.sm": "32px",
+  "control.height.md": "40px",
+  "control.height.lg": "48px",
+  "avatar.size.sm": "24px",
+  "avatar.size.md": "32px",
+  "avatar.size.lg": "40px",
+  "avatar.size.xl": "64px",
+  "spinner.duration": "800ms",
   "grid.column.min": "16rem",
   "typography.display.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.display.font-size": "3rem",

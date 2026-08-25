@@ -1,51 +1,191 @@
 {
-  "$description": "Documented foreground/background pairs and their WCAG 2.2 targets. Pairs name SEMANTIC tokens, so every theme is checked automatically the moment it exists — a new theme cannot ship with a contrast regression, and a palette tweak that breaks a pair fails the build rather than an audit. This file is the productionised form of docs/design/palette-verification.js.",
+  "$description": "Documented foreground/background pairs and their WCAG 2.2 targets. Pairs name SEMANTIC tokens, so every theme is checked automatically the moment it exists — a new theme cannot ship with a contrast regression, and a palette tweak that breaks a pair fails the build rather than an audit. This file is the productionised form of docs/design/palette-verification.js. Pairs are added whenever a component introduces a combination nobody had verified — the secondary and tertiary Button variants added the subtle-surface rows.",
   "targets": {
-    "text": { "ratio": 4.5, "criterion": "WCAG 2.2 SC 1.4.3 (normal text)" },
-    "largeText": { "ratio": 3.0, "criterion": "WCAG 2.2 SC 1.4.3 (large text)" },
-    "nonText": { "ratio": 3.0, "criterion": "WCAG 2.2 SC 1.4.11 (UI components and graphics)" }
+    "text": {
+      "ratio": 4.5,
+      "criterion": "WCAG 2.2 SC 1.4.3 (normal text)"
+    },
+    "largeText": {
+      "ratio": 3.0,
+      "criterion": "WCAG 2.2 SC 1.4.3 (large text)"
+    },
+    "nonText": {
+      "ratio": 3.0,
+      "criterion": "WCAG 2.2 SC 1.4.11 (UI components and graphics)"
+    }
   },
   "pairs": [
-    { "foreground": "color.text.primary", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.text.primary", "background": "color.background.canvas", "target": "text" },
-    { "foreground": "color.text.primary", "background": "color.background.subtle", "target": "text" },
-    { "foreground": "color.text.secondary", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.text.secondary", "background": "color.background.canvas", "target": "text" },
-    { "foreground": "color.text.link", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.text.link", "background": "color.background.canvas", "target": "text" },
-    { "foreground": "color.text.inverse", "background": "color.background.inverse", "target": "text" },
-
-    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.default", "target": "text" },
-    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.hover", "target": "text" },
-    { "foreground": "color.action.primary.text", "background": "color.action.primary.background.active", "target": "text" },
-    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.default", "target": "text" },
-    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.hover", "target": "text" },
-    { "foreground": "color.action.danger.text", "background": "color.action.danger.background.active", "target": "text" },
-
-    { "foreground": "color.action.primary.background.default", "background": "color.background.canvas", "target": "nonText" },
-    { "foreground": "color.action.primary.background.default", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.action.danger.background.default", "background": "color.background.canvas", "target": "nonText" },
-
-    { "foreground": "color.border.interactive", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.border.interactive", "background": "color.background.canvas", "target": "nonText" },
-    { "foreground": "color.border.focus", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.border.focus", "background": "color.background.canvas", "target": "nonText" },
-
-    { "foreground": "color.feedback.success.text", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.feedback.warning.text", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.feedback.error.text", "background": "color.background.surface", "target": "text" },
-    { "foreground": "color.feedback.info.text", "background": "color.background.surface", "target": "text" },
-
-    { "foreground": "color.feedback.success.icon", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.feedback.warning.icon", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.feedback.error.icon", "background": "color.background.surface", "target": "nonText" },
-    { "foreground": "color.feedback.info.icon", "background": "color.background.surface", "target": "nonText" }
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.canvas",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.primary",
+      "background": "color.background.subtle",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.canvas",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.canvas",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.inverse",
+      "background": "color.background.inverse",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.primary.text",
+      "background": "color.action.primary.background.default",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.primary.text",
+      "background": "color.action.primary.background.hover",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.primary.text",
+      "background": "color.action.primary.background.active",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.danger.text",
+      "background": "color.action.danger.background.default",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.danger.text",
+      "background": "color.action.danger.background.hover",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.danger.text",
+      "background": "color.action.danger.background.active",
+      "target": "text"
+    },
+    {
+      "foreground": "color.action.primary.background.default",
+      "background": "color.background.canvas",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.action.primary.background.default",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.action.danger.background.default",
+      "background": "color.background.canvas",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.border.interactive",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.border.interactive",
+      "background": "color.background.canvas",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.canvas",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.success.text",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.warning.text",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.error.text",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.info.text",
+      "background": "color.background.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.success.icon",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.warning.icon",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.error.icon",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.info.icon",
+      "background": "color.background.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.text.secondary",
+      "background": "color.background.subtle",
+      "target": "text"
+    },
+    {
+      "foreground": "color.text.link",
+      "background": "color.background.subtle",
+      "target": "text"
+    }
   ],
   "exempt": [
     {
       "foreground": "color.text.disabled",
       "background": "color.background.surface",
       "reason": "WCAG 2.2 SC 1.4.3 exempts disabled controls. The low ratio is deliberate — it is what makes the control read as disabled. Because of this exemption, disabled state is never the only signal that a control is unavailable; a reason is always available in adjacent text."
+    },
+    {
+      "foreground": "color.border.default",
+      "background": "color.background.surface",
+      "reason": "Decorative. WCAG 2.2 SC 1.4.11 requires 3:1 for boundaries NEEDED TO IDENTIFY a component — a form control's edge, for instance. A card or container edge is not: the card is identifiable by its surface colour and elevation, and removing the border entirely would lose no information. The load-bearing border is color.border.interactive, which is gated above at 4.29:1."
+    },
+    {
+      "foreground": "color.border.subtle",
+      "background": "color.background.canvas",
+      "reason": "Decorative, as above — dividers and rules. A divider that carried meaning would need a heading or label instead, because a line alone cannot say what it separates."
     }
   ]
 }

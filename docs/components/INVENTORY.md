@@ -40,16 +40,20 @@ Spec and CSS shipped; adapters follow in Phases 3–4.
 
 ### Tier 1 — Basic · *Phase 2 (CSS/HTML), Phase 3–4 (adapters)*
 
+Spec and CSS shipped and passing all gates. Every one works in plain HTML with
+no JavaScript, which is why `Core` reads `n/a` throughout — the strongest
+available evidence that the framework-agnostic claim holds.
+
 | Component | Spec | CSS | Core | React | Ng | Vue |
 |---|---|---|---|---|---|---|
-| Button | ◐ *(exemplar spec drafted)* | – | n/a | – | – | – |
-| IconButton | – | – | n/a | – | – | – |
-| Link | – | – | n/a | – | – | – |
-| Badge | – | – | n/a | – | – | – |
-| Tag | – | – | – | – | – | – |
-| Avatar | – | – | n/a | – | – | – |
+| Button | ✓ | ✓ | n/a | – | – | – |
+| IconButton | ✓ | ✓ | n/a | – | – | – |
+| Link | ✓ | ✓ | n/a | – | – | – |
+| Badge | ✓ | ✓ | n/a | – | – | – |
+| Tag | ✓ | ✓ | n/a | – | – | – |
+| Avatar | ✓ | ✓ | n/a | – | – | – |
 | Divider | ✓ | ✓ | n/a | – | – | – |
-| Spinner | – | – | n/a | – | – | – |
+| Spinner | ✓ | ✓ | n/a | – | – | – |
 
 ### Tier 2 — Form · *Phase 3*
 

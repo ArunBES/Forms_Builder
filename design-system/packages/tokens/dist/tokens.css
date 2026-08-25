@@ -196,6 +196,20 @@
   --ds-container-max-lg: 64rem;
   --ds-container-max-xl: 80rem;
 
+  /* control */
+  --ds-control-height-sm: 32px;
+  --ds-control-height-md: 40px;
+  --ds-control-height-lg: 48px;
+
+  /* avatar */
+  --ds-avatar-size-sm: 24px;
+  --ds-avatar-size-md: 32px;
+  --ds-avatar-size-lg: 40px;
+  --ds-avatar-size-xl: 64px;
+
+  /* spinner */
+  --ds-spinner-duration: 800ms;
+
   /* grid */
   --ds-grid-column-min: 16rem;
 

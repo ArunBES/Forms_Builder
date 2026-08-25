@@ -1,0 +1,90 @@
+/**
+ * Badge and Tag.
+ *
+ * Badge is read-only status. Tag is a label that may be removable. They share
+ * a shape and differ in intent, so they share CSS and differ in tokens.
+ *
+ * Both obey "never colour alone": the text inside a Badge carries the meaning,
+ * and status Badges are expected to pair with an icon. A Badge whose only
+ * content is a colour is a bug, not a variant.
+ */
+
+@layer ds.components {
+  .ds-badge,
+  .ds-tag {
+    align-items: center;
+    background-color: var(--ds-_badge-bg, var(--ds-color-background-subtle));
+    border: var(--ds-border-width-interactive) solid var(--ds-_badge-border, transparent);
+    border-radius: var(--ds-radius-full);
+    color: var(--ds-_badge-text, var(--ds-color-text-secondary));
+    display: inline-flex;
+    font-size: var(--ds-typography-caption-font-size);
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-1);
+    line-height: var(--ds-typography-caption-line-height);
+    padding-block: var(--ds-space-1);
+    padding-inline: var(--ds-space-2);
+    white-space: nowrap;
+  }
+
+  .ds-badge--neutral {
+    --ds-_badge-bg: var(--ds-color-background-subtle);
+    --ds-_badge-text: var(--ds-color-text-secondary);
+  }
+
+  .ds-badge--success {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-success-icon);
+    --ds-_badge-text: var(--ds-color-feedback-success-text);
+  }
+
+  .ds-badge--warning {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-warning-icon);
+    --ds-_badge-text: var(--ds-color-feedback-warning-text);
+  }
+
+  .ds-badge--error {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-error-icon);
+    --ds-_badge-text: var(--ds-color-feedback-error-text);
+  }
+
+  .ds-badge--info {
+    --ds-_badge-bg: transparent;
+    --ds-_badge-border: var(--ds-color-feedback-info-icon);
+    --ds-_badge-text: var(--ds-color-feedback-info-text);
+  }
+
+  .ds-badge--brand {
+    --ds-_badge-bg: var(--ds-color-action-primary-background-default);
+    --ds-_badge-text: var(--ds-color-action-primary-text);
+  }
+
+  /* Square-ish corners read as "label"; fully round reads as "count". */
+  .ds-tag {
+    --ds-_badge-bg: var(--ds-color-background-surface);
+    --ds-_badge-border: var(--ds-color-border-default);
+    --ds-_badge-text: var(--ds-color-text-primary);
+
+    border-radius: var(--ds-radius-sm);
+  }
+
+  /*
+   * The remove control is a real <button> with its own accessible name
+   * ("Remove <tag>"), not a click handler on the tag. A tag that is removable
+   * by clicking anywhere on it gives no way to tell "select" from "delete".
+   */
+  .ds-tag__remove {
+    background: none;
+    border: none;
+    border-radius: var(--ds-radius-full);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    margin-inline-end: calc(var(--ds-space-1) * -1);
+    padding: var(--ds-space-0);
+  }
+
+  .ds-tag__remove:hover { color: var(--ds-color-feedback-error-text); }
+}
