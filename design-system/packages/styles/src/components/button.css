@@ -1,0 +1,164 @@
+/**
+ * Button and IconButton.
+ *
+ * Spec: docs/components/specs/button.md, icon-button.md
+ *
+ * Always a real <button>. Never a <div> with a click handler — that would
+ * require reimplementing focusability, Enter/Space, the button role, disabled
+ * semantics and form participation, and would get at least one of them wrong.
+ */
+
+@layer ds.components {
+  .ds-button {
+    align-items: center;
+    background-color: var(--ds-_button-bg, transparent);
+    block-size: var(--ds-_control-height, var(--ds-control-height-md));
+    border: var(--ds-border-width-interactive) solid var(--ds-_button-border, transparent);
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-_button-text, var(--ds-color-text-primary));
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--ds-typography-label-font-family);
+    font-size: var(--ds-_button-font-size, var(--ds-typography-body-md-font-size));
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-inline-sm);
+    justify-content: center;
+    line-height: 1;
+    padding-inline: var(--ds-_button-pad, var(--ds-space-inset-md));
+    text-decoration: none;
+    transition:
+      background-color var(--ds-duration-state) var(--ds-easing-default),
+      border-color var(--ds-duration-state) var(--ds-easing-default),
+      color var(--ds-duration-state) var(--ds-easing-default);
+    /* A label that does not fit means the label is too long. Truncating an
+       action label hides what the action does. */
+    white-space: nowrap;
+  }
+
+  /* --- Sizes ------------------------------------------------------------ */
+
+  .ds-button--sm {
+    --ds-_control-height: var(--ds-control-height-sm);
+    --ds-_button-pad: var(--ds-space-inset-sm);
+    --ds-_button-font-size: var(--ds-typography-body-sm-font-size);
+  }
+
+  .ds-button--md {
+    --ds-_control-height: var(--ds-control-height-md);
+    --ds-_button-pad: var(--ds-space-inset-md);
+  }
+
+  .ds-button--lg {
+    --ds-_control-height: var(--ds-control-height-lg);
+    --ds-_button-pad: var(--ds-space-inset-lg);
+  }
+
+  /* --- Variants --------------------------------------------------------- */
+
+  /*
+   * Variants name intent, never appearance: `danger`, never `red`. In a
+   * high-contrast theme `danger` may not be red at all.
+   */
+  .ds-button--primary {
+    --ds-_button-bg: var(--ds-color-action-primary-background-default);
+    --ds-_button-text: var(--ds-color-action-primary-text);
+  }
+
+  .ds-button--primary:hover { --ds-_button-bg: var(--ds-color-action-primary-background-hover); }
+  .ds-button--primary:active { --ds-_button-bg: var(--ds-color-action-primary-background-active); }
+
+  .ds-button--secondary {
+    --ds-_button-bg: var(--ds-color-background-surface);
+    --ds-_button-border: var(--ds-color-border-interactive);
+    --ds-_button-text: var(--ds-color-text-primary);
+  }
+
+  .ds-button--secondary:hover { --ds-_button-bg: var(--ds-color-background-subtle); }
+  .ds-button--secondary:active { --ds-_button-bg: var(--ds-color-background-subtle); }
+
+  .ds-button--tertiary {
+    --ds-_button-text: var(--ds-color-text-link);
+  }
+
+  .ds-button--tertiary:hover { --ds-_button-bg: var(--ds-color-background-subtle); }
+  .ds-button--tertiary:active { --ds-_button-bg: var(--ds-color-background-subtle); }
+
+  .ds-button--danger {
+    --ds-_button-bg: var(--ds-color-action-danger-background-default);
+    --ds-_button-text: var(--ds-color-action-danger-text);
+  }
+
+  .ds-button--danger:hover { --ds-_button-bg: var(--ds-color-action-danger-background-hover); }
+  .ds-button--danger:active { --ds-_button-bg: var(--ds-color-action-danger-background-active); }
+
+  /* --- States ----------------------------------------------------------- */
+
+  /*
+   * Disabled reduces contrast deliberately (SC 1.4.3 exempts disabled
+   * controls) and is never the only signal a control is unavailable — the
+   * reason must be available in adjacent text.
+   */
+  .ds-button:disabled {
+    --ds-_button-bg: var(--ds-color-background-subtle);
+    --ds-_button-border: transparent;
+    --ds-_button-text: var(--ds-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .ds-button--secondary:disabled { --ds-_button-border: var(--ds-color-border-subtle); }
+
+  /*
+   * Loading does NOT set `disabled`. A control that becomes disabled while
+   * focused loses focus, dropping the user to <body> mid-action with no
+   * announcement. Instead: aria-busy, activation suppressed by the handler,
+   * focus retained.
+   */
+  .ds-button[aria-busy="true"] { cursor: progress; }
+
+  /*
+   * The spinner takes the leading icon's slot, so a button that has an icon
+   * does not change width when it starts loading.
+   *
+   * A button with no icon does grow by the spinner's width. Holding the
+   * pre-loading width needs measurement, which CSS cannot do — the framework
+   * adapters can, in Phase 3. Until then the guidance is the useful part: give
+   * any button that can enter a loading state a leading icon.
+   */
+  .ds-button[aria-busy="true"] .ds-button__icon { display: none; }
+
+  .ds-button:not([aria-busy="true"]) .ds-button__spinner { display: none; }
+
+  .ds-button--full { inline-size: 100%; }
+
+  /* --- IconButton ------------------------------------------------------- */
+
+  /*
+   * A square button whose accessible name comes from aria-label, because there
+   * is no visible one. Sizes match Button exactly so the two line up in a
+   * toolbar.
+   */
+  .ds-icon-button {
+    --ds-_button-pad: var(--ds-space-0);
+
+    aspect-ratio: 1;
+    inline-size: var(--ds-_control-height, var(--ds-control-height-md));
+    padding-inline: var(--ds-space-0);
+  }
+
+  /*
+   * At the small size a square control is 32x32 — comfortably past the 24x24
+   * SC 2.5.8 minimum, but short of the 44x44 the system prefers for standalone
+   * icon-only actions. A transparent pseudo-element extends the hit area
+   * without changing the visual size or the layout.
+   */
+  .ds-icon-button.ds-button--sm { position: relative; }
+
+  .ds-icon-button.ds-button--sm::after {
+    content: "";
+    inset: 50%;
+    min-block-size: 44px; /* ds-allow: WCAG 2.2 SC 2.5.8 preferred target size, not a value on the spacing scale */
+    min-inline-size: 44px; /* ds-allow: as above */
+    position: absolute;
+    translate: -50% -50%;
+  }
+}

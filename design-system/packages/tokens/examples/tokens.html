@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-ds-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ds/tokens — plain HTML, no build step</title>
+
+<!-- The whole integration: one stylesheet, no bundler, no framework. -->
+<link rel="stylesheet" href="../dist/tokens.css">
+
+<style>
+  /* Deliberately token-only. There is no @ds/styles yet, so everything here
+     reads custom properties — which is the point being demonstrated. */
+  body {
+    margin: 0;
+    padding: var(--ds-space-8);
+    background: var(--ds-color-background-canvas);
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-typography-body-md-font-family);
+    font-size: var(--ds-typography-body-md-font-size);
+    line-height: var(--ds-typography-body-md-line-height);
+  }
+  h1 {
+    font-size: var(--ds-typography-heading-1-font-size);
+    line-height: var(--ds-typography-heading-1-line-height);
+    letter-spacing: var(--ds-typography-heading-1-letter-spacing);
+    margin: 0 0 var(--ds-space-2);
+  }
+  h2 {
+    font-size: var(--ds-typography-heading-3-font-size);
+    margin: var(--ds-space-8) 0 var(--ds-space-4);
+  }
+  .lede { color: var(--ds-color-text-secondary); margin: 0 0 var(--ds-space-6); }
+  .grid { display: grid; gap: var(--ds-space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--ds-color-background-surface);
+    border: var(--ds-border-width-interactive) solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-lg);
+    padding: var(--ds-space-inset-lg);
+    box-shadow: var(--ds-elevation-surface-resting);
+  }
+  .row { display: flex; gap: var(--ds-space-inline-md); flex-wrap: wrap; align-items: center; }
+
+  .btn {
+    font: inherit;
+    font-weight: var(--ds-font-weight-500);
+    border: none;
+    border-radius: var(--ds-radius-md);
+    padding: 0 var(--ds-space-4);
+    height: 40px;
+    cursor: pointer;
+    background: var(--ds-color-action-primary-background-default);
+    color: var(--ds-color-action-primary-text);
+    transition: background var(--ds-duration-state) var(--ds-easing-default);
+  }
+  .btn:hover  { background: var(--ds-color-action-primary-background-hover); }
+  .btn:active { background: var(--ds-color-action-primary-background-active); }
+  .btn--danger        { background: var(--ds-color-action-danger-background-default); color: var(--ds-color-action-danger-text); }
+  .btn--danger:hover  { background: var(--ds-color-action-danger-background-hover); }
+  /* Variant hover rules must come after .btn:hover, or the base hover wins on
+     specificity and paints a secondary button with the primary fill. In
+     @ds/styles this is handled properly with cascade layers and variant
+     scoping; here it is spelled out. */
+  .btn--secondary {
+    background: transparent;
+    color: var(--ds-color-text-link);
+    border: var(--ds-border-width-focus) solid var(--ds-color-border-interactive);
+  }
+  .btn--secondary:hover,
+  .btn--secondary:active { background: var(--ds-color-background-subtle); color: var(--ds-color-text-link); }
+  /* One focus ring, from tokens. Never removed. */
+  .btn:focus-visible, input:focus-visible, select:focus-visible {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  label { display: block; font-size: var(--ds-typography-label-font-size); font-weight: var(--ds-typography-label-font-weight); margin-bottom: var(--ds-space-1); }
+  input, select {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 var(--ds-space-3);
+    border-radius: var(--ds-radius-sm);
+    /* border.interactive: the token the contrast gate corrected to reach 3:1
+       against the canvas as well as the surface. */
+    border: var(--ds-border-width-interactive) solid var(--ds-color-border-interactive);
+    background: var(--ds-color-background-surface);
+    color: var(--ds-color-text-primary);
+  }
+  .hint { font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-text-secondary); margin-top: var(--ds-space-1); }
+
+  .feedback { display: flex; gap: var(--ds-space-2); align-items: flex-start; padding: var(--ds-space-3); border-radius: var(--ds-radius-md); border-inline-start: 3px solid; margin-bottom: var(--ds-space-2); }
+  .feedback svg { flex: none; width: var(--ds-size-icon-md); height: var(--ds-size-icon-md); }
+  .feedback--success { color: var(--ds-color-feedback-success-text); border-color: var(--ds-color-feedback-success-icon); }
+  .feedback--warning { color: var(--ds-color-feedback-warning-text); border-color: var(--ds-color-feedback-warning-icon); }
+  .feedback--error   { color: var(--ds-color-feedback-error-text);   border-color: var(--ds-color-feedback-error-icon); }
+  .feedback--info    { color: var(--ds-color-feedback-info-text);    border-color: var(--ds-color-feedback-info-icon); }
+
+  .swatches { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; margin-bottom: var(--ds-space-3); }
+  /* A hairline keeps the darkest and lightest steps visible against whichever
+     surface the theme puts behind them. */
+  .swatch { aspect-ratio: 1; border-radius: var(--ds-radius-xs); box-shadow: inset 0 0 0 1px var(--ds-color-border-subtle); }
+  .ramp-name { font-size: var(--ds-typography-caption-font-size); color: var(--ds-color-text-secondary); margin-bottom: var(--ds-space-1); }
+</style>
+</head>
+<body>
+
+<div class="row" style="justify-content: space-between; margin-bottom: var(--ds-space-6);">
+  <div>
+    <h1>@ds/tokens</h1>
+    <p class="lede">Plain HTML. One stylesheet. No build step, no framework.</p>
+  </div>
+  <button class="btn btn--secondary" id="toggle" type="button">Toggle theme</button>
+</div>
+
+<h2>Actions</h2>
+<div class="card">
+  <div class="row">
+    <button class="btn" type="button">Save form</button>
+    <button class="btn btn--secondary" type="button">Cancel</button>
+    <button class="btn btn--danger" type="button">Delete form</button>
+  </div>
+</div>
+
+<h2>Form controls</h2>
+<div class="card grid">
+  <div>
+    <label for="name">Recipient name</label>
+    <input id="name" type="text" value="Panchnama notice">
+    <p class="hint">Border reaches 3:1 against both surface and canvas.</p>
+  </div>
+  <div>
+    <label for="kind">Template</label>
+    <select id="kind"><option>Welcome Letter</option><option>Panchnama</option></select>
+    <p class="hint">Native control; color-scheme follows the theme.</p>
+  </div>
+</div>
+
+<h2>Feedback — never colour alone</h2>
+<div class="card">
+  <div class="feedback feedback--success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Saved.</strong> The form was stored.</span></div>
+  <div class="feedback feedback--warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span><strong>Unsaved changes.</strong> Two fields are still empty.</span></div>
+  <div class="feedback feedback--error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6m0-6 6 6"/></svg><span><strong>Could not save.</strong> The template name is required.</span></div>
+  <div class="feedback feedback--info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg><span><strong>Draft.</strong> Notices are generated from templates.</span></div>
+</div>
+
+<h2>Primitive ramps</h2>
+<div class="card" id="ramps"></div>
+
+<script type="module">
+  // Theme switching is one attribute. No re-render, no JS framework, no reload.
+  const root = document.documentElement;
+  document.getElementById("toggle").addEventListener("click", () => {
+    root.dataset.dsTheme = root.dataset.dsTheme === "dark" ? "light" : "dark";
+  });
+
+  // Ramps read straight from the custom properties, proving the CSS is
+  // self-describing rather than needing a parallel JS copy.
+  const styles = getComputedStyle(root);
+  const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  document.getElementById("ramps").innerHTML = ["brand", "neutral", "green", "amber", "red", "cyan"]
+    .map((family) =>
+      `<p class="ramp-name">color.${family}</p><div class="swatches">` +
+      steps.map((s) => `<div class="swatch" style="background: var(--ds-color-${family}-${s})" title="color.${family}.${s}"></div>`).join("") +
+      `</div>`)
+    .join("");
+</script>
+</body>
+</html>

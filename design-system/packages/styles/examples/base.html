@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-ds-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ds/styles — semantic HTML, no classes</title>
+
+<!-- One link. Tokens, cascade layers, reset and base. No build step. -->
+<link rel="stylesheet" href="../dist/ds.full.css">
+
+<style>
+  /* The only page-level CSS: a readable measure and a bit of padding.
+     Everything below this line is unstyled, class-free HTML. */
+  body { max-inline-size: 70ch; margin-inline: auto; padding: var(--ds-space-8) var(--ds-space-6); }
+  .toolbar { display: flex; gap: var(--ds-space-inline-md); align-items: baseline; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <h1>Notices &amp; Letters</h1>
+  <button id="toggle" type="button">Toggle theme</button>
+</div>
+
+<p>Every element on this page is plain semantic HTML with <strong>no class
+attributes</strong>. The styling comes entirely from <code>@ds/styles</code>
+reading design tokens, which is what makes the base case of this system a
+document that already looks deliberate.</p>
+
+<h2>Generating a notice</h2>
+
+<p>Pick a template, fill in the fields, and the notice is rendered from the
+stored body. Templates support placeholders such as <code>{{recipient}}</code>
+and <code>{{date}}</code>.</p>
+
+<h3>Supported field types</h3>
+
+<ul>
+  <li>Text, paragraph and number</li>
+  <li>Date and email</li>
+  <li>Dropdown and checkbox</li>
+</ul>
+
+<h4>Ordered steps</h4>
+
+<ol>
+  <li>Choose a template.</li>
+  <li>Complete the required fields.</li>
+  <li>Generate and print.</li>
+</ol>
+
+<h5>A fifth-level heading</h5>
+<h6>And a sixth</h6>
+
+<blockquote>Accessibility is Principle 1 — it outranks every other principle in
+this system. A component that fails a gate here does not ship.</blockquote>
+
+<hr>
+
+<h2>Reference</h2>
+
+<table>
+  <caption>Placeholder tokens available in every template</caption>
+  <thead>
+    <tr><th scope="col">Placeholder</th><th scope="col">Resolves to</th><th scope="col">Required</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>{{recipient}}</code></td><td>Recipient full name</td><td>Yes</td></tr>
+    <tr><td><code>{{date}}</code></td><td>Date of issue</td><td>Yes</td></tr>
+    <tr><td><code>{{reference}}</code></td><td>Internal reference number</td><td>No</td></tr>
+  </tbody>
+</table>
+
+<h3>Rendering a template</h3>
+
+<pre><code>const rendered = template.body.replace(
+  /\{\{(\w+)\}\}/g,
+  (_, key) =&gt; data[key] ?? "",
+);</code></pre>
+
+<p>Press <kbd>Ctrl</kbd> + <kbd>P</kbd> to print the generated notice.</p>
+
+<h2>A form, unstyled</h2>
+
+<form>
+  <fieldset>
+    <legend>Recipient</legend>
+    <p>
+      <label for="name">Full name</label><br>
+      <input id="name" type="text" value="A. Recipient" required>
+    </p>
+    <p>
+      <label for="template">Template</label><br>
+      <select id="template">
+        <option>Welcome Letter</option>
+        <option>Panchnama</option>
+      </select>
+    </p>
+    <p>
+      <label for="notes">Notes</label><br>
+      <textarea id="notes" placeholder="Optional context for the notice"></textarea>
+    </p>
+    <p>
+      <label><input type="checkbox" checked> Send a copy by email</label>
+    </p>
+    <p>
+      <button type="button">Generate notice</button>
+      <button type="button" disabled>Archive</button>
+    </p>
+  </fieldset>
+</form>
+
+<p><small>Form controls above are native and unstyled — the Input, Select and
+Checkbox components arrive in Phase 3. What the base layer provides is
+inherited typography, a theme-aware accent colour, and one focus ring.
+<a href="#top">Tab to this link</a> to see it.</small></p>
+
+<figure>
+  <blockquote>Themes override semantic tokens rather than component styles.</blockquote>
+  <figcaption>ADR-0003 — Theming mechanism</figcaption>
+</figure>
+
+<script type="module">
+  const root = document.documentElement;
+  document.getElementById("toggle").addEventListener("click", () => {
+    root.dataset.dsTheme = root.dataset.dsTheme === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

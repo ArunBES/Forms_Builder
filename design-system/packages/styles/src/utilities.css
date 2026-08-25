@@ -1,0 +1,65 @@
+/**
+ * Utilities — single-purpose classes, in the highest DS layer.
+ *
+ * `ds.utilities` sits above `ds.components` so a utility beats a component
+ * style, which is what makes it useful. It stays deliberately tiny: a utility
+ * for every CSS property would be a second, competing styling system.
+ */
+
+@layer ds.utilities {
+  /*
+   * VisuallyHidden — available to assistive technology, invisible on screen.
+   *
+   * The clip-rect technique rather than `display: none` or `visibility:
+   * hidden`, both of which remove the content from the accessibility tree
+   * entirely. `white-space: nowrap` stops long text reflowing the page from
+   * inside the 1px box.
+   */
+  .ds-visually-hidden {
+    block-size: 1px; /* ds-allow: the clip-rect technique needs a real 1px box; a token value would break it */
+    clip-path: inset(50%);
+    inline-size: 1px; /* ds-allow: as above — paired with block-size, this is the technique, not a design value */
+    margin: -1px; /* ds-allow: as above — pulls the 1px box out of flow so it cannot affect layout */
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+  }
+
+  /*
+   * The focusable variant: a skip link is visually hidden until it takes
+   * keyboard focus, at which point it must become fully visible — otherwise
+   * focus lands somewhere the user cannot see (WCAG 2.2 SC 2.4.11).
+   */
+  .ds-visually-hidden--focusable:focus,
+  .ds-visually-hidden--focusable:focus-within {
+    background-color: var(--ds-color-background-surface);
+    block-size: auto;
+    box-shadow: var(--ds-elevation-surface-overlay);
+    clip-path: none;
+    color: var(--ds-color-text-primary);
+    inline-size: auto;
+    inset-block-start: var(--ds-space-2);
+    inset-inline-start: var(--ds-space-2);
+    margin: 0;
+    padding: var(--ds-space-inset-sm);
+    white-space: normal;
+    z-index: 100;
+  }
+
+  /*
+   * FocusRing — the same indicator the base layer applies to :focus-visible,
+   * available as a class for a composite widget whose focus lives on a child
+   * but should be drawn around the wrapper.
+   */
+  .ds-focus-ring:has(:focus-visible),
+  .ds-focus-ring[data-ds-focused] {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-border-width-focus);
+  }
+
+  /* Suppresses the inner element's own ring so the two do not stack. */
+  .ds-focus-ring :focus-visible {
+    outline: none;
+  }
+}

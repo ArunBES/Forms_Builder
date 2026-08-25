@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-ds-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ds/styles — layout primitives</title>
+<link rel="stylesheet" href="../dist/ds.full.css">
+</head>
+<body>
+
+<a class="ds-visually-hidden ds-visually-hidden--focusable" href="#main">Skip to content</a>
+
+<div class="ds-container" data-ds-size="lg">
+  <div class="ds-stack" data-ds-gap="lg" style="padding-block: var(--ds-space-8)">
+
+    <div class="ds-inline" data-ds-justify="between">
+      <h1 class="ds-heading" data-ds-level="1">Layout primitives</h1>
+      <button id="toggle" type="button">Toggle theme</button>
+    </div>
+
+    <p class="ds-text" data-ds-color="secondary" data-ds-variant="body-lg">
+      Twelve composable primitives. No component sets its own outer margin —
+      spacing between siblings belongs to the parent.
+    </p>
+
+    <hr class="ds-divider">
+
+    <section class="ds-stack" id="main">
+      <h2 class="ds-heading" data-ds-level="3">Grid — reflows by container, not viewport</h2>
+      <div class="ds-grid" data-ds-gap="md">
+        <div class="ds-box" data-ds-surface="surface" data-ds-border="default" data-ds-radius="lg" data-ds-elevation="1">
+          <div class="ds-stack" data-ds-gap="sm">
+            <h3 class="ds-heading" data-ds-level="5">Forms</h3>
+            <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Build custom forms with typed fields.</p>
+            <span class="ds-text" data-ds-variant="caption" data-ds-color="success">12 active</span>
+          </div>
+        </div>
+        <div class="ds-box" data-ds-surface="surface" data-ds-border="default" data-ds-radius="lg" data-ds-elevation="1">
+          <div class="ds-stack" data-ds-gap="sm">
+            <h3 class="ds-heading" data-ds-level="5">Notices</h3>
+            <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Generate letters from reusable templates.</p>
+            <span class="ds-text" data-ds-variant="caption" data-ds-color="warning">3 drafts</span>
+          </div>
+        </div>
+        <div class="ds-box" data-ds-surface="surface" data-ds-border="default" data-ds-radius="lg" data-ds-elevation="1">
+          <div class="ds-stack" data-ds-gap="sm">
+            <h3 class="ds-heading" data-ds-level="5">Templates</h3>
+            <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Shared across every module.</p>
+            <span class="ds-text" data-ds-variant="caption" data-ds-color="info">Synced</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-stack">
+      <h2 class="ds-heading" data-ds-level="3">Surfaces and elevation</h2>
+      <div class="ds-inline" data-ds-gap="md">
+        <div class="ds-box" data-ds-surface="subtle" data-ds-radius="md">subtle</div>
+        <div class="ds-box" data-ds-surface="surface" data-ds-radius="md" data-ds-elevation="2">raised</div>
+        <div class="ds-box" data-ds-surface="inverse" data-ds-radius="md">inverse</div>
+      </div>
+    </section>
+
+    <section class="ds-stack">
+      <h2 class="ds-heading" data-ds-level="3">Inline, Spacer and a vertical Divider</h2>
+      <div class="ds-box" data-ds-surface="surface" data-ds-border="default" data-ds-radius="md">
+        <div class="ds-inline" data-ds-gap="md" data-ds-nowrap>
+          <span class="ds-text" data-ds-variant="label">Welcome Letter</span>
+          <hr class="ds-divider" data-ds-orientation="vertical" aria-hidden="true">
+          <span class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Updated 2 days ago</span>
+          <span class="ds-spacer"></span>
+          <span class="ds-text" data-ds-variant="caption" data-ds-color="secondary">v3</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-stack">
+      <h2 class="ds-heading" data-ds-level="3">Heading level ≠ visual size</h2>
+      <div class="ds-box" data-ds-surface="subtle" data-ds-radius="md">
+        <div class="ds-stack" data-ds-gap="sm">
+          <h2 class="ds-heading" data-ds-level="5">This is an &lt;h2&gt; styled as level 5</h2>
+          <p class="ds-text" data-ds-variant="body-sm">
+            The element keeps the document outline correct for screen-reader
+            navigation; <code>data-ds-level</code> only sets the appearance.
+            Picking a heading tag for its size is one of the most common
+            accessibility regressions a design system can cause.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-stack">
+      <h2 class="ds-heading" data-ds-level="3">Text truncation</h2>
+      <div class="ds-box" data-ds-surface="surface" data-ds-border="subtle" data-ds-radius="md" style="max-inline-size: 28rem">
+        <p class="ds-text" data-ds-truncate="2" data-ds-color="secondary">
+          Truncation is always to a line count, never a character count, and the
+          full text stays in the DOM so a screen reader still reads all of it.
+          This paragraph is deliberately long enough to be clamped after two
+          lines so the behaviour is visible here.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script type="module">
+  const root = document.documentElement;
+  document.getElementById("toggle").addEventListener("click", () => {
+    root.dataset.dsTheme = root.dataset.dsTheme === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "validate": {
+      "inputs": ["src/**", "lib/**", "scripts/**"],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": ["validate", "^build"],
+      "inputs": ["src/**", "lib/**", "scripts/**", "style-dictionary.config.js"],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "lib/**", "tests/**"],
+      "outputs": []
+    },
+    "check": {
+      "dependsOn": ["build"],
+      "inputs": ["src/**", "dist/**"],
+      "outputs": []
+    }
+  }
+}

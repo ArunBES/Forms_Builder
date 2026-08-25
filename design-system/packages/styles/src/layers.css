@@ -1,0 +1,14 @@
+/**
+ * Cascade layer order for the entire design system.
+ *
+ * This declaration must come first, and it declares all five layers even
+ * though two are still empty. Layer *order* is fixed by the first declaration
+ * the browser sees; establishing it now means Phase 2 can start filling
+ * `ds.components` without any risk of reordering what consumers already have.
+ *
+ * Everything the design system ships lives inside `ds.*`. A consumer's own
+ * unlayered CSS therefore beats all of it, regardless of specificity — which
+ * is the intended override story, and why no rule in this package uses
+ * `!important`.
+ */
+@layer ds.reset, ds.base, ds.theme, ds.components, ds.utilities;

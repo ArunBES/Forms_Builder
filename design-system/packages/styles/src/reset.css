@@ -1,0 +1,120 @@
+/**
+ * Reset — normalises browser defaults that get in the way.
+ *
+ * Deliberately small. A reset that flattens everything (`* { margin: 0 }`
+ * including semantics) removes information the browser gives us for free and
+ * makes unstyled HTML unreadable, which is the wrong default for a system
+ * whose base case is plain HTML.
+ *
+ * Two things a conventional reset does that this one does NOT:
+ *
+ *  - No `-webkit-font-smoothing: antialiased`. It thins glyphs on macOS,
+ *    lowering effective contrast. Accessibility outranks taste (Principle 1).
+ *
+ *  - No blanket `prefers-reduced-motion` rule zeroing every animation with
+ *    `!important`. Reduced motion is handled at the token layer, where no
+ *    component can forget it, and `!important` would take away the consumer's
+ *    last escape hatch (ADR-0004).
+ */
+
+@layer ds.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Margins are re-established intentionally in ds.base, per element. */
+  body,
+  h1, h2, h3, h4, h5, h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  pre {
+    margin: 0;
+  }
+
+  /*
+   * `interpolate-size` lets height/width animate to and from `auto`, which is
+   * what Accordion and Collapse need in Phase 5 without JS measuring. It is a
+   * progressive enhancement: browsers that do not support it ignore it.
+   */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    min-block-size: 100vb;
+  }
+
+  /* Only lists that have been given a list role lose their markers, so a
+     semantic <ul> in prose still reads as a list. */
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Form controls do not inherit typography by default. They should. */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Users resize textareas; they should not be able to break the layout. */
+  textarea:not([rows]) {
+    min-block-size: 6lh;
+  }
+
+  textarea {
+    resize: block;
+  }
+
+  /*
+   * Deliberately NOT stripping button background, border and padding.
+   *
+   * The conventional reset flattens <button> to a bare text run so a component
+   * can style it from scratch. But a reset must not remove an affordance that
+   * nothing replaces: until the Button component ships in Phase 2, a stripped
+   * <button> looks like body text, which is both a usability and an
+   * accessibility regression in exactly the plain-HTML case this system treats
+   * as first-class. `.ds-button` will reset its own appearance when it exists —
+   * that is a component's job, not the reset's.
+   */
+  button {
+    cursor: pointer;
+  }
+
+  /* A heading targeted by an anchor should not land flush against a sticky
+     header — see WCAG 2.2 SC 2.4.11, Focus Not Obscured. */
+  :target {
+    scroll-margin-block-start: var(--ds-space-8);
+  }
+
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  /* `inert` content must look inert as well as behave that way. */
+  [hidden] {
+    display: none !important; /* ds-allow: the platform contract for [hidden]; a layout rule must never win over it */
+  }
+}

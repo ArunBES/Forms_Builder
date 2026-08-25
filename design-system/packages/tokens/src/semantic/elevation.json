@@ -1,0 +1,13 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "surface": {
+      "$description": "Elevation intents. A raised surface must be genuinely above others in the interaction model — elevation is never decorative.",
+      "flat": { "$value": "{elevation.0}" },
+      "resting": { "$value": "{elevation.1}", "$description": "Cards and panels" },
+      "raised": { "$value": "{elevation.2}", "$description": "Menus and popovers" },
+      "overlay": { "$value": "{elevation.3}", "$description": "Dialogs and drawers" },
+      "transient": { "$value": "{elevation.4}", "$description": "Toasts" }
+    }
+  }
+}

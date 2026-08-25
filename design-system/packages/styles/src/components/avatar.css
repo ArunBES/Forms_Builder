@@ -1,0 +1,58 @@
+/**
+ * Avatar.
+ *
+ * An avatar is decorative unless it is the only representation of the person.
+ * When it carries an image, that image needs meaningful alt text or an empty
+ * `alt=""` if the name is already beside it — both are correct, and choosing
+ * is the author's job, not the component's.
+ */
+
+@layer ds.components {
+  .ds-avatar {
+    align-items: center;
+    background-color: var(--ds-color-background-subtle);
+    block-size: var(--ds-_avatar-size, var(--ds-avatar-size-md));
+    border-radius: var(--ds-radius-full);
+    color: var(--ds-color-text-secondary);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--ds-typography-caption-font-size);
+    font-weight: var(--ds-font-weight-600);
+    inline-size: var(--ds-_avatar-size, var(--ds-avatar-size-md));
+    justify-content: center;
+    overflow: hidden;
+    /* Initials must not be selectable as stray text next to the real name. */
+    user-select: none;
+  }
+
+  .ds-avatar--sm { --ds-_avatar-size: var(--ds-avatar-size-sm); }
+  .ds-avatar--md { --ds-_avatar-size: var(--ds-avatar-size-md); }
+  .ds-avatar--lg { --ds-_avatar-size: var(--ds-avatar-size-lg); }
+  .ds-avatar--xl {
+    --ds-_avatar-size: var(--ds-avatar-size-xl);
+
+    font-size: var(--ds-typography-body-md-font-size);
+  }
+
+  .ds-avatar--square { border-radius: var(--ds-radius-md); }
+
+  .ds-avatar__image {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  /*
+   * A stack of avatars. The negative margin is a deliberate overlap, which is
+   * why it is exempt from the no-outer-margin rule that applies to primitives:
+   * the overlap is the component's own appearance, not spacing between siblings.
+   */
+  .ds-avatar-group {
+    display: inline-flex;
+  }
+
+  .ds-avatar-group .ds-avatar + .ds-avatar {
+    margin-inline-start: calc(var(--ds-space-2) * -1);
+    outline: var(--ds-border-width-focus) solid var(--ds-color-background-surface);
+  }
+}

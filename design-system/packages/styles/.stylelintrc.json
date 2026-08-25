@@ -1,0 +1,25 @@
+{
+  "extends": [
+    "stylelint-config-standard"
+  ],
+  "rules": {
+    "comment-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "no-descending-specificity": null,
+    "selector-class-pattern": "^ds-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+    "custom-property-pattern": "^ds-_?[a-z0-9]+(-[a-z0-9]+)*$",
+    "declaration-no-important": true
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/reset.css"
+      ],
+      "rules": {
+        "declaration-no-important": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Dark theme. The same semantic token set as light, remapped onto different primitives. Every token defined in light must be defined here — the pipeline fails the build otherwise.",
+    "background": {
+      "canvas": {
+        "$value": "{color.neutral.950}",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$value": "{color.neutral.900}",
+        "$description": "Cards, panels, menus"
+      },
+      "surface-raised": {
+        "$value": "{color.neutral.800}",
+        "$description": "Popovers and dialogs — above surface"
+      },
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Table headers, inset areas"
+      },
+      "inverse": {
+        "$value": "{color.neutral.100}",
+        "$description": "Tooltips"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.50}",
+        "$description": "Body and headings"
+      },
+      "secondary": {
+        "$value": "{color.neutral.300}",
+        "$description": "Help text, captions"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Disabled labels. Intentionally below 4.5:1 so it reads as disabled — WCAG SC 1.4.3 exempts disabled controls. Disabled state is therefore never the only signal that a control is unavailable."
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text on inverse and action surfaces"
+      },
+      "link": {
+        "$value": "{color.brand.300}",
+        "$description": "Links — always underlined"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Dividers and decorative rules"
+      },
+      "default": {
+        "$value": "{color.neutral.700}",
+        "$description": "Card and container edges"
+      },
+      "interactive": {
+        "$value": "{color.neutral.500}",
+        "$description": "Form control borders — must reach 3:1 against the surface (SC 1.4.11)"
+      },
+      "focus": {
+        "$value": "{color.brand.400}",
+        "$description": "Focus ring"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "default": {
+            "$value": "{color.brand.400}",
+            "$description": "Primary action at rest. Light theme uses brand.700 rather than brand.600: white on brand.600 measures 4.44:1, failing SC 1.4.3 by a hair. Dark theme inverts the action to a light fill with dark ink, because no brand mid-tone carries white text accessibly."
+          },
+          "hover": {
+            "$value": "{color.brand.300}",
+            "$description": "Primary action, pointer over"
+          },
+          "active": {
+            "$value": "{color.brand.200}",
+            "$description": "Primary action, pressed"
+          }
+        },
+        "text": {
+          "$value": "{color.neutral.950}",
+          "$description": "Label on a primary action"
+        }
+      },
+      "danger": {
+        "background": {
+          "default": {
+            "$value": "{color.red.400}",
+            "$description": "Destructive action at rest"
+          },
+          "hover": {
+            "$value": "{color.red.300}",
+            "$description": "Destructive action, pointer over"
+          },
+          "active": {
+            "$value": "{color.red.200}",
+            "$description": "Destructive action, pressed"
+          }
+        },
+        "text": {
+          "$value": "{color.neutral.950}",
+          "$description": "Label on a destructive action"
+        }
+      }
+    },
+    "feedback": {
+      "success": {
+        "text": {
+          "$value": "{color.green.300}",
+          "$description": "Success message text"
+        },
+        "icon": {
+          "$value": "{color.green.400}",
+          "$description": "Success icon and border"
+        },
+        "surface": {
+          "$value": "{color.green.950}",
+          "$description": "Tinted background for a success Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
+        }
+      },
+      "warning": {
+        "text": {
+          "$value": "{color.amber.300}",
+          "$description": "Warning message text"
+        },
+        "icon": {
+          "$value": "{color.amber.400}",
+          "$description": "Warning icon and border"
+        },
+        "surface": {
+          "$value": "{color.amber.950}",
+          "$description": "Tinted background for a warning Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
+        }
+      },
+      "error": {
+        "text": {
+          "$value": "{color.red.300}",
+          "$description": "Error message text"
+        },
+        "icon": {
+          "$value": "{color.red.400}",
+          "$description": "Error icon and border"
+        },
+        "surface": {
+          "$value": "{color.red.950}",
+          "$description": "Tinted background for a error Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
+        }
+      },
+      "info": {
+        "text": {
+          "$value": "{color.cyan.300}",
+          "$description": "Info message text"
+        },
+        "icon": {
+          "$value": "{color.cyan.400}",
+          "$description": "Info icon and border"
+        },
+        "surface": {
+          "$value": "{color.cyan.950}",
+          "$description": "Tinted background for a info Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
+        }
+      }
+    }
+  }
+}

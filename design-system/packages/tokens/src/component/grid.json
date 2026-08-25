@@ -1,0 +1,12 @@
+{
+  "grid": {
+    "$description": "Grid-specific dimensions.",
+    "column": {
+      "$type": "dimension",
+      "min": {
+        "$value": "16rem",
+        "$description": "Narrowest a column may become before the grid reflows. Drives `auto-fit` + `minmax`, which is what lets the grid reflow continuously instead of snapping at breakpoints."
+      }
+    }
+  }
+}

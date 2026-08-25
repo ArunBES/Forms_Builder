@@ -1,0 +1,49 @@
+name: Design System
+
+on:
+  push:
+    paths: ["design-system/**", ".github/workflows/design-system.yml"]
+  pull_request:
+    paths: ["design-system/**", ".github/workflows/design-system.yml"]
+
+defaults:
+  run:
+    working-directory: design-system
+
+jobs:
+  design-system:
+    name: Validate, test, check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: design-system/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      # Fast checks first, so the common failure is reported in under a minute.
+      # Turbo runs these across every package in dependency order.
+      - name: Validate
+        run: pnpm validate
+
+      - name: Test
+        run: pnpm test
+
+      # Generated artefacts are committed. This is what stops one being
+      # hand-edited, and what makes a token or CSS change show up as a
+      # readable diff in review.
+      - name: Check generated artefacts are current
+        run: pnpm check
+
+      # Printed for the record: the contrast report is the gate most worth
+      # seeing in a build log.
+      - name: Contrast report
+        run: pnpm --filter @ds/tokens validate -- --contrast

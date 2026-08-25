@@ -1,0 +1,28 @@
+{
+  "control": {
+    "$description": "Dimensions shared by every interactive control. Button, IconButton, Input, Select and DatePicker must agree on these or a form row looks broken — expressing the relationship as one token is what stops it drifting. A single shared token rather than button.height.* plus input.height.* kept manually equal.",
+    "height": {
+      "$type": "dimension",
+      "sm": { "$value": "32px", "$description": "Dense UI. Still clears the 24px minimum target size (SC 2.5.8)" },
+      "md": { "$value": "40px", "$description": "Default" },
+      "lg": { "$value": "48px", "$description": "Reaches the preferred 44px touch target" }
+    }
+  },
+  "avatar": {
+    "$description": "Avatar is sized independently of controls: it sits beside text, not in a form row.",
+    "size": {
+      "$type": "dimension",
+      "sm": { "$value": "24px" },
+      "md": { "$value": "32px" },
+      "lg": { "$value": "40px" },
+      "xl": { "$value": "64px" }
+    }
+  },
+  "spinner": {
+    "duration": {
+      "$type": "duration",
+      "$value": "800ms",
+      "$description": "One rotation. Deliberately NOT a motion token: the motion tokens collapse to 0ms under prefers-reduced-motion, and a spinner that stops rotating reads as a frozen UI rather than a calm one. A spinner reports ongoing status, and its meaning is carried by role=\"status\" and aria-busy as well as by the motion, so it is not motion-only information. A consumer who must eliminate all motion can override this one token."
+    }
+  }
+}

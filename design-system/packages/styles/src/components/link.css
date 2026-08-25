@@ -1,0 +1,48 @@
+/**
+ * Link.
+ *
+ * A Link navigates; a Button acts. The distinction is not cosmetic — it decides
+ * the element, the keyboard contract, and whether the browser's own affordances
+ * (open in new tab, copy address, middle-click) work at all.
+ */
+
+@layer ds.components {
+  .ds-link {
+    border-radius: var(--ds-radius-xs);
+    color: var(--ds-color-text-link);
+    /*
+     * Always underlined. An underline is the only link affordance that does not
+     * depend on colour perception; removing it would leave links distinguishable
+     * by colour alone (SC 1.4.1).
+     */
+    text-decoration: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em; /* ds-allow: optical alignment relative to the glyph, not a value on the spacing scale */
+    transition: text-decoration-thickness var(--ds-duration-state) var(--ds-easing-default);
+  }
+
+  .ds-link:hover { text-decoration-thickness: var(--ds-border-width-focus); }
+
+  /*
+   * Standalone links sit outside a paragraph — in a nav, a card footer, a
+   * toolbar. They may drop the underline only because they are not surrounded
+   * by body text that they must be distinguishable from, and they restore it on
+   * hover and focus.
+   */
+  .ds-link--standalone { text-decoration: none; }
+
+  .ds-link--standalone:hover,
+  .ds-link--standalone:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: var(--ds-border-width-focus);
+  }
+
+  .ds-link--subtle { color: var(--ds-color-text-secondary); }
+  .ds-link--subtle:hover { color: var(--ds-color-text-primary); }
+
+  /* An external-link or download icon rides along with the text. */
+  .ds-link__icon {
+    margin-inline-start: var(--ds-space-1);
+    vertical-align: -0.125em; /* ds-allow: optical alignment to cap height */
+  }
+}

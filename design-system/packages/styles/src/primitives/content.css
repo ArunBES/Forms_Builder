@@ -1,0 +1,179 @@
+/**
+ * Content primitives: Text, Heading, Icon.
+ *
+ * These carry the type roles from @ds/tokens onto arbitrary elements, so a
+ * <span> can be a label and a <div> can be a caption without either one
+ * assembling size, weight and line height by hand.
+ */
+
+@layer ds.components {
+  /* --- Text ------------------------------------------------------------- */
+
+  .ds-text {
+    font-family: var(--ds-typography-body-md-font-family);
+    font-size: var(--ds-typography-body-md-font-size);
+    font-weight: var(--ds-typography-body-md-font-weight);
+    line-height: var(--ds-typography-body-md-line-height);
+    letter-spacing: var(--ds-typography-body-md-letter-spacing);
+    margin: 0;
+  }
+
+  .ds-text[data-ds-variant="body-lg"] {
+    font-size: var(--ds-typography-body-lg-font-size);
+    line-height: var(--ds-typography-body-lg-line-height);
+  }
+
+  .ds-text[data-ds-variant="body-sm"] {
+    font-size: var(--ds-typography-body-sm-font-size);
+    line-height: var(--ds-typography-body-sm-line-height);
+  }
+
+  .ds-text[data-ds-variant="label"] {
+    font-size: var(--ds-typography-label-font-size);
+    font-weight: var(--ds-typography-label-font-weight);
+    line-height: var(--ds-typography-label-line-height);
+  }
+
+  .ds-text[data-ds-variant="caption"] {
+    font-size: var(--ds-typography-caption-font-size);
+    line-height: var(--ds-typography-caption-line-height);
+    letter-spacing: var(--ds-typography-caption-letter-spacing);
+  }
+
+  .ds-text[data-ds-variant="code"] {
+    font-family: var(--ds-typography-code-font-family);
+    font-size: var(--ds-typography-code-font-size);
+    line-height: var(--ds-typography-code-line-height);
+  }
+
+  /*
+   * Colour is named by role. There is deliberately no "muted" or "grey":
+   * an appearance-based name stops being true in another theme, which is the
+   * same rule the token naming grammar enforces.
+   */
+  .ds-text[data-ds-color="primary"] { color: var(--ds-color-text-primary); }
+  .ds-text[data-ds-color="secondary"] { color: var(--ds-color-text-secondary); }
+  .ds-text[data-ds-color="disabled"] { color: var(--ds-color-text-disabled); }
+  .ds-text[data-ds-color="inverse"] { color: var(--ds-color-text-inverse); }
+  .ds-text[data-ds-color="link"] { color: var(--ds-color-text-link); }
+  .ds-text[data-ds-color="success"] { color: var(--ds-color-feedback-success-text); }
+  .ds-text[data-ds-color="warning"] { color: var(--ds-color-feedback-warning-text); }
+  .ds-text[data-ds-color="error"] { color: var(--ds-color-feedback-error-text); }
+  .ds-text[data-ds-color="info"] { color: var(--ds-color-feedback-info-text); }
+
+  .ds-text[data-ds-weight="regular"] { font-weight: var(--ds-font-weight-400); }
+  .ds-text[data-ds-weight="medium"] { font-weight: var(--ds-font-weight-500); }
+  .ds-text[data-ds-weight="semibold"] { font-weight: var(--ds-font-weight-600); }
+  .ds-text[data-ds-weight="bold"] { font-weight: var(--ds-font-weight-700); }
+
+  .ds-text[data-ds-align="start"] { text-align: start; }
+  .ds-text[data-ds-align="center"] { text-align: center; }
+  .ds-text[data-ds-align="end"] { text-align: end; }
+
+  /*
+   * Truncation is opt-in and always to a line count, never a character count.
+   * The full text stays in the DOM, so a screen reader still reads it and the
+   * author is expected to expose it on hover or focus as well.
+   */
+  .ds-text[data-ds-truncate] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--ds-_text-lines, 1);
+    overflow: hidden;
+  }
+
+  .ds-text[data-ds-truncate="2"] { --ds-_text-lines: 2; }
+  .ds-text[data-ds-truncate="3"] { --ds-_text-lines: 3; }
+
+  /* --- Heading ---------------------------------------------------------- */
+
+  /*
+   * `data-ds-level` sets the *appearance*. The element still sets the
+   * semantics, so an <h2> can look like a level-4 heading without breaking the
+   * document outline — which is exactly what a screen-reader user navigating
+   * by heading depends on. Choosing a heading level for its size is one of the
+   * most common accessibility regressions in a design system; separating the
+   * two is how this one prevents it.
+   */
+  .ds-heading {
+    color: var(--ds-color-text-primary);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .ds-heading[data-ds-level="display"] {
+    font-family: var(--ds-typography-display-font-family);
+    font-size: var(--ds-typography-display-font-size);
+    font-weight: var(--ds-typography-display-font-weight);
+    line-height: var(--ds-typography-display-line-height);
+    letter-spacing: var(--ds-typography-display-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="1"] {
+    font-size: var(--ds-typography-heading-1-font-size);
+    font-weight: var(--ds-typography-heading-1-font-weight);
+    line-height: var(--ds-typography-heading-1-line-height);
+    letter-spacing: var(--ds-typography-heading-1-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="2"] {
+    font-size: var(--ds-typography-heading-2-font-size);
+    font-weight: var(--ds-typography-heading-2-font-weight);
+    line-height: var(--ds-typography-heading-2-line-height);
+    letter-spacing: var(--ds-typography-heading-2-letter-spacing);
+  }
+
+  .ds-heading[data-ds-level="3"] {
+    font-size: var(--ds-typography-heading-3-font-size);
+    font-weight: var(--ds-typography-heading-3-font-weight);
+    line-height: var(--ds-typography-heading-3-line-height);
+  }
+
+  .ds-heading[data-ds-level="4"] {
+    font-size: var(--ds-typography-heading-4-font-size);
+    font-weight: var(--ds-typography-heading-4-font-weight);
+    line-height: var(--ds-typography-heading-4-line-height);
+  }
+
+  .ds-heading[data-ds-level="5"] {
+    font-size: var(--ds-typography-heading-5-font-size);
+    font-weight: var(--ds-typography-heading-5-font-weight);
+    line-height: var(--ds-typography-heading-5-line-height);
+  }
+
+  .ds-heading[data-ds-level="6"] {
+    font-size: var(--ds-typography-heading-6-font-size);
+    font-weight: var(--ds-typography-heading-6-font-weight);
+    line-height: var(--ds-typography-heading-6-line-height);
+  }
+
+  /* --- Icon ------------------------------------------------------------- */
+
+  /*
+   * `currentcolor` is the whole design: the icon inherits text colour, so it
+   * is correct in every theme with no colour tokens of its own and no way to
+   * fall out of sync with one.
+   */
+  .ds-icon {
+    block-size: var(--ds-_icon-size, var(--ds-size-icon-md));
+    color: inherit;
+    display: inline-block;
+    fill: none;
+    flex: none;
+    inline-size: var(--ds-_icon-size, var(--ds-size-icon-md));
+    stroke: currentcolor;
+    /* Aligns to cap height rather than baseline, so an icon beside a label
+       looks centred instead of sunk. */
+    vertical-align: -0.125em; /* ds-allow: optical alignment to cap height, relative to the glyph rather than a value on any scale */
+  }
+
+  .ds-icon[data-ds-size="sm"] { --ds-_icon-size: var(--ds-size-icon-sm); }
+  .ds-icon[data-ds-size="md"] { --ds-_icon-size: var(--ds-size-icon-md); }
+  .ds-icon[data-ds-size="lg"] { --ds-_icon-size: var(--ds-size-icon-lg); }
+  .ds-icon[data-ds-size="xl"] { --ds-_icon-size: var(--ds-size-icon-xl); }
+
+  .ds-icon[data-ds-fill] {
+    fill: currentcolor;
+    stroke: none;
+  }
+}

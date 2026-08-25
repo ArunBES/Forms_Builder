@@ -1,0 +1,94 @@
+/**
+ * Card.
+ *
+ * The universal content container — every application has one, whatever kind
+ * it is. Deliberately unopinionated about its contents: a Card is a surface
+ * with padding and an edge, and everything inside it is composed from
+ * primitives.
+ *
+ * A Card is not interactive. When a whole card should be clickable, the
+ * clickable thing is a Link or Button *inside* it, stretched over the card by
+ * `.ds-card--linked`. A div with a click handler wrapped around a card is
+ * unreachable by keyboard and unreadable to a screen reader.
+ */
+
+@layer ds.components {
+  .ds-card {
+    background-color: var(--ds-color-background-surface);
+    border: var(--ds-border-width-interactive) solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-elevation-surface-resting);
+    /* Clips a media header to the card's corners. */
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ds-card--flat {
+    box-shadow: var(--ds-elevation-surface-flat);
+  }
+
+  .ds-card--raised {
+    box-shadow: var(--ds-elevation-surface-raised);
+  }
+
+  .ds-card--subtle {
+    background-color: var(--ds-color-background-subtle);
+    border-color: var(--ds-color-border-subtle);
+  }
+
+  .ds-card__header,
+  .ds-card__body,
+  .ds-card__footer {
+    padding: var(--ds-space-inset-lg);
+  }
+
+  /* Padding collapses between adjacent regions so a header sitting directly on
+     a body does not produce a double gap. */
+  .ds-card__header + .ds-card__body { padding-block-start: var(--ds-space-0); }
+  .ds-card__body + .ds-card__footer { padding-block-start: var(--ds-space-0); }
+
+  .ds-card__footer {
+    border-block-start: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle);
+    /* A footer that is separated by a rule keeps its own padding. */
+    padding-block-start: var(--ds-space-inset-md);
+  }
+
+  .ds-card__media {
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  /*
+   * `--linked` stretches a real <a> inside the card across the whole surface,
+   * so the entire card is a hit target while the accessible name, the focus
+   * ring and the keyboard behaviour all come from the anchor.
+   */
+  .ds-card--linked:hover {
+    border-color: var(--ds-color-border-interactive);
+    box-shadow: var(--ds-elevation-surface-raised);
+  }
+
+  .ds-card--linked:has(a:focus-visible) {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-border-width-focus);
+  }
+
+  .ds-card--linked a::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  /* The ring is drawn on the card, so the anchor must not draw its own. */
+  .ds-card--linked a:focus-visible { outline: none; }
+
+  /*
+   * Anything the stretched link must not swallow — a menu button, a checkbox —
+   * needs to sit above it.
+   */
+  .ds-card__actions {
+    position: relative;
+    z-index: 1;
+  }
+}

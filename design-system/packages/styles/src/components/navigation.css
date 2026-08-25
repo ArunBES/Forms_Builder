@@ -1,0 +1,147 @@
+/**
+ * Navigation and Breadcrumb.
+ *
+ * The chrome every application has. Both are built on <nav> and a list, so the
+ * structure is announced ("navigation, list, 5 items") without any ARIA beyond
+ * a label — and a page with more than one <nav> needs that label to tell them
+ * apart.
+ */
+
+@layer ds.components {
+  /* --- Navigation ------------------------------------------------------- */
+
+  .ds-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-inline-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ds-nav--vertical .ds-nav__list {
+    flex-flow: column nowrap;
+    gap: var(--ds-space-1);
+  }
+
+  .ds-nav__link {
+    align-items: center;
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-color-text-secondary);
+    display: flex;
+    font-size: var(--ds-typography-body-sm-font-size);
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-inline-sm);
+    /* Meets the 24x24 minimum target size at every breakpoint (SC 2.5.8). */
+    min-block-size: var(--ds-control-height-sm);
+    padding-inline: var(--ds-space-3);
+    text-decoration: none;
+    transition:
+      background-color var(--ds-duration-state) var(--ds-easing-default),
+      color var(--ds-duration-state) var(--ds-easing-default);
+  }
+
+  .ds-nav__link:hover {
+    background-color: var(--ds-color-background-subtle);
+    color: var(--ds-color-text-primary);
+  }
+
+  /*
+   * The current page is marked with `aria-current="page"`, not a class. The
+   * attribute is the accessible signal *and* the styling hook, so the two
+   * cannot drift apart — a nav item that merely *looks* current is invisible
+   * to a screen reader.
+   *
+   * Weight and a marker carry the state as well as colour.
+   */
+  .ds-nav__link[aria-current="page"] {
+    background-color: var(--ds-color-background-subtle);
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-600);
+    position: relative;
+  }
+
+  .ds-nav--vertical .ds-nav__link[aria-current="page"]::before {
+    background-color: var(--ds-color-action-primary-background-default);
+    border-radius: var(--ds-radius-full);
+    content: "";
+    inline-size: var(--ds-border-width-focus);
+    inset-block: var(--ds-space-1);
+    inset-inline-start: 0;
+    position: absolute;
+  }
+
+  .ds-nav--horizontal .ds-nav__link[aria-current="page"] {
+    /* An inset shadow rather than a border, so marking the current item does
+       not change the element's height and shift the bar. */
+    box-shadow: inset 0 calc(var(--ds-border-width-focus) * -1) 0 0
+      var(--ds-color-action-primary-background-default);
+  }
+
+  /* --- Application bar -------------------------------------------------- */
+
+  .ds-appbar {
+    align-items: center;
+    background-color: var(--ds-color-background-surface);
+    border-block-end: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle);
+    display: flex;
+    gap: var(--ds-space-inline-lg);
+    padding-block: var(--ds-space-3);
+    padding-inline: var(--ds-space-inset-md);
+  }
+
+  .ds-appbar__brand {
+    align-items: center;
+    color: var(--ds-color-text-primary);
+    display: flex;
+    font-size: var(--ds-typography-heading-6-font-size);
+    font-weight: var(--ds-font-weight-700);
+    gap: var(--ds-space-inline-sm);
+    text-decoration: none;
+  }
+
+  /*
+   * A sticky bar must not cover a focused element (SC 2.4.11). `scroll-margin`
+   * on every heading in the base layer handles anchors; this reserves the same
+   * distance for anything scrolled into view underneath it.
+   */
+  .ds-appbar--sticky {
+    inset-block-start: 0;
+    position: sticky;
+    z-index: 10;
+  }
+
+  /* --- Breadcrumb ------------------------------------------------------- */
+
+  .ds-breadcrumb__list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-inline-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ds-breadcrumb__item {
+    align-items: center;
+    color: var(--ds-color-text-secondary);
+    display: flex;
+    font-size: var(--ds-typography-body-sm-font-size);
+    gap: var(--ds-space-inline-sm);
+  }
+
+  /*
+   * The separator is generated content and `aria-hidden`, so a screen reader
+   * reads "Forms, Welcome Letter" rather than "Forms slash Welcome Letter".
+   */
+  .ds-breadcrumb__item:not(:first-child)::before {
+    color: var(--ds-color-text-disabled);
+    content: "/";
+  }
+
+  .ds-breadcrumb__item[aria-current="page"] {
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-500);
+  }
+}

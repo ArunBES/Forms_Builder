@@ -1,0 +1,55 @@
+/**
+ * Shared scale attributes.
+ *
+ * Layout primitives are configured with `data-ds-*` attributes rather than
+ * modifier classes, and the accepted values are *enumerated here*. That
+ * enumeration is the enforcement: `data-ds-gap="4"` works and
+ * `data-ds-gap="17px"` does nothing, so a primitive cannot be handed a value
+ * that is not on the scale (COMPONENT_STRATEGY, "token values only").
+ *
+ * Defining them once, as `--ds-_gap` and `--ds-_pad`, means Stack, Inline, Grid,
+ * Box and Container all share one set of rules instead of each repeating the
+ * scale. Adding a step is one line here, not one line per primitive.
+ *
+ * Two vocabularies are accepted on purpose:
+ *
+ *   sm | md | lg   the semantic spacing intents — the everyday choice, and the
+ *                  one that follows a future density change automatically
+ *   0 | 1 | … | 20 the numeric scale, for the layout that genuinely needs a
+ *                  specific step
+ *
+ * The semantic form is listed first in the docs because it should be reached
+ * for first.
+ */
+
+@layer ds.components {
+  /* Gap — used by Stack, Inline and Grid. Semantic intents differ by axis, so
+     Stack maps sm/md/lg to the stack intents and Inline to the inline ones;
+     those live with each primitive. These are the numeric steps. */
+  [data-ds-gap="0"] { --ds-_gap: var(--ds-space-0); }
+  [data-ds-gap="1"] { --ds-_gap: var(--ds-space-1); }
+  [data-ds-gap="2"] { --ds-_gap: var(--ds-space-2); }
+  [data-ds-gap="3"] { --ds-_gap: var(--ds-space-3); }
+  [data-ds-gap="4"] { --ds-_gap: var(--ds-space-4); }
+  [data-ds-gap="6"] { --ds-_gap: var(--ds-space-6); }
+  [data-ds-gap="8"] { --ds-_gap: var(--ds-space-8); }
+  [data-ds-gap="10"] { --ds-_gap: var(--ds-space-10); }
+  [data-ds-gap="12"] { --ds-_gap: var(--ds-space-12); }
+  [data-ds-gap="16"] { --ds-_gap: var(--ds-space-16); }
+  [data-ds-gap="20"] { --ds-_gap: var(--ds-space-20); }
+
+  /* Padding — used by Box and Container. */
+  [data-ds-pad="none"] { --ds-_pad: var(--ds-space-0); }
+  [data-ds-pad="sm"] { --ds-_pad: var(--ds-space-inset-sm); }
+  [data-ds-pad="md"] { --ds-_pad: var(--ds-space-inset-md); }
+  [data-ds-pad="lg"] { --ds-_pad: var(--ds-space-inset-lg); }
+  [data-ds-pad="0"] { --ds-_pad: var(--ds-space-0); }
+  [data-ds-pad="1"] { --ds-_pad: var(--ds-space-1); }
+  [data-ds-pad="2"] { --ds-_pad: var(--ds-space-2); }
+  [data-ds-pad="3"] { --ds-_pad: var(--ds-space-3); }
+  [data-ds-pad="4"] { --ds-_pad: var(--ds-space-4); }
+  [data-ds-pad="6"] { --ds-_pad: var(--ds-space-6); }
+  [data-ds-pad="8"] { --ds-_pad: var(--ds-space-8); }
+  [data-ds-pad="10"] { --ds-_pad: var(--ds-space-10); }
+  [data-ds-pad="12"] { --ds-_pad: var(--ds-space-12); }
+}

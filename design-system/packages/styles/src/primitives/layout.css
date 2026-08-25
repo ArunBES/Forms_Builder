@@ -1,0 +1,211 @@
+/**
+ * Layout primitives: Box, Stack, Inline, Grid, Container, Spacer, Divider.
+ *
+ * Every one of these is composable and none of them sets an outer margin —
+ * spacing between siblings belongs to the parent (Principle 6). That single
+ * rule is what lets a component be dropped into any layout without surprises.
+ *
+ * They are sized by their container, not the viewport, so the same Card works
+ * in a sidebar, a main column and a dialog (RESPONSIVE.md).
+ */
+
+@layer ds.components {
+  /* --- Box -------------------------------------------------------------- */
+
+  /*
+   * The single styling escape hatch: padding, surface, border, radius and
+   * elevation, all from tokens. Deliberately not a prop-per-CSS-property API —
+   * if a layout needs more than this, it needs a component, not a bigger Box.
+   */
+  .ds-box {
+    padding: var(--ds-_pad, var(--ds-space-inset-md));
+  }
+
+  .ds-box[data-ds-surface="canvas"] { background-color: var(--ds-color-background-canvas); }
+  .ds-box[data-ds-surface="surface"] { background-color: var(--ds-color-background-surface); }
+  .ds-box[data-ds-surface="raised"] { background-color: var(--ds-color-background-surface-raised); }
+  .ds-box[data-ds-surface="subtle"] { background-color: var(--ds-color-background-subtle); }
+
+  /* Inverse surfaces must carry their text colour with them, or a themed
+     background lands under unthemed text. */
+  .ds-box[data-ds-surface="inverse"] {
+    background-color: var(--ds-color-background-inverse);
+    color: var(--ds-color-text-inverse);
+  }
+
+  .ds-box[data-ds-border="subtle"] { border: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle); }
+  .ds-box[data-ds-border="default"] { border: var(--ds-border-width-interactive) solid var(--ds-color-border-default); }
+
+  .ds-box[data-ds-radius="none"] { border-radius: var(--ds-radius-none); }
+  .ds-box[data-ds-radius="sm"] { border-radius: var(--ds-radius-sm); }
+  .ds-box[data-ds-radius="md"] { border-radius: var(--ds-radius-md); }
+  .ds-box[data-ds-radius="lg"] { border-radius: var(--ds-radius-lg); }
+  .ds-box[data-ds-radius="xl"] { border-radius: var(--ds-radius-xl); }
+
+  .ds-box[data-ds-elevation="0"] { box-shadow: var(--ds-elevation-surface-flat); }
+  .ds-box[data-ds-elevation="1"] { box-shadow: var(--ds-elevation-surface-resting); }
+  .ds-box[data-ds-elevation="2"] { box-shadow: var(--ds-elevation-surface-raised); }
+  .ds-box[data-ds-elevation="3"] { box-shadow: var(--ds-elevation-surface-overlay); }
+  .ds-box[data-ds-elevation="4"] { box-shadow: var(--ds-elevation-surface-transient); }
+
+  /* --- Stack ------------------------------------------------------------ */
+
+  /* Vertical rhythm. The overwhelmingly common layout, so it gets the
+     shortest name and the most useful default. */
+  .ds-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-_gap, var(--ds-space-stack-md));
+  }
+
+  .ds-stack[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-stack-sm); }
+  .ds-stack[data-ds-gap="md"] { --ds-_gap: var(--ds-space-stack-md); }
+  .ds-stack[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-stack-lg); }
+
+  .ds-stack[data-ds-align="start"] { align-items: flex-start; }
+  .ds-stack[data-ds-align="center"] { align-items: center; }
+  .ds-stack[data-ds-align="end"] { align-items: flex-end; }
+  .ds-stack[data-ds-align="stretch"] { align-items: stretch; }
+
+  /* --- Inline ----------------------------------------------------------- */
+
+  /*
+   * Horizontal flow that wraps. Wrapping is the default rather than an option:
+   * a row that shrinks its children below the 24x24 minimum target size fails
+   * SC 2.5.8, so items wrap instead of squeezing.
+   */
+  .ds-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-_gap, var(--ds-space-inline-md));
+  }
+
+  .ds-inline[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-inline-sm); }
+  .ds-inline[data-ds-gap="md"] { --ds-_gap: var(--ds-space-inline-md); }
+  .ds-inline[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-inline-lg); }
+
+  .ds-inline[data-ds-align="start"] { align-items: flex-start; }
+  .ds-inline[data-ds-align="center"] { align-items: center; }
+  .ds-inline[data-ds-align="end"] { align-items: flex-end; }
+  .ds-inline[data-ds-align="baseline"] { align-items: baseline; }
+
+  .ds-inline[data-ds-justify="start"] { justify-content: flex-start; }
+  .ds-inline[data-ds-justify="center"] { justify-content: center; }
+  .ds-inline[data-ds-justify="end"] { justify-content: flex-end; }
+  .ds-inline[data-ds-justify="between"] { justify-content: space-between; }
+
+  .ds-inline[data-ds-nowrap] { flex-wrap: nowrap; }
+
+  /* --- Grid ------------------------------------------------------------- */
+
+  /*
+   * Reflows continuously rather than snapping at breakpoints: `auto-fit` plus
+   * `minmax` means no media query, no container query, and a quarter of the
+   * test cases (RESPONSIVE.md).
+   */
+  .ds-grid {
+    display: grid;
+    gap: var(--ds-_gap, var(--ds-space-stack-md));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--ds-grid-column-min), 100%), 1fr));
+  }
+
+  .ds-grid[data-ds-gap="sm"] { --ds-_gap: var(--ds-space-stack-sm); }
+  .ds-grid[data-ds-gap="md"] { --ds-_gap: var(--ds-space-stack-md); }
+  .ds-grid[data-ds-gap="lg"] { --ds-_gap: var(--ds-space-stack-lg); }
+
+  /*
+   * Fixed column counts, expressed as a container query so a 3-column grid
+   * collapses when its *container* is narrow — not when the viewport is. That
+   * is what makes the same grid correct inside a sidebar and inside a dialog.
+   */
+  .ds-grid[data-ds-columns] {
+    container-type: inline-size;
+    grid-template-columns: 1fr;
+  }
+
+  @container (min-width: 30rem) {
+    .ds-grid[data-ds-columns="2"] { grid-template-columns: repeat(2, 1fr); }
+    .ds-grid[data-ds-columns="3"] { grid-template-columns: repeat(2, 1fr); }
+    .ds-grid[data-ds-columns="4"] { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @container (min-width: 48rem) {
+    .ds-grid[data-ds-columns="3"] { grid-template-columns: repeat(3, 1fr); }
+    .ds-grid[data-ds-columns="4"] { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* --- Container -------------------------------------------------------- */
+
+  /*
+   * The page shell: a maximum measure plus responsive gutters. `prose` caps at
+   * roughly 70 characters, which is the readable line length the design
+   * language specifies for body copy.
+   */
+  .ds-container {
+    inline-size: 100%;
+    margin-inline: auto;
+    max-inline-size: var(--ds-_container-max, var(--ds-container-max-lg));
+    padding-inline: var(--ds-_pad, var(--ds-space-inset-md));
+  }
+
+  .ds-container[data-ds-size="prose"] { --ds-_container-max: var(--ds-container-max-prose); }
+  .ds-container[data-ds-size="sm"] { --ds-_container-max: var(--ds-container-max-sm); }
+  .ds-container[data-ds-size="md"] { --ds-_container-max: var(--ds-container-max-md); }
+  .ds-container[data-ds-size="lg"] { --ds-_container-max: var(--ds-container-max-lg); }
+  .ds-container[data-ds-size="xl"] { --ds-_container-max: var(--ds-container-max-xl); }
+  .ds-container[data-ds-size="full"] { --ds-_container-max: none; }
+
+  /* --- Spacer ----------------------------------------------------------- */
+
+  /*
+   * Flexible by default: it pushes siblings apart inside a Stack or Inline.
+   * A fixed size is available for the rare case where the gap between two
+   * items differs from the container's rhythm.
+   */
+  .ds-spacer {
+    flex: 1 1 auto;
+    /* Never a hit target and never announced. */
+    pointer-events: none;
+  }
+
+  .ds-spacer[data-ds-size] {
+    flex: 0 0 auto;
+    block-size: var(--ds-_gap, var(--ds-space-4));
+    inline-size: var(--ds-_gap, var(--ds-space-4));
+  }
+
+  .ds-spacer[data-ds-size="1"] { --ds-_gap: var(--ds-space-1); }
+  .ds-spacer[data-ds-size="2"] { --ds-_gap: var(--ds-space-2); }
+  .ds-spacer[data-ds-size="4"] { --ds-_gap: var(--ds-space-4); }
+  .ds-spacer[data-ds-size="8"] { --ds-_gap: var(--ds-space-8); }
+  .ds-spacer[data-ds-size="12"] { --ds-_gap: var(--ds-space-12); }
+
+  /* --- Divider ---------------------------------------------------------- */
+
+  /*
+   * Listed as both a primitive and a Tier 1 component; it is one implementation.
+   * On an <hr> it is semantic and announced as a separator; on any other
+   * element it is decorative and must be hidden from assistive technology by
+   * the author.
+   */
+  .ds-divider {
+    border: none;
+    background-color: var(--ds-color-border-subtle);
+    margin: 0;
+  }
+
+  .ds-divider:not([data-ds-orientation="vertical"]) {
+    block-size: var(--ds-border-width-interactive);
+    inline-size: 100%;
+  }
+
+  .ds-divider[data-ds-orientation="vertical"] {
+    align-self: stretch;
+    inline-size: var(--ds-border-width-interactive);
+    /* Fills the flex line it sits in rather than needing an explicit height. */
+    min-block-size: 100%;
+  }
+
+  .ds-divider[data-ds-emphasis="strong"] { background-color: var(--ds-color-border-default); }
+}
