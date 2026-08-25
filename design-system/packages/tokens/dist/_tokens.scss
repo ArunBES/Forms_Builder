@@ -188,6 +188,16 @@ $ds-typography-heading-4-font-size: var(--ds-typography-heading-4-font-size);
 $ds-typography-heading-4-font-weight: var(--ds-typography-heading-4-font-weight);
 $ds-typography-heading-4-line-height: var(--ds-typography-heading-4-line-height);
 $ds-typography-heading-4-letter-spacing: var(--ds-typography-heading-4-letter-spacing);
+$ds-typography-heading-5-font-family: var(--ds-typography-heading-5-font-family);
+$ds-typography-heading-5-font-size: var(--ds-typography-heading-5-font-size);
+$ds-typography-heading-5-font-weight: var(--ds-typography-heading-5-font-weight);
+$ds-typography-heading-5-line-height: var(--ds-typography-heading-5-line-height);
+$ds-typography-heading-5-letter-spacing: var(--ds-typography-heading-5-letter-spacing);
+$ds-typography-heading-6-font-family: var(--ds-typography-heading-6-font-family);
+$ds-typography-heading-6-font-size: var(--ds-typography-heading-6-font-size);
+$ds-typography-heading-6-font-weight: var(--ds-typography-heading-6-font-weight);
+$ds-typography-heading-6-line-height: var(--ds-typography-heading-6-line-height);
+$ds-typography-heading-6-letter-spacing: var(--ds-typography-heading-6-letter-spacing);
 $ds-typography-body-lg-font-family: var(--ds-typography-body-lg-font-family);
 $ds-typography-body-lg-font-size: var(--ds-typography-body-lg-font-size);
 $ds-typography-body-lg-font-weight: var(--ds-typography-body-lg-font-weight);
@@ -433,6 +443,16 @@ $ds-light-values: (
   "typography.heading.4.font-weight": "600",
   "typography.heading.4.line-height": "1.3",
   "typography.heading.4.letter-spacing": "0",
+  "typography.heading.5.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.5.font-size": "1.125rem",
+  "typography.heading.5.font-weight": "600",
+  "typography.heading.5.line-height": "1.3",
+  "typography.heading.5.letter-spacing": "0",
+  "typography.heading.6.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.6.font-size": "1rem",
+  "typography.heading.6.font-weight": "600",
+  "typography.heading.6.line-height": "1.3",
+  "typography.heading.6.letter-spacing": "0",
   "typography.body.lg.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.body.lg.font-size": "1.125rem",
   "typography.body.lg.font-weight": "400",
@@ -676,6 +696,16 @@ $ds-dark-values: (
   "typography.heading.4.font-weight": "600",
   "typography.heading.4.line-height": "1.3",
   "typography.heading.4.letter-spacing": "0",
+  "typography.heading.5.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.5.font-size": "1.125rem",
+  "typography.heading.5.font-weight": "600",
+  "typography.heading.5.line-height": "1.3",
+  "typography.heading.5.letter-spacing": "0",
+  "typography.heading.6.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.6.font-size": "1rem",
+  "typography.heading.6.font-weight": "600",
+  "typography.heading.6.line-height": "1.3",
+  "typography.heading.6.letter-spacing": "0",
   "typography.body.lg.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.body.lg.font-size": "1.125rem",
   "typography.body.lg.font-weight": "400",

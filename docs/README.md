@@ -1,6 +1,6 @@
 # Design System Documentation
 
-**Phase 1 — Token foundation.** Phase 0 was approved; `@ds/tokens` is built.
+**Phase 1 complete.** `@ds/tokens` and `@ds/styles` are built and passing.
 
 Start here: **[Discovery & Architecture Report](architecture/DISCOVERY.md)** —
 the eight discovery answers in one document, with links to everything else.
@@ -9,7 +9,8 @@ the eight discovery answers in one document, with links to everything else.
 |---|---|
 | **Code** | [`design-system/`](../design-system/README.md) — the pnpm workspace |
 | **Shipped** | [`@ds/tokens`](../design-system/packages/tokens/README.md) — canonical tokens, six outputs, ten validation gates |
-| **Next** | `@ds/styles` (reset, base CSS, cascade layers) |
+| **Shipped** | [`@ds/styles`](../design-system/packages/styles/README.md) — cascade layers, reset, base element styles |
+| **Next** | Phase 2: layout primitives and Tier 1 components as spec + CSS |
 
 ## Top-level documents
 

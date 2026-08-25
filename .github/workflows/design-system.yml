@@ -11,8 +11,8 @@ defaults:
     working-directory: design-system
 
 jobs:
-  tokens:
-    name: Tokens
+  design-system:
+    name: Validate, test, check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,13 +30,20 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # Fast checks first, so the common failure is reported in under a minute.
-      - name: Validate tokens
-        run: pnpm --filter @ds/tokens validate -- --contrast
+      # Turbo runs these across every package in dependency order.
+      - name: Validate
+        run: pnpm validate
 
       - name: Test
-        run: pnpm --filter @ds/tokens test
+        run: pnpm test
 
       # Generated artefacts are committed. This is what stops one being
-      # hand-edited, and what makes a token change show up as a readable diff.
+      # hand-edited, and what makes a token or CSS change show up as a
+      # readable diff in review.
       - name: Check generated artefacts are current
-        run: pnpm --filter @ds/tokens check
+        run: pnpm check
+
+      # Printed for the record: the contrast report is the gate most worth
+      # seeing in a build log.
+      - name: Contrast report
+        run: pnpm --filter @ds/tokens validate -- --contrast

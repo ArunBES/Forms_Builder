@@ -47,7 +47,26 @@
           "lineHeight": "{font.line-height.snug}",
           "letterSpacing": "{font.letter-spacing.normal}"
         }
-      }
+      },
+      "5": {
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.400}",
+          "fontWeight": "{font.weight.600}",
+          "lineHeight": "{font.line-height.snug}",
+          "letterSpacing": "{font.letter-spacing.normal}"
+        }
+      },
+      "6": {
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.300}",
+          "fontWeight": "{font.weight.600}",
+          "lineHeight": "{font.line-height.snug}",
+          "letterSpacing": "{font.letter-spacing.normal}"
+        }
+      },
+      "$description": "Six heading levels. 1-4 carry the visual hierarchy of the type scale; 5 and 6 step down in size while keeping the heading weight, so deeply nested document structure stays semantically correct without inventing new sizes."
     },
     "body": {
       "lg": {

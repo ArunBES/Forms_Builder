@@ -28,7 +28,7 @@ strategy, technology choices, repository structure and this roadmap.
 
 ---
 
-## Phase 1 — Token foundation  ← *we are here*
+## Phase 1 — Token foundation  ✅ *complete*
 
 **Goal:** a single source of truth that produces working CSS.
 
@@ -38,8 +38,9 @@ strategy, technology choices, repository structure and this roadmap.
   completeness, **contrast** — plus generated-file drift, CSS name collisions
   and the theme manifest
 - ✅ Monorepo skeleton (pnpm + Turborepo + Changesets + CI)
-- ⬜ `@ds/styles`: reset, base, cascade layers, theming attribute
-- ⬜ Docs site skeleton with living foundation pages
+- ✅ `@ds/styles`: cascade layers, reset, base element styles
+- ⬜ Docs site skeleton with living foundation pages *(moved to Phase 2, where
+  there are components worth documenting in a playground)*
 
 **Exit:** `<link>` the stylesheet, set `data-ds-theme`, and colours/type/spacing
 switch. Contrast regressions fail CI. **Both are true today** — `dist/tokens.css`
@@ -54,7 +55,7 @@ immediately, before a single component exists.
 
 ---
 
-## Phase 2 — Foundations + Tier 1
+## Phase 2 — Foundations + Tier 1  ← *we are here*
 
 **Goal:** prove the architecture end to end with real components.
 

@@ -3,7 +3,7 @@
 A framework-agnostic, token-driven design system. The design system is the
 product; React, Angular and Vue are consumers.
 
-**Phase 1 — token foundation.** `@ds/tokens` is complete. See
+**Phase 1 complete.** `@ds/tokens` and `@ds/styles` both ship. See
 [ROADMAP.md](../ROADMAP.md) for what comes next.
 
 ## Packages
@@ -11,7 +11,7 @@ product; React, Angular and Vue are consumers.
 | Package | Status | What it owns |
 |---|---|---|
 | [`@ds/tokens`](packages/tokens) | **Shipped** (0.1.0) | Canonical tokens: DTCG source, validation, six outputs |
-| `@ds/styles` | Phase 1, next | Reset, base CSS, cascade layers |
+| [`@ds/styles`](packages/styles) | **Shipped** (0.1.0) | Cascade layers, reset, base element styles |
 | `@ds/core` | Phase 3 | Framework-free behaviour and contract types |
 | `@ds/icons` | Phase 2 | SVG source, optimisation, metadata |
 | `@ds/react` / `@ds/angular` / `@ds/vue` | Phases 3–4 | Thin bindings. No visual decisions permitted |
@@ -27,6 +27,10 @@ pnpm install
 pnpm build          # validate + emit every package's artefacts
 pnpm test
 pnpm verify         # what CI runs: validate, test, and check for artefact drift
+
+# See it working — plain HTML, no build step, no framework:
+#   packages/tokens/examples/tokens.html
+#   packages/styles/examples/base.html   (no class attributes at all)
 ```
 
 ## Where things are

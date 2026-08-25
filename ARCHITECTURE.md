@@ -97,13 +97,20 @@ Link two stylesheets, use documented class names. Fully functional for static
 components (Button, Badge, Card, Alert, form controls) with zero JavaScript.
 
 ```html
-<link rel="stylesheet" href="@ds/styles/dist/tokens.css">
+<!-- Everything in one request: tokens, cascade layers, reset, base -->
+<link rel="stylesheet" href="@ds/styles/dist/ds.full.css">
+
+<!-- Or keep tokens separate, to cache or theme them independently -->
+<link rel="stylesheet" href="@ds/tokens/dist/tokens.css">
 <link rel="stylesheet" href="@ds/styles/dist/ds.css">
 
 <button class="ds-button ds-button--primary ds-button--md" type="button">
   Save form
 </button>
 ```
+
+Both files ship today. The `ds-button` classes arrive in Phase 2 — until then,
+semantic HTML is already styled by the base layer, with no classes at all.
 
 Structural HTML for every component is published in its spec, so an
 implementation in any templating language (Jinja, Blade, Razor, Liquid) is a

@@ -169,6 +169,7 @@ visible rather than silent:
 | `borderWidth`, `font.lineHeight`, `font.letterSpacing` | `border-width`, `font.line-height`, `font.letter-spacing` | The naming grammar requires lowercase hyphenated segments; the naming gate rejected the camelCase originals |
 | Colour semantics in `semantic/color.json` *and* `theme/light.json` | Only in `theme/*.json` | Every colour semantic is theme-dependent; two files meant two sources for one decision |
 | Nine per-size line heights in the design language | Four ratios paired with sizes by the type roles | The design language stated the *principle* (line height falls as size rises) with illustrative values; four ratios realise it and keep the vocabulary small |
+| Four heading type roles | Six (`heading.1`–`heading.6`) | `@ds/styles` needs base styles for all six HTML heading levels; mapping `h5`/`h6` to an unrelated role would have broken the hierarchy |
 
 `docs/design/palette-verification.js` has been removed: this pipeline supersedes
 it, and two contrast checkers would be exactly the duplication the system

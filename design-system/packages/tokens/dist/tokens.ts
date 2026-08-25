@@ -187,6 +187,16 @@ export type TokenName =
   | "typography.heading.4.font-weight"
   | "typography.heading.4.line-height"
   | "typography.heading.4.letter-spacing"
+  | "typography.heading.5.font-family"
+  | "typography.heading.5.font-size"
+  | "typography.heading.5.font-weight"
+  | "typography.heading.5.line-height"
+  | "typography.heading.5.letter-spacing"
+  | "typography.heading.6.font-family"
+  | "typography.heading.6.font-size"
+  | "typography.heading.6.font-weight"
+  | "typography.heading.6.line-height"
+  | "typography.heading.6.letter-spacing"
   | "typography.body.lg.font-family"
   | "typography.body.lg.font-size"
   | "typography.body.lg.font-weight"
@@ -453,6 +463,16 @@ export type TypographyToken =
   | "typography.heading.4.font-weight"
   | "typography.heading.4.line-height"
   | "typography.heading.4.letter-spacing"
+  | "typography.heading.5.font-family"
+  | "typography.heading.5.font-size"
+  | "typography.heading.5.font-weight"
+  | "typography.heading.5.line-height"
+  | "typography.heading.5.letter-spacing"
+  | "typography.heading.6.font-family"
+  | "typography.heading.6.font-size"
+  | "typography.heading.6.font-weight"
+  | "typography.heading.6.line-height"
+  | "typography.heading.6.letter-spacing"
   | "typography.body.lg.font-family"
   | "typography.body.lg.font-size"
   | "typography.body.lg.font-weight"
@@ -666,6 +686,16 @@ export const tokens: Record<string, string> = {
   "typography.heading.4.font-weight": "600",
   "typography.heading.4.line-height": "1.3",
   "typography.heading.4.letter-spacing": "0",
+  "typography.heading.5.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.5.font-size": "1.125rem",
+  "typography.heading.5.font-weight": "600",
+  "typography.heading.5.line-height": "1.3",
+  "typography.heading.5.letter-spacing": "0",
+  "typography.heading.6.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "typography.heading.6.font-size": "1rem",
+  "typography.heading.6.font-weight": "600",
+  "typography.heading.6.line-height": "1.3",
+  "typography.heading.6.letter-spacing": "0",
   "typography.body.lg.font-family": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "typography.body.lg.font-size": "1.125rem",
   "typography.body.lg.font-weight": "400",
