@@ -29,12 +29,16 @@
   --ds-color-border-interactive: var(--ds-color-neutral-500);
   --ds-color-border-subtle: var(--ds-color-neutral-800);
   --ds-color-feedback-error-icon: var(--ds-color-red-400);
+  --ds-color-feedback-error-surface: var(--ds-color-red-950);
   --ds-color-feedback-error-text: var(--ds-color-red-300);
   --ds-color-feedback-info-icon: var(--ds-color-cyan-400);
+  --ds-color-feedback-info-surface: var(--ds-color-cyan-950);
   --ds-color-feedback-info-text: var(--ds-color-cyan-300);
   --ds-color-feedback-success-icon: var(--ds-color-green-400);
+  --ds-color-feedback-success-surface: var(--ds-color-green-950);
   --ds-color-feedback-success-text: var(--ds-color-green-300);
   --ds-color-feedback-warning-icon: var(--ds-color-amber-400);
+  --ds-color-feedback-warning-surface: var(--ds-color-amber-950);
   --ds-color-feedback-warning-text: var(--ds-color-amber-300);
   --ds-color-text-disabled: var(--ds-color-neutral-500);
   --ds-color-text-inverse: var(--ds-color-neutral-950);

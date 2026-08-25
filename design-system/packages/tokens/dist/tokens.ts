@@ -259,12 +259,16 @@ export type TokenName =
   | "color.border.interactive"
   | "color.border.subtle"
   | "color.feedback.error.icon"
+  | "color.feedback.error.surface"
   | "color.feedback.error.text"
   | "color.feedback.info.icon"
+  | "color.feedback.info.surface"
   | "color.feedback.info.text"
   | "color.feedback.success.icon"
+  | "color.feedback.success.surface"
   | "color.feedback.success.text"
   | "color.feedback.warning.icon"
+  | "color.feedback.warning.surface"
   | "color.feedback.warning.text"
   | "color.text.disabled"
   | "color.text.inverse"
@@ -358,12 +362,16 @@ export type ColorToken =
   | "color.border.interactive"
   | "color.border.subtle"
   | "color.feedback.error.icon"
+  | "color.feedback.error.surface"
   | "color.feedback.error.text"
   | "color.feedback.info.icon"
+  | "color.feedback.info.surface"
   | "color.feedback.info.text"
   | "color.feedback.success.icon"
+  | "color.feedback.success.surface"
   | "color.feedback.success.text"
   | "color.feedback.warning.icon"
+  | "color.feedback.warning.surface"
   | "color.feedback.warning.text"
   | "color.text.disabled"
   | "color.text.inverse"
@@ -777,12 +785,16 @@ export const themes: Record<ThemeName, Record<string, string>> = {
     "color.border.interactive": "#757a87",
     "color.border.subtle": "#d9dee9",
     "color.feedback.error.icon": "#ce443c",
+    "color.feedback.error.surface": "#fff4f2",
     "color.feedback.error.text": "#ab332d",
     "color.feedback.info.icon": "#0089a0",
+    "color.feedback.info.surface": "#e9faff",
     "color.feedback.info.text": "#006f83",
     "color.feedback.success.icon": "#24914f",
+    "color.feedback.success.surface": "#e6feeb",
     "color.feedback.success.text": "#15763e",
-    "color.feedback.warning.icon": "#c08600",
+    "color.feedback.warning.icon": "#a17000",
+    "color.feedback.warning.surface": "#fff5e7",
     "color.feedback.warning.text": "#845a00",
     "color.text.disabled": "#8c92a0",
     "color.text.inverse": "#ffffff",
@@ -809,12 +821,16 @@ export const themes: Record<ThemeName, Record<string, string>> = {
     "color.border.interactive": "#8c92a0",
     "color.border.subtle": "#494d56",
     "color.feedback.error.icon": "#ff8579",
+    "color.feedback.error.surface": "#42100e",
     "color.feedback.error.text": "#ffb5ac",
     "color.feedback.info.icon": "#15c2e1",
+    "color.feedback.info.surface": "#002a32",
     "color.feedback.info.text": "#60defa",
     "color.feedback.success.icon": "#5cc87f",
+    "color.feedback.success.surface": "#062c14",
     "color.feedback.success.text": "#85e3a0",
     "color.feedback.warning.icon": "#e39f08",
+    "color.feedback.warning.surface": "#332000",
     "color.feedback.warning.text": "#fcbe55",
     "color.text.disabled": "#8c92a0",
     "color.text.inverse": "#222429",

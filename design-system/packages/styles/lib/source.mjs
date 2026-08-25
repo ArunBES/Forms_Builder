@@ -30,6 +30,9 @@ export const SOURCE_ORDER = [
   "components/badge.css",
   "components/avatar.css",
   "components/spinner.css",
+  "components/card.css",
+  "components/alert.css",
+  "components/navigation.css",
   "utilities.css",
 ];
 

@@ -260,12 +260,16 @@ $ds-color-border-focus: var(--ds-color-border-focus);
 $ds-color-border-interactive: var(--ds-color-border-interactive);
 $ds-color-border-subtle: var(--ds-color-border-subtle);
 $ds-color-feedback-error-icon: var(--ds-color-feedback-error-icon);
+$ds-color-feedback-error-surface: var(--ds-color-feedback-error-surface);
 $ds-color-feedback-error-text: var(--ds-color-feedback-error-text);
 $ds-color-feedback-info-icon: var(--ds-color-feedback-info-icon);
+$ds-color-feedback-info-surface: var(--ds-color-feedback-info-surface);
 $ds-color-feedback-info-text: var(--ds-color-feedback-info-text);
 $ds-color-feedback-success-icon: var(--ds-color-feedback-success-icon);
+$ds-color-feedback-success-surface: var(--ds-color-feedback-success-surface);
 $ds-color-feedback-success-text: var(--ds-color-feedback-success-text);
 $ds-color-feedback-warning-icon: var(--ds-color-feedback-warning-icon);
+$ds-color-feedback-warning-surface: var(--ds-color-feedback-warning-surface);
 $ds-color-feedback-warning-text: var(--ds-color-feedback-warning-text);
 $ds-color-text-disabled: var(--ds-color-text-disabled);
 $ds-color-text-inverse: var(--ds-color-text-inverse);
@@ -529,12 +533,16 @@ $ds-light-values: (
   "color.border.interactive": "#757a87",
   "color.border.subtle": "#d9dee9",
   "color.feedback.error.icon": "#ce443c",
+  "color.feedback.error.surface": "#fff4f2",
   "color.feedback.error.text": "#ab332d",
   "color.feedback.info.icon": "#0089a0",
+  "color.feedback.info.surface": "#e9faff",
   "color.feedback.info.text": "#006f83",
   "color.feedback.success.icon": "#24914f",
+  "color.feedback.success.surface": "#e6feeb",
   "color.feedback.success.text": "#15763e",
-  "color.feedback.warning.icon": "#c08600",
+  "color.feedback.warning.icon": "#a17000",
+  "color.feedback.warning.surface": "#fff5e7",
   "color.feedback.warning.text": "#845a00",
   "color.text.disabled": "#8c92a0",
   "color.text.inverse": "#ffffff",
@@ -796,12 +804,16 @@ $ds-dark-values: (
   "color.border.interactive": "#8c92a0",
   "color.border.subtle": "#494d56",
   "color.feedback.error.icon": "#ff8579",
+  "color.feedback.error.surface": "#42100e",
   "color.feedback.error.text": "#ffb5ac",
   "color.feedback.info.icon": "#15c2e1",
+  "color.feedback.info.surface": "#002a32",
   "color.feedback.info.text": "#60defa",
   "color.feedback.success.icon": "#5cc87f",
+  "color.feedback.success.surface": "#062c14",
   "color.feedback.success.text": "#85e3a0",
   "color.feedback.warning.icon": "#e39f08",
+  "color.feedback.warning.surface": "#332000",
   "color.feedback.warning.text": "#fcbe55",
   "color.text.disabled": "#8c92a0",
   "color.text.inverse": "#222429",

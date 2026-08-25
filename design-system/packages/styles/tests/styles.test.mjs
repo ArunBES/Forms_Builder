@@ -348,6 +348,68 @@ describe("Tier 1 components", () => {
   });
 });
 
+describe("application shell", () => {
+  let css;
+  beforeAll(async () => {
+    ({ files: css } = await buildArtefacts());
+    css = css["ds.css"];
+  });
+
+  it("ships the CSS-only shell components", () => {
+    for (const name of ["ds-card", "ds-alert", "ds-nav", "ds-appbar", "ds-breadcrumb"]) {
+      expect(css, `${name} is missing`).toContain(`.${name}`);
+    }
+  });
+
+  it("styles the current nav item from aria-current, not a class", () => {
+    // The attribute is both the accessible signal and the styling hook, so a
+    // nav item cannot look current while being invisible to a screen reader.
+    expect(css).toContain('.ds-nav__link[aria-current="page"]');
+    expect(css).not.toMatch(/\.ds-nav__link(\.is-active|--active|\.active)/);
+  });
+
+  it("marks the current nav item with more than colour", () => {
+    const rule = css.slice(
+      css.indexOf('.ds-nav__link[aria-current="page"] {'),
+      css.indexOf(".ds-nav--vertical .ds-nav__link"),
+    );
+    expect(rule).toMatch(/font-weight/);
+  });
+
+  it("hides the breadcrumb separator from assistive technology", () => {
+    // Generated content, so a screen reader reads "Forms, Welcome Letter"
+    // rather than "Forms slash Welcome Letter".
+    expect(css).toMatch(/\.ds-breadcrumb__item:not\(:first-child\)::before/);
+  });
+
+  it("stretches a real link across a linked card", () => {
+    // Not a div with a click handler: that is unfocusable and unannounced.
+    expect(css).toMatch(/\.ds-card--linked a::after/);
+    expect(css).toMatch(/\.ds-card--linked:has\(a:focus-visible\)/);
+  });
+
+  it("keeps card actions above the stretched link overlay", () => {
+    expect(css).toMatch(/\.ds-card__actions\s*\{[^}]*z-index/);
+  });
+
+  it("gives a card no hover state unless it is linked", () => {
+    expect(css).not.toMatch(/\.ds-card:hover/);
+    expect(css).toMatch(/\.ds-card--linked:hover/);
+  });
+
+  it("drives every alert variant from feedback surface tokens", () => {
+    for (const kind of ["success", "warning", "error", "info"]) {
+      expect(css).toContain(`var(--ds-color-feedback-${kind}-surface)`);
+      expect(css).toContain(`var(--ds-color-feedback-${kind}-icon)`);
+    }
+  });
+
+  it("gives the alert an icon slot, so colour is never the only signal", () => {
+    expect(css).toContain(".ds-alert__icon");
+    expect(css).toMatch(/\.ds-alert\s*\{[^}]*grid-template-columns:\s*auto 1fr auto/);
+  });
+});
+
 describe("allowanceFor", () => {
   it("matches a comment on the line above", () => {
     const root = postcss.parse("a {\n/* ds-allow: reason enough here */\ncolor: red;\n}");

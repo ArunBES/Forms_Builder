@@ -1,6 +1,7 @@
 # Design System Documentation
 
-**Phase 1 complete.** `@ds/tokens` and `@ds/styles` are built and passing.
+**Phase 2 complete; Phase 3 under way.** Primitives, Tier 1 and the CSS-only
+application shell all ship.
 
 Start here: **[Discovery & Architecture Report](architecture/DISCOVERY.md)** —
 the eight discovery answers in one document, with links to everything else.
@@ -10,7 +11,7 @@ the eight discovery answers in one document, with links to everything else.
 | **Code** | [`design-system/`](../design-system/README.md) — the pnpm workspace |
 | **Shipped** | [`@ds/tokens`](../design-system/packages/tokens/README.md) — canonical tokens, six outputs, ten validation gates |
 | **Shipped** | [`@ds/styles`](../design-system/packages/styles/README.md) — cascade layers, reset, base element styles |
-| **Next** | Phase 2: layout primitives and Tier 1 components as spec + CSS |
+| **Next** | `@ds/core` — the shared behaviour Dialog, Menu, Tabs and Toast need |
 
 ## Top-level documents
 
@@ -62,7 +63,7 @@ the eight discovery answers in one document, with links to everything else.
 | [CONTRACT_TEMPLATE.md](components/CONTRACT_TEMPLATE.md) | The 16-section spec template |
 | [PRIMITIVES.md](components/PRIMITIVES.md) | The twelve layout and content primitives |
 | [INVENTORY.md](components/INVENTORY.md) | All 52 components + the parity matrix |
-| [specs/](components/specs/) | Component specifications — Button, IconButton, Link, Badge/Tag, Avatar, Spinner |
+| [specs/](components/specs/) | Component specifications — Button, IconButton, Link, Badge/Tag, Avatar, Spinner, Card, Alert, Navigation/Breadcrumb |
 
 ## Governance
 

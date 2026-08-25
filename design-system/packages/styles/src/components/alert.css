@@ -1,0 +1,81 @@
+/**
+ * Alert.
+ *
+ * An inline, in-page message about the state of something on the page. Not a
+ * Toast (transient, floats over the page) and not a Dialog (interrupts, demands
+ * a decision).
+ *
+ * Every Alert carries an icon *and* a heading or text. The colour is the third
+ * signal, never the first: "never colour alone" is what forces the icon.
+ */
+
+@layer ds.components {
+  .ds-alert {
+    background-color: var(--ds-_alert-surface, var(--ds-color-background-subtle));
+    border: var(--ds-border-width-interactive) solid var(--ds-_alert-accent, var(--ds-color-border-default));
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-color-text-primary);
+    display: grid;
+    gap: var(--ds-space-inline-md);
+    grid-template-columns: auto 1fr auto;
+    padding: var(--ds-space-inset-md);
+  }
+
+  .ds-alert__icon {
+    color: var(--ds-_alert-accent, var(--ds-color-text-secondary));
+    /* Aligns with the first line of text rather than the block's centre. */
+    margin-block-start: 0.125em; /* ds-allow: optical alignment to the cap height of the adjacent line */
+  }
+
+  .ds-alert__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-stack-sm);
+    min-inline-size: 0;
+  }
+
+  .ds-alert__title {
+    color: var(--ds-_alert-text, var(--ds-color-text-primary));
+    font-size: var(--ds-typography-label-font-size);
+    font-weight: var(--ds-font-weight-600);
+    line-height: var(--ds-typography-label-line-height);
+    margin: 0;
+  }
+
+  .ds-alert__body {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-typography-body-sm-font-size);
+    line-height: var(--ds-typography-body-sm-line-height);
+    margin: 0;
+  }
+
+  /* The dismiss control is a real button with its own accessible name. */
+  .ds-alert__dismiss {
+    align-self: start;
+    color: var(--ds-color-text-secondary);
+  }
+
+  .ds-alert--success {
+    --ds-_alert-surface: var(--ds-color-feedback-success-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-success-icon);
+    --ds-_alert-text: var(--ds-color-feedback-success-text);
+  }
+
+  .ds-alert--warning {
+    --ds-_alert-surface: var(--ds-color-feedback-warning-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-warning-icon);
+    --ds-_alert-text: var(--ds-color-feedback-warning-text);
+  }
+
+  .ds-alert--error {
+    --ds-_alert-surface: var(--ds-color-feedback-error-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-error-icon);
+    --ds-_alert-text: var(--ds-color-feedback-error-text);
+  }
+
+  .ds-alert--info {
+    --ds-_alert-surface: var(--ds-color-feedback-info-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-info-icon);
+    --ds-_alert-text: var(--ds-color-feedback-info-text);
+  }
+}

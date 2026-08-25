@@ -115,6 +115,10 @@
         "icon": {
           "$value": "{color.green.600}",
           "$description": "Success icon and border"
+        },
+        "surface": {
+          "$value": "{color.green.50}",
+          "$description": "Tinted background for a success Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "warning": {
@@ -123,8 +127,12 @@
           "$description": "Warning message text"
         },
         "icon": {
-          "$value": "{color.amber.500}",
-          "$description": "Warning icon and border"
+          "$value": "{color.amber.600}",
+          "$description": "Warning icon and border. amber.600 rather than amber.500: amber is the hardest hue to darken while keeping saturation, and amber.500 measures 2.92:1 against the tinted warning surface — under the 3:1 SC 1.4.11 requires. Caught by the contrast gate when Alert introduced the tinted surface."
+        },
+        "surface": {
+          "$value": "{color.amber.50}",
+          "$description": "Tinted background for a warning Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "error": {
@@ -135,6 +143,10 @@
         "icon": {
           "$value": "{color.red.600}",
           "$description": "Error icon and border"
+        },
+        "surface": {
+          "$value": "{color.red.50}",
+          "$description": "Tinted background for a error Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "info": {
@@ -145,6 +157,10 @@
         "icon": {
           "$value": "{color.cyan.600}",
           "$description": "Info icon and border"
+        },
+        "surface": {
+          "$value": "{color.cyan.50}",
+          "$description": "Tinted background for a info Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       }
     }

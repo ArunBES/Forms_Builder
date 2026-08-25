@@ -74,23 +74,23 @@ available evidence that the framework-agnostic claim holds.
 accessibility cost in the tier (SC 2.5.7 dragging alternatives; full calendar
 grid semantics) and no current consumer need.
 
-### Tier 3 — Navigation · *Phase 5*
+### Tier 3 — Navigation · *Phase 3*
 
 | Component | Spec | CSS | Core | React | Ng | Vue |
 |---|---|---|---|---|---|---|
-| Breadcrumb | – | – | n/a | – | – | – |
+| Breadcrumb | ✓ | ✓ | n/a | – | – | – |
 | Tabs | – | – | – | – | – | – |
 | Pagination | – | – | – | – | – | – |
 | Stepper | – | – | – | – | – | – |
-| Navigation | – | – | – | – | – | – |
+| Navigation | ✓ | ✓ | n/a | – | – | – |
 | Menu | – | – | – | – | – | – |
 | Dropdown | – | – | – | – | – | – |
 
-### Tier 4 — Feedback · *Phase 5*
+### Tier 4 — Feedback · *Phase 3*
 
 | Component | Spec | CSS | Core | React | Ng | Vue |
 |---|---|---|---|---|---|---|
-| Alert | – | – | n/a | – | – | – |
+| Alert | ✓ | ✓ | n/a | – | – | – |
 | Toast | – | – | – | – | – | – |
 | Tooltip | – | – | – | – | – | – |
 | Popover | – | – | – | – | – | – |
@@ -99,17 +99,27 @@ grid semantics) and no current consumer need.
 | Progress | – | – | n/a | – | – | – |
 | Skeleton | – | – | n/a | – | – | – |
 
-### Tier 5 — Data display · *Phase 6*
+### Tier 5 — Data display · *Phase 6* (Card shipped early)
 
 | Component | Spec | CSS | Core | React | Ng | Vue |
 |---|---|---|---|---|---|---|
-| Card | – | – | n/a | – | – | – |
+| Card | ✓ | ✓ | n/a | – | – | – |
 | List | – | – | n/a | – | – | – |
 | Table | – | – | n/a | – | – | – |
 | Accordion | – | – | – | – | – | – |
 | Timeline | – | – | n/a | – | – | – |
 | Tree | – | – | – | – | – | – |
 | DataGrid | – | – | – | – | – | – |
+
+## Shipped ahead of tier
+
+`Card`, `Alert`, `Breadcrumb` and `Navigation` shipped in Phase 3 rather than
+their nominal tier, because the stated goal is a platform for **all kinds of
+application** and these are the components every application needs regardless of
+kind. Tier order describes complexity, not priority.
+
+`Core = n/a` on all four: they need no JavaScript. `Dialog`, `Menu`, `Tabs`,
+`Toast` and `Tooltip` do, and wait on `@ds/core`.
 
 ## Parity rules
 

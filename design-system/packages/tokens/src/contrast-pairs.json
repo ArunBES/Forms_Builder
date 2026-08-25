@@ -169,6 +169,46 @@
       "foreground": "color.text.link",
       "background": "color.background.subtle",
       "target": "text"
+    },
+    {
+      "foreground": "color.feedback.success.text",
+      "background": "color.feedback.success.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.success.icon",
+      "background": "color.feedback.success.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.warning.text",
+      "background": "color.feedback.warning.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.warning.icon",
+      "background": "color.feedback.warning.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.error.text",
+      "background": "color.feedback.error.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.error.icon",
+      "background": "color.feedback.error.surface",
+      "target": "nonText"
+    },
+    {
+      "foreground": "color.feedback.info.text",
+      "background": "color.feedback.info.surface",
+      "target": "text"
+    },
+    {
+      "foreground": "color.feedback.info.icon",
+      "background": "color.feedback.info.surface",
+      "target": "nonText"
     }
   ],
   "exempt": [

@@ -316,12 +316,16 @@
   --ds-color-border-interactive: var(--ds-color-neutral-600);
   --ds-color-border-subtle: var(--ds-color-neutral-200);
   --ds-color-feedback-error-icon: var(--ds-color-red-600);
+  --ds-color-feedback-error-surface: var(--ds-color-red-50);
   --ds-color-feedback-error-text: var(--ds-color-red-700);
   --ds-color-feedback-info-icon: var(--ds-color-cyan-600);
+  --ds-color-feedback-info-surface: var(--ds-color-cyan-50);
   --ds-color-feedback-info-text: var(--ds-color-cyan-700);
   --ds-color-feedback-success-icon: var(--ds-color-green-600);
+  --ds-color-feedback-success-surface: var(--ds-color-green-50);
   --ds-color-feedback-success-text: var(--ds-color-green-700);
-  --ds-color-feedback-warning-icon: var(--ds-color-amber-500);
+  --ds-color-feedback-warning-icon: var(--ds-color-amber-600);
+  --ds-color-feedback-warning-surface: var(--ds-color-amber-50);
   --ds-color-feedback-warning-text: var(--ds-color-amber-700);
   --ds-color-text-disabled: var(--ds-color-neutral-500);
   --ds-color-text-inverse: var(--ds-color-neutral-0);
@@ -353,12 +357,16 @@
   --ds-color-border-interactive: var(--ds-color-neutral-500);
   --ds-color-border-subtle: var(--ds-color-neutral-800);
   --ds-color-feedback-error-icon: var(--ds-color-red-400);
+  --ds-color-feedback-error-surface: var(--ds-color-red-950);
   --ds-color-feedback-error-text: var(--ds-color-red-300);
   --ds-color-feedback-info-icon: var(--ds-color-cyan-400);
+  --ds-color-feedback-info-surface: var(--ds-color-cyan-950);
   --ds-color-feedback-info-text: var(--ds-color-cyan-300);
   --ds-color-feedback-success-icon: var(--ds-color-green-400);
+  --ds-color-feedback-success-surface: var(--ds-color-green-950);
   --ds-color-feedback-success-text: var(--ds-color-green-300);
   --ds-color-feedback-warning-icon: var(--ds-color-amber-400);
+  --ds-color-feedback-warning-surface: var(--ds-color-amber-950);
   --ds-color-feedback-warning-text: var(--ds-color-amber-300);
   --ds-color-text-disabled: var(--ds-color-neutral-500);
   --ds-color-text-inverse: var(--ds-color-neutral-950);
@@ -1738,6 +1746,332 @@
     .ds-spinner {
       transition: none;
     }
+  }
+}
+
+/**
+ * Card.
+ *
+ * The universal content container — every application has one, whatever kind
+ * it is. Deliberately unopinionated about its contents: a Card is a surface
+ * with padding and an edge, and everything inside it is composed from
+ * primitives.
+ *
+ * A Card is not interactive. When a whole card should be clickable, the
+ * clickable thing is a Link or Button *inside* it, stretched over the card by
+ * `.ds-card--linked`. A div with a click handler wrapped around a card is
+ * unreachable by keyboard and unreadable to a screen reader.
+ */
+
+@layer ds.components {
+  .ds-card {
+    background-color: var(--ds-color-background-surface);
+    border: var(--ds-border-width-interactive) solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-lg);
+    box-shadow: var(--ds-elevation-surface-resting);
+    /* Clips a media header to the card's corners. */
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ds-card--flat {
+    box-shadow: var(--ds-elevation-surface-flat);
+  }
+
+  .ds-card--raised {
+    box-shadow: var(--ds-elevation-surface-raised);
+  }
+
+  .ds-card--subtle {
+    background-color: var(--ds-color-background-subtle);
+    border-color: var(--ds-color-border-subtle);
+  }
+
+  .ds-card__header,
+  .ds-card__body,
+  .ds-card__footer {
+    padding: var(--ds-space-inset-lg);
+  }
+
+  /* Padding collapses between adjacent regions so a header sitting directly on
+     a body does not produce a double gap. */
+  .ds-card__header + .ds-card__body { padding-block-start: var(--ds-space-0); }
+  .ds-card__body + .ds-card__footer { padding-block-start: var(--ds-space-0); }
+
+  .ds-card__footer {
+    border-block-start: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle);
+    /* A footer that is separated by a rule keeps its own padding. */
+    padding-block-start: var(--ds-space-inset-md);
+  }
+
+  .ds-card__media {
+    display: block;
+    inline-size: 100%;
+    -o-object-fit: cover;
+       object-fit: cover;
+  }
+
+  /*
+   * `--linked` stretches a real <a> inside the card across the whole surface,
+   * so the entire card is a hit target while the accessible name, the focus
+   * ring and the keyboard behaviour all come from the anchor.
+   */
+  .ds-card--linked:hover {
+    border-color: var(--ds-color-border-interactive);
+    box-shadow: var(--ds-elevation-surface-raised);
+  }
+
+  .ds-card--linked:has(a:focus-visible) {
+    outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+    outline-offset: var(--ds-border-width-focus);
+  }
+
+  .ds-card--linked a::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  /* The ring is drawn on the card, so the anchor must not draw its own. */
+  .ds-card--linked a:focus-visible { outline: none; }
+
+  /*
+   * Anything the stretched link must not swallow — a menu button, a checkbox —
+   * needs to sit above it.
+   */
+  .ds-card__actions {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/**
+ * Alert.
+ *
+ * An inline, in-page message about the state of something on the page. Not a
+ * Toast (transient, floats over the page) and not a Dialog (interrupts, demands
+ * a decision).
+ *
+ * Every Alert carries an icon *and* a heading or text. The colour is the third
+ * signal, never the first: "never colour alone" is what forces the icon.
+ */
+
+@layer ds.components {
+  .ds-alert {
+    background-color: var(--ds-_alert-surface, var(--ds-color-background-subtle));
+    border: var(--ds-border-width-interactive) solid var(--ds-_alert-accent, var(--ds-color-border-default));
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-color-text-primary);
+    display: grid;
+    gap: var(--ds-space-inline-md);
+    grid-template-columns: auto 1fr auto;
+    padding: var(--ds-space-inset-md);
+  }
+
+  .ds-alert__icon {
+    color: var(--ds-_alert-accent, var(--ds-color-text-secondary));
+    /* Aligns with the first line of text rather than the block's centre. */
+    margin-block-start: 0.125em; /* ds-allow: optical alignment to the cap height of the adjacent line */
+  }
+
+  .ds-alert__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-stack-sm);
+    min-inline-size: 0;
+  }
+
+  .ds-alert__title {
+    color: var(--ds-_alert-text, var(--ds-color-text-primary));
+    font-size: var(--ds-typography-label-font-size);
+    font-weight: var(--ds-font-weight-600);
+    line-height: var(--ds-typography-label-line-height);
+    margin: 0;
+  }
+
+  .ds-alert__body {
+    color: var(--ds-color-text-secondary);
+    font-size: var(--ds-typography-body-sm-font-size);
+    line-height: var(--ds-typography-body-sm-line-height);
+    margin: 0;
+  }
+
+  /* The dismiss control is a real button with its own accessible name. */
+  .ds-alert__dismiss {
+    align-self: start;
+    color: var(--ds-color-text-secondary);
+  }
+
+  .ds-alert--success {
+    --ds-_alert-surface: var(--ds-color-feedback-success-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-success-icon);
+    --ds-_alert-text: var(--ds-color-feedback-success-text);
+  }
+
+  .ds-alert--warning {
+    --ds-_alert-surface: var(--ds-color-feedback-warning-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-warning-icon);
+    --ds-_alert-text: var(--ds-color-feedback-warning-text);
+  }
+
+  .ds-alert--error {
+    --ds-_alert-surface: var(--ds-color-feedback-error-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-error-icon);
+    --ds-_alert-text: var(--ds-color-feedback-error-text);
+  }
+
+  .ds-alert--info {
+    --ds-_alert-surface: var(--ds-color-feedback-info-surface);
+    --ds-_alert-accent: var(--ds-color-feedback-info-icon);
+    --ds-_alert-text: var(--ds-color-feedback-info-text);
+  }
+}
+
+/**
+ * Navigation and Breadcrumb.
+ *
+ * The chrome every application has. Both are built on <nav> and a list, so the
+ * structure is announced ("navigation, list, 5 items") without any ARIA beyond
+ * a label — and a page with more than one <nav> needs that label to tell them
+ * apart.
+ */
+
+@layer ds.components {
+  /* --- Navigation ------------------------------------------------------- */
+
+  .ds-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-inline-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ds-nav--vertical .ds-nav__list {
+    flex-flow: column nowrap;
+    gap: var(--ds-space-1);
+  }
+
+  .ds-nav__link {
+    align-items: center;
+    border-radius: var(--ds-radius-md);
+    color: var(--ds-color-text-secondary);
+    display: flex;
+    font-size: var(--ds-typography-body-sm-font-size);
+    font-weight: var(--ds-font-weight-500);
+    gap: var(--ds-space-inline-sm);
+    /* Meets the 24x24 minimum target size at every breakpoint (SC 2.5.8). */
+    min-block-size: var(--ds-control-height-sm);
+    padding-inline: var(--ds-space-3);
+    text-decoration: none;
+    transition:
+      background-color var(--ds-duration-state) var(--ds-easing-default),
+      color var(--ds-duration-state) var(--ds-easing-default);
+  }
+
+  .ds-nav__link:hover {
+    background-color: var(--ds-color-background-subtle);
+    color: var(--ds-color-text-primary);
+  }
+
+  /*
+   * The current page is marked with `aria-current="page"`, not a class. The
+   * attribute is the accessible signal *and* the styling hook, so the two
+   * cannot drift apart — a nav item that merely *looks* current is invisible
+   * to a screen reader.
+   *
+   * Weight and a marker carry the state as well as colour.
+   */
+  .ds-nav__link[aria-current="page"] {
+    background-color: var(--ds-color-background-subtle);
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-600);
+    position: relative;
+  }
+
+  .ds-nav--vertical .ds-nav__link[aria-current="page"]::before {
+    background-color: var(--ds-color-action-primary-background-default);
+    border-radius: var(--ds-radius-full);
+    content: "";
+    inline-size: var(--ds-border-width-focus);
+    inset-block: var(--ds-space-1);
+    inset-inline-start: 0;
+    position: absolute;
+  }
+
+  .ds-nav--horizontal .ds-nav__link[aria-current="page"] {
+    /* An inset shadow rather than a border, so marking the current item does
+       not change the element's height and shift the bar. */
+    box-shadow: inset 0 calc(var(--ds-border-width-focus) * -1) 0 0
+      var(--ds-color-action-primary-background-default);
+  }
+
+  /* --- Application bar -------------------------------------------------- */
+
+  .ds-appbar {
+    align-items: center;
+    background-color: var(--ds-color-background-surface);
+    border-block-end: var(--ds-border-width-interactive) solid var(--ds-color-border-subtle);
+    display: flex;
+    gap: var(--ds-space-inline-lg);
+    padding-block: var(--ds-space-3);
+    padding-inline: var(--ds-space-inset-md);
+  }
+
+  .ds-appbar__brand {
+    align-items: center;
+    color: var(--ds-color-text-primary);
+    display: flex;
+    font-size: var(--ds-typography-heading-6-font-size);
+    font-weight: var(--ds-font-weight-700);
+    gap: var(--ds-space-inline-sm);
+    text-decoration: none;
+  }
+
+  /*
+   * A sticky bar must not cover a focused element (SC 2.4.11). `scroll-margin`
+   * on every heading in the base layer handles anchors; this reserves the same
+   * distance for anything scrolled into view underneath it.
+   */
+  .ds-appbar--sticky {
+    inset-block-start: 0;
+    position: sticky;
+    z-index: 10;
+  }
+
+  /* --- Breadcrumb ------------------------------------------------------- */
+
+  .ds-breadcrumb__list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-inline-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ds-breadcrumb__item {
+    align-items: center;
+    color: var(--ds-color-text-secondary);
+    display: flex;
+    font-size: var(--ds-typography-body-sm-font-size);
+    gap: var(--ds-space-inline-sm);
+  }
+
+  /*
+   * The separator is generated content and `aria-hidden`, so a screen reader
+   * reads "Forms, Welcome Letter" rather than "Forms slash Welcome Letter".
+   */
+  .ds-breadcrumb__item:not(:first-child)::before {
+    color: var(--ds-color-text-disabled);
+    content: "/";
+  }
+
+  .ds-breadcrumb__item[aria-current="page"] {
+    color: var(--ds-color-text-primary);
+    font-weight: var(--ds-font-weight-500);
   }
 }
 

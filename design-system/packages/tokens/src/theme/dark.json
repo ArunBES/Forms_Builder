@@ -115,6 +115,10 @@
         "icon": {
           "$value": "{color.green.400}",
           "$description": "Success icon and border"
+        },
+        "surface": {
+          "$value": "{color.green.950}",
+          "$description": "Tinted background for a success Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "warning": {
@@ -125,6 +129,10 @@
         "icon": {
           "$value": "{color.amber.400}",
           "$description": "Warning icon and border"
+        },
+        "surface": {
+          "$value": "{color.amber.950}",
+          "$description": "Tinted background for a warning Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "error": {
@@ -135,6 +143,10 @@
         "icon": {
           "$value": "{color.red.400}",
           "$description": "Error icon and border"
+        },
+        "surface": {
+          "$value": "{color.red.950}",
+          "$description": "Tinted background for a error Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       },
       "info": {
@@ -145,6 +157,10 @@
         "icon": {
           "$value": "{color.cyan.400}",
           "$description": "Info icon and border"
+        },
+        "surface": {
+          "$value": "{color.cyan.950}",
+          "$description": "Tinted background for a info Alert. A neutral surface cannot carry the feedback type, which is why this is not background.subtle."
         }
       }
     }

@@ -55,7 +55,7 @@ immediately, before a single component exists.
 
 ---
 
-## Phase 2 — Foundations + Tier 1  ← *we are here*
+## Phase 2 — Foundations + Tier 1  ✅ *complete*
 
 **Goal:** prove the architecture end to end with real components.
 
@@ -73,12 +73,41 @@ is real rather than claimed.
 
 ---
 
-## Phase 3 — React adapter + Tier 2 forms
+## Phase 3 — Application shell  ← *we are here*
 
-**Goal:** deliver value to the first real consumer.
+**Goal:** the components every application needs, whatever kind it is.
 
-- `@ds/core`: shared contract types, headless behaviours where needed
-- `@ds/react`: Tier 1 + form components
+**Re-sequenced.** This phase was originally "React adapter + Tier 2 forms",
+prioritised because the Forms Builder app was the only consumer visible at the
+time. The stated goal is now a general-purpose application platform serving
+**all kinds of application**, so forms lose their special claim on the ordering
+and the app shell gains one: navigation, dialogs, alerts and cards are needed by
+every application, while a DatePicker is needed by some.
+
+Forms move to Phase 4. Nothing built so far is affected — primitives and Tier 1
+were always general-purpose.
+
+### 3a — CSS-only shell *(no JavaScript required)* ✅
+
+`Card` · `Alert` · `Breadcrumb` · `Navigation` — shipped as spec + CSS.
+
+### 3b — `@ds/core` + behavioural components
+
+Brought forward from Phase 5, because the shell cannot be finished without it:
+
+- Headless behaviours: focus trap, roving tabindex, dismiss, typeahead, positioning
+- `Dialog` `Menu` `Dropdown` `Tabs` `Toast` `Tooltip` `Popover` `Drawer`
+
+**Exit:** a complete application layout can be built from the system, in plain
+HTML, with behaviour shared by every future adapter.
+
+---
+
+## Phase 4 — Framework adapters + forms
+
+**Goal:** deliver the system to application code, and cover form input.
+
+- `@ds/react`: every component shipped so far
 - Tier 2: `Input` `Textarea` `Select` `Checkbox` `Radio` `Switch` `FileUpload`
   `PasswordInput`
 - Form patterns: field composition, labels, help text, error association,
@@ -86,44 +115,28 @@ is real rather than claimed.
 - Cross-adapter contract test harness
 - **Migrate the Forms Builder app** onto the design system
 
-React is first because this repository's only existing consumer is a Next.js /
-React 18 forms application. That is evidence, not preference — and migrating it
-is the honest test of whether the API works.
+React is the first adapter because this repository's existing app is Next.js /
+React 18. That is evidence about the adapter order, not about the component
+order — and migrating a real app is the honest test of whether the API works.
 
-**Exit:** Forms Builder runs on the design system; `Slider` and `DatePicker` are
-deliberately deferred (highest a11y cost in the tier, no current consumer need).
+**Exit:** Forms Builder runs on the design system; `Slider` and `DatePicker`
+stay deferred (highest a11y cost in the tier, still no consumer need).
 
 ---
 
-## Phase 4 — Angular and Vue adapters
+## Phase 5 — Angular and Vue adapters, remaining tiers
 
-**Goal:** prove multi-framework parity in practice.
+**Goal:** multi-framework parity, and the rest of the inventory.
 
 - `@ds/angular`, `@ds/vue` for everything shipped so far
-- Parity matrix enforced in CI — a component missing from an adapter blocks
-  its "stable" status
-- Contract tests run against all three adapters against one spec
-- Framework integration examples (Angular CLI, Vite + Vue, plain HTML)
-
-**Exit:** identical DOM, CSS classes, accessibility tree and public API across
-all three frameworks, demonstrated by tests rather than by inspection.
-
----
-
-## Phase 5 — Tier 3 & 4 (interactive behaviour)
-
-**Goal:** the components that justify `@ds/core` existing.
-
-- Headless behaviours: focus trap, roving tabindex, typeahead, dismiss,
-  positioning
-- Tier 4: `Alert` `Toast` `Tooltip` `Popover` `Dialog` `Drawer` `Progress`
-  `Skeleton`
-- Tier 3: `Breadcrumb` `Tabs` `Pagination` `Stepper` `Menu` `Dropdown`
+- Parity matrix enforced in CI — a component missing from an adapter blocks its
+  "stable" status
+- Remaining Tier 3/4: `Pagination` `Stepper` `Progress` `Skeleton`
 - `high-contrast` theme; forced-colors verification
 - `Slider`, `DatePicker` reconsidered on evidence of need
 
-**Exit:** every interactive component's keyboard and focus behaviour is written
-once and verified in all three frameworks.
+**Exit:** identical DOM, CSS classes, accessibility tree and public API across
+all three frameworks, demonstrated by tests rather than by inspection.
 
 ---
 
@@ -148,9 +161,9 @@ structure we have not yet validated (§31 of the brief).
 |---|---|
 | Tokens before components | Components built on hardcoded values must be rewritten, not refactored |
 | Plain HTML/CSS Tier 1 before any framework | Framework-agnosticism unproven at the point it is hardest to add later |
-| React before Angular/Vue | The one real consumer today is React; parity is enforced from Phase 4 |
-| Forms (Tier 2) before Navigation/Feedback | The first consumer is a forms product |
-| Interactive components (Tier 3/4) after adapters | Their behaviour must be shared, so `@ds/core` must be proven first |
+| React before Angular/Vue | The one real consumer today is React; parity is enforced from Phase 5 |
+| App shell before forms | **Revised.** The goal is a platform for all kinds of application, so the components every application needs outrank the ones some do |
+| `@ds/core` brought forward | Dialog, Menu, Tabs and Toast cannot ship without shared behaviour, and the shell is not a shell without them |
 | DataGrid last | Highest complexity and a11y cost of any component in the inventory |
 | CLI last | Scaffolding an unvalidated structure entrenches mistakes |
 

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-ds-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ds/styles — application shell</title>
+<link rel="stylesheet" href="../dist/ds.full.css">
+<style>
+  .layout { display: grid; grid-template-columns: 15rem 1fr; gap: var(--ds-space-8); align-items: start; }
+  @media (max-width: 48rem) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="ds-visually-hidden ds-visually-hidden--focusable" href="#main">Skip to content</a>
+
+<header class="ds-appbar ds-appbar--sticky">
+  <a class="ds-appbar__brand" href="#top">
+    <svg class="ds-icon" data-ds-size="lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M8 8h8M8 16h4"/></svg>
+    Forms Builder
+  </a>
+  <nav class="ds-nav ds-nav--horizontal" aria-label="Main">
+    <ul class="ds-nav__list">
+      <li><a class="ds-nav__link" href="#top" aria-current="page">Forms</a></li>
+      <li><a class="ds-nav__link" href="#top">Notices</a></li>
+      <li><a class="ds-nav__link" href="#top">Templates</a></li>
+    </ul>
+  </nav>
+  <span class="ds-spacer"></span>
+  <button class="ds-button ds-button--secondary ds-button--sm" id="toggle" type="button"><span class="ds-button__label">Toggle theme</span></button>
+  <span class="ds-avatar ds-avatar--sm" aria-hidden="true">AR</span>
+</header>
+
+<div class="ds-container" data-ds-size="xl" style="padding-block: var(--ds-space-8)">
+
+  <nav class="ds-breadcrumb" aria-label="Breadcrumb" style="margin-block-end: var(--ds-space-6)">
+    <ol class="ds-breadcrumb__list">
+      <li class="ds-breadcrumb__item"><a class="ds-link ds-link--standalone" href="#top">Forms</a></li>
+      <li class="ds-breadcrumb__item"><a class="ds-link ds-link--standalone" href="#top">Notices</a></li>
+      <li class="ds-breadcrumb__item" aria-current="page">Welcome Letter</li>
+    </ol>
+  </nav>
+
+  <div class="layout">
+    <nav class="ds-nav ds-nav--vertical" aria-label="Settings">
+      <ul class="ds-nav__list">
+        <li><a class="ds-nav__link" href="#top" aria-current="page">General</a></li>
+        <li><a class="ds-nav__link" href="#top">Fields</a></li>
+        <li><a class="ds-nav__link" href="#top">Permissions</a></li>
+        <li><a class="ds-nav__link" href="#top">Audit log</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" class="ds-stack" data-ds-gap="lg">
+
+      <div class="ds-inline" data-ds-justify="between">
+        <h1 class="ds-heading" data-ds-level="2">Welcome Letter</h1>
+        <div class="ds-inline" data-ds-gap="sm">
+          <button class="ds-button ds-button--secondary ds-button--md" type="button"><span class="ds-button__label">Preview</span></button>
+          <button class="ds-button ds-button--primary ds-button--md" type="button"><span class="ds-button__label">Publish</span></button>
+        </div>
+      </div>
+
+      <div class="ds-alert ds-alert--warning" role="alert">
+        <svg class="ds-icon ds-alert__icon" data-ds-size="md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <div class="ds-alert__content">
+          <p class="ds-alert__title">Two placeholders are unmapped</p>
+          <p class="ds-alert__body"><code>{{reference}}</code> and <code>{{issued_by}}</code> have no field bound to them. They will render empty.</p>
+        </div>
+        <button class="ds-button ds-icon-button ds-button--tertiary ds-button--sm ds-alert__dismiss" type="button" aria-label="Dismiss warning">
+          <svg class="ds-icon" data-ds-size="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="ds-alert ds-alert--success" role="status">
+        <svg class="ds-icon ds-alert__icon" data-ds-size="md" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <div class="ds-alert__content"><p class="ds-alert__title">Draft saved 2 minutes ago</p></div>
+      </div>
+
+      <div class="ds-grid" data-ds-gap="md">
+        <article class="ds-card ds-card--linked">
+          <div class="ds-card__header">
+            <div class="ds-inline" data-ds-justify="between">
+              <h2 class="ds-heading" data-ds-level="5"><a class="ds-link ds-link--standalone" href="#top">Welcome Letter</a></h2>
+              <span class="ds-badge ds-badge--success"><svg class="ds-icon" data-ds-size="sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Published</span>
+            </div>
+          </div>
+          <div class="ds-card__body">
+            <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Sent to every new recipient on registration.</p>
+          </div>
+          <div class="ds-card__footer">
+            <div class="ds-inline" data-ds-justify="between">
+              <span class="ds-text" data-ds-variant="caption" data-ds-color="secondary">Updated 2 days ago</span>
+              <span class="ds-avatar-group ds-card__actions">
+                <span class="ds-avatar ds-avatar--sm" aria-hidden="true">AR</span>
+                <span class="ds-avatar ds-avatar--sm" aria-hidden="true">KM</span>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ds-card">
+          <div class="ds-card__header">
+            <div class="ds-inline" data-ds-justify="between">
+              <h2 class="ds-heading" data-ds-level="5">Panchnama</h2>
+              <span class="ds-badge ds-badge--neutral">Draft</span>
+            </div>
+          </div>
+          <div class="ds-card__body">
+            <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Statement of facts recorded at the site.</p>
+            <div class="ds-inline" data-ds-gap="sm" style="margin-block-start: var(--ds-space-3)">
+              <span class="ds-tag">recipient</span><span class="ds-tag">date</span><span class="ds-tag">officer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="ds-card ds-card--subtle ds-card--flat">
+          <div class="ds-card__body">
+            <div class="ds-stack" data-ds-gap="sm" data-ds-align="start">
+              <h2 class="ds-heading" data-ds-level="5">New template</h2>
+              <p class="ds-text" data-ds-variant="body-sm" data-ds-color="secondary">Start from a blank document or duplicate an existing one.</p>
+              <button class="ds-button ds-button--secondary ds-button--sm" type="button"><span class="ds-button__label">Create template</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ds-alert ds-alert--error" role="alert">
+        <svg class="ds-icon ds-alert__icon" data-ds-size="md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6m0-6 6 6"/></svg>
+        <div class="ds-alert__content">
+          <p class="ds-alert__title">Could not publish</p>
+          <p class="ds-alert__body">The template name is required before publishing.</p>
+        </div>
+      </div>
+
+      <div class="ds-alert ds-alert--info">
+        <svg class="ds-icon ds-alert__icon" data-ds-size="md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></svg>
+        <div class="ds-alert__content">
+          <p class="ds-alert__title">Notices are generated from templates</p>
+          <p class="ds-alert__body">Editing a published template does not change notices already generated from it.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script type="module">
+  const root = document.documentElement;
+  document.getElementById("toggle").addEventListener("click", () => {
+    root.dataset.dsTheme = root.dataset.dsTheme === "dark" ? "light" : "dark";
+  });
+</script>
+</body>
+</html>
